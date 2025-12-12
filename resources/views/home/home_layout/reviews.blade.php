@@ -8,9 +8,10 @@
         <div class="lonyo-section-title">
             <div class="row">
                 <div class="col-xl-8 col-lg-8">
-                    <h2 id="reviews-title" contenteditable="{{ auth()->check() ? 'true': 'false' }}"
-                        data-id="{{ $title->id }}">
-                        {{$title->reviews}}
+                    <h2 id="reviews-title"
+                        contenteditable="{{ auth()->check() ? 'true': 'false' }}"
+                        data-id="{{ optional($title)->id }}">
+                        {{ optional($title)->reviews ?? 'Edit Reviews Title' }}
                     </h2>
                 </div>
                 <div class="col-xl-4 col-lg-4 d-flex align-items-center justify-content-end">

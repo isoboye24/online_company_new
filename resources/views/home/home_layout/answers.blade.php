@@ -6,8 +6,9 @@
         @endphp
 
         <div class="lonyo-section-title center">
-            <h2 id="answers-title" contenteditable="{{ auth()->check() ? 'true': 'false' }}" data-id="{{ $title->id }}">
-                {{$title->answers}}
+            <h2 id="answers-title" contenteditable="{{ auth()->check() ? 'true': 'false' }}"
+                data-id="{{ optional($title)->id }}">
+                {{ optional($title)->answers ?? 'Edit Answers Title' }}
             </h2>
         </div>
 

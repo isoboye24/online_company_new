@@ -10,8 +10,8 @@
 
         <div class="lonyo-section-title center">
             <h2 id="features-title" contenteditable="{{ auth()->check() ? 'true': 'false' }}"
-                data-id="{{ $title->id }}">
-                {{$title->features}}
+                data-id="{{ optional($title)->id }}">
+                {{ optional($title)->features ?? 'Edit Features Title' }}
             </h2>
         </div>
         <div class="row">

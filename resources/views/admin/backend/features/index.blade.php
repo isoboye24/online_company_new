@@ -38,9 +38,9 @@
                                     <td>{{ Str::limit($item->description, 50, '...')  }}</td>
                                     <td class="">
                                         <a href="#" class="btn btn-warning btn-sm"><i class="fa-solid fa-eye"></i></a>
-                                        <a href="{{route('admin.backend.reviews.edit', $item->id)}}"
+                                        <a href="{{route('admin.backend.features.edit', $item->id)}}"
                                             class="btn btn-success btn-sm"><i class="fa-solid fa-pencil"></i></a>
-                                        <form action="{{ route('admin.backend.reviews.destroy', $item->id) }}"
+                                        <form action="{{ route('admin.backend.features.destroy', $item->id) }}"
                                             method="POST" style="display:inline;">
                                             @csrf
                                             @method('DELETE')

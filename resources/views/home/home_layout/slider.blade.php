@@ -1,5 +1,5 @@
 @php
-$slider = App\Models\Slider::find(2)
+$slider = App\Models\Slider::find(1)
 @endphp
 <div class="lonyo-hero-section light-bg">
     <div class="container">
@@ -8,10 +8,10 @@ $slider = App\Models\Slider::find(2)
             <div class="col-lg-7 d-flex align-items-center">
                 <div class="lonyo-hero-content" data-aos="fade-up" data-aos-duration="700">
 
-                    <h1 id="slider-title" contenteditable="{{ auth()->check() ? 'true': 'false' }}"
-                        data-id="{{ $slider->id }}" class="hero-title">
-                        {{ $slider->title }}
-                    </h1>
+                    <h2 id="slider-title" contenteditable="{{ auth()->check() ? 'true': 'false' }}"
+                        data-id="{{ optional($slider)->id }}">
+                        {{ optional($slider)->slider ?? 'Edit Slider Title' }}
+                    </h2>
 
                     <p class="text" id="slider-description" contenteditable="{{ auth()->check() ? 'true': 'false' }}"
                         data-id="{{ $slider->id }}">
