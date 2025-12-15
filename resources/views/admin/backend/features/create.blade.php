@@ -9,7 +9,7 @@
 
         <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
             <div class="flex-grow-1">
-                <h4 class="fs-18 fw-semibold m-0">Add Review
+                <h4 class="fs-18 fw-semibold m-0">Add Feature
                 </h4>
             </div>
         </div>
@@ -30,59 +30,41 @@
                                             <div class="card-header">
                                                 <div class="row align-items-center">
                                                     <div class="col">
-                                                        <h4 class="card-title mb-0">Add Review</h4>
+                                                        <h4 class="card-title mb-0">Add Feature</h4>
                                                     </div>
                                                     <!--end col-->
                                                 </div>
                                             </div>
 
-                                            <form action="{{ route('admin.backend.reviews.store') }}" method="POST"
+                                            <form action="{{ route('admin.backend.features.store') }}" method="POST"
                                                 enctype="multipart/form-data">
                                                 @csrf
 
                                                 <div class="card-body">
 
                                                     <div class="form-group mb-3 row">
-                                                        <label class="form-label"> Name</label>
+                                                        <label class="form-label"> Title</label>
                                                         <div class="col-lg-12 col-xl-12">
-                                                            <input class="form-control" type="text" name="name"
+                                                            <input class="form-control" type="text" name="title"
                                                                 value="">
                                                         </div>
                                                     </div>
 
                                                     <div class="form-group mb-3 row">
-                                                        <label class="form-label">Position</label>
+                                                        <label class="form-label">Icon</label>
                                                         <div class="col-lg-12 col-xl-12">
-                                                            <input class="form-control" type="text" name="position"
+                                                            <input class="form-control" type="text" name="icon"
                                                                 value="">
                                                         </div>
                                                     </div>
 
                                                     <div class="form-group mb-3 row">
-                                                        <label class="form-label">Message</label>
+                                                        <label class="form-label">Description</label>
                                                         <div class="col-lg-12 col-xl-12">
-                                                            <textarea name="message" class="form-control"></textarea>
+                                                            <textarea name="description"
+                                                                class="form-control"></textarea>
                                                         </div>
                                                     </div>
-
-                                                    <div class="form-group mb-3 row">
-                                                        <label class="form-label">User Image</label>
-                                                        <div class="col-lg-12 col-xl-12">
-                                                            <input class="form-control" type="file" name="image"
-                                                                id="image">
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="form-group mb-3 row">
-                                                        <label class="form-label"> </label>
-                                                        <div class="col-lg-12 col-xl-12">
-                                                            <img id="showImage" src="{{ url('upload/no_image.jpg') }}"
-                                                                class="rounded-circle avatar-xxl img-thumbnail float-start"
-                                                                alt="image profile">
-
-                                                        </div>
-                                                    </div>
-
                                                     <button type="submit" class="btn btn-primary">Save Changes</button>
 
                                                 </div>

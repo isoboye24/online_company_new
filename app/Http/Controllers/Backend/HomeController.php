@@ -12,4 +12,9 @@ class HomeController extends Controller
         $features = Feature::latest()->get();
         return view('admin.backend.features.index', compact('features'));
     }
+
+    public function create(){
+        return view('admin.backend.features.create');
+    }
+
 }
