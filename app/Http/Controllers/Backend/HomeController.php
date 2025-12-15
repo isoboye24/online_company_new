@@ -17,4 +17,19 @@ class HomeController extends Controller
         return view('admin.backend.features.create');
     }
 
+     public function store(Request $request){
+
+       Feature::create([
+                'title' => $request->title,
+                'icon' => $request->icon,
+                'description' => $request->description,
+            ]);
+
+            $notification = array(
+                'message' => 'Feature Inserted Successfully',
+                'alert-type' => 'success'
+            );
+
+        return redirect()->route('admin.backend.features.index')->with($notification);
+    }
 }
