@@ -40,7 +40,6 @@ class HomeController extends Controller
 
       public function update(Request $request){
         $feature_id = $request->id;
-        $item = Feature::find($feature_id);
 
             Feature::find($feature_id)->update([
                 'title' => $request->title,
@@ -55,5 +54,24 @@ class HomeController extends Controller
 
 
         return redirect()->route('admin.backend.features.index')->with($notification);
+    }
+
+     public function destroy($id)
+    {
+        $item = Feature::find($id);
+
+        if (!$item) {
+            return redirect()->route('admin.backend.features.index')->with([
+                'message' => 'Feature not found',
+                'alert-type' => 'error'
+            ]);
+        }
+
+        $item->delete();
+
+        return redirect()->route('admin.backend.features.index')->with([
+            'message' => 'Feature deleted successfully',
+            'alert-type' => 'success'
+        ]);
     }
 }
