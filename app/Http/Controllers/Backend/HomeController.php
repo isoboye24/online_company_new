@@ -38,7 +38,7 @@ class HomeController extends Controller
         return view('admin/backend/features.edit', compact('feature'));
     }
 
-      public function update(Request $request){
+    public function update(Request $request){
         $feature_id = $request->id;
 
             Feature::find($feature_id)->update([
