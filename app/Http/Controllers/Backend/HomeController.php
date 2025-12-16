@@ -32,4 +32,9 @@ class HomeController extends Controller
 
         return redirect()->route('admin.backend.features.index')->with($notification);
     }
+
+    public function edit($id){
+        $feature = Feature::find($id);
+        return view('admin/backend/features.edit', compact('feature'));
+    }
 }
