@@ -37,4 +37,23 @@ class HomeController extends Controller
         $feature = Feature::find($id);
         return view('admin/backend/features.edit', compact('feature'));
     }
+
+      public function update(Request $request){
+        $feature_id = $request->id;
+        $item = Feature::find($feature_id);
+
+            Feature::find($feature_id)->update([
+                'title' => $request->title,
+                'icon' => $request->icon,
+                'description' => $request->description,
+            ]);
+
+            $notification = array(
+                'message' => 'Feature Updated Successfully',
+                'alert-type' => 'success'
+            );
+
+
+        return redirect()->route('admin.backend.features.index')->with($notification);
+    }
 }
