@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Feature;
 use Illuminate\Http\Request;
 
-class HomeController extends Controller
+class FeatureController extends Controller
 {
     public function index(){
         $features = Feature::latest()->get();

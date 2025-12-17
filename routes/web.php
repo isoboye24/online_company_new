@@ -1,7 +1,8 @@
 <?php
 
 use App\Http\Controllers\Backend\AdminController;
-use App\Http\Controllers\Backend\HomeController;
+use App\Http\Controllers\Backend\ClarifyController;
+use App\Http\Controllers\Backend\FeatureController;
 use App\Http\Controllers\Backend\ProfileController;
 use App\Http\Controllers\Backend\ReviewController;
 use App\Http\Controllers\Backend\SliderController;
@@ -39,7 +40,8 @@ Route::middleware('auth')->group(function () {
 Route::middleware('auth')->prefix('admin/backend')->name('admin.backend.')->group(function () {
      Route::resource('reviews', ReviewController::class);
      Route::resource('sliders', SliderController::class);
-     Route::resource('features', HomeController::class);
+     Route::resource('features', FeatureController::class);
+     Route::resource('clarifies', ClarifyController::class);
 });
 
 Route::middleware('auth')->group(function () {
