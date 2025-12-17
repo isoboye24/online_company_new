@@ -35,6 +35,7 @@
                 </li>
                 <li class="menu-title">Pages</li>
 
+                <!-- Review -->
                 <li>
                     <a href="#sidebarAuth" data-bs-toggle="collapse">
                         <i data-feather="users"></i>
@@ -50,6 +51,7 @@
                     </div>
                 </li>
 
+                <!-- Slider -->
                 <li>
                     <a href="#sidebarError" data-bs-toggle="collapse">
                         <i data-feather="alert-octagon"></i>
@@ -65,6 +67,7 @@
                     </div>
                 </li>
 
+                <!-- Feature -->
                 <li>
                     <a href="#features" data-bs-toggle="collapse">
                         <i data-feather="alert-octagon"></i>
@@ -80,13 +83,14 @@
                     </div>
                 </li>
 
+                <!-- Clarify -->
                 <li>
                     <a href="#Clarifies" data-bs-toggle="collapse">
                         <i data-feather="alert-octagon"></i>
                         <span> Clarifies Setup </span>
                         <span class="menu-arrow"></span>
                     </a>
-                    <div class="collapse" id="sidebarError">
+                    <div class="collapse" id="Clarifies">
                         <ul class="nav-second-level">
                             <li>
                                 <a href="{{ route('admin.backend.clarifies.index') }}" class="tp-link">All Clarifies</a>
