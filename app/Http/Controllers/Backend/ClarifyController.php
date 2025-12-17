@@ -47,4 +47,75 @@ class ClarifyController extends Controller
         }
         return redirect()->route('admin.backend.clarifies.index')->with($notification);
     }
+
+    public function edit($id){
+        $clarify = Clarify::find($id);
+        return view('admin/backend/clarifies.edit', compact('clarify'));
+    }
+
+    public function update(Request $request){
+        $clarify_id = $request->id;
+        $clarify = Clarify::find($clarify_id);
+
+        if ($request->file('image')) {
+            $image = $request->file('image');
+            $manager = new ImageManager(new Driver());
+            $name_gen = hexdec(uniqid()).'.'.$image->getClientOriginalExtension();
+            $img = $manager->read($image);
+            $img->resize(306,618)->save(public_path('upload/clarify/'.$name_gen));
+            $save_url = 'upload/clarify/'.$name_gen;
+
+            // Delete image safely
+            if ($clarify->image && file_exists(public_path($clarify->image))) {
+                unlink(public_path($clarify->image));
+            }
+
+            Clarify::find($clarify_id)->update([
+                'title' => $request->title,
+                'description' => $request->description,
+                'image' => $save_url ?? 'upload/no_image.jpg',
+            ]);
+
+            $notification = array(
+                'message' => 'Clarify Updated Successfully',
+                'alert-type' => 'success'
+            );
+        }
+        else{
+            Clarify::find($clarify_id)->update([
+                'title' => $request->title,
+                'description' => $request->description,
+            ]);
+
+            $notification = array(
+                'message' => 'Clarify Updated without Successfully',
+                'alert-type' => 'success'
+            );
+        }
+
+        return redirect()->route('admin.backend.clarifies.index')->with($notification);
+    }
+
+    public function destroy($id){
+        $item = Clarify::find($id);
+
+        if (!$item) {
+            return redirect()->route('admin.backend.clarifies.index')->with([
+                'message' => 'Clarify not found',
+                'alert-type' => 'error'
+            ]);
+        }
+
+        // Delete image safely
+        if ($item->image && file_exists(public_path($item->image))) {
+            unlink(public_path($item->image));
+        }
+
+        $item->delete();
+
+        return redirect()->route('admin.backend.clarifies.index')->with([
+            'message' => 'Clarify deleted successfully',
+            'alert-type' => 'success'
+        ]);
+    }
 }
