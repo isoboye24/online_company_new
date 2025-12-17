@@ -35,10 +35,6 @@
             </div>
             @endforeach
 
-
-
-
-
         </div>
     </div>
     <div class="lonyo-feature-shape"></div>
