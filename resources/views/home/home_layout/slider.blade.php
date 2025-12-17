@@ -1,5 +1,5 @@
 @php
-$slider = App\Models\Slider::find(1)
+$slider = App\Models\Slider::first();
 @endphp
 <div class="lonyo-hero-section light-bg">
     <div class="container">
@@ -10,11 +10,11 @@ $slider = App\Models\Slider::find(1)
 
                     <h2 id="slider-title" contenteditable="{{ auth()->check() ? 'true': 'false' }}"
                         data-id="{{ optional($slider)->id }}">
-                        {{ optional($slider)->slider ?? 'Edit Slider Title' }}
+                        {{ optional($slider)->title ?? 'Edit Slider Title' }}
                     </h2>
 
-                    <p class="text" id="slider-description" contenteditable="{{ auth()->check() ? 'true': 'false' }}"
-                        data-id="{{ $slider->id }}">
+                    <p class="text mt-4" id="slider-description"
+                        contenteditable="{{ auth()->check() ? 'true': 'false' }}" data-id="{{ $slider->id }}">
                         {{ $slider->description }}
                     </p>
 
@@ -22,6 +22,16 @@ $slider = App\Models\Slider::find(1)
                         <a href="{{ $slider->link }}" class="lonyo-default-btn hero-btn">Contact With Us</a>
                     </div>
 
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="lonyo-hero-thumb" data-aos="fade-left" data-aos-duration="700">
+                    <img src="{{ asset($slider->image ) }}" alt="">
+
+                    <div class="lonyo-hero-shape">
+                        <img src="{{ asset('frontend/assets/images/shape/hero-shape1.svg') }}" alt="">
+                    </div>
                 </div>
             </div>
         </div>

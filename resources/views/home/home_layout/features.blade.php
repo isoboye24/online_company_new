@@ -5,7 +5,7 @@
     <div class="container">
 
         @php
-        $title = App\Models\Title::find(1);
+        $title = App\Models\Title::first();
         @endphp
 
         <div class="lonyo-section-title center">

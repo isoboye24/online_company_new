@@ -2,14 +2,13 @@
     <div class="container">
 
         @php
-        $title = App\Models\Title::find(1);
+        $title = App\Models\Title::first();
         @endphp
 
         <div class="lonyo-section-title">
             <div class="row">
                 <div class="col-xl-8 col-lg-8">
-                    <h2 id="reviews-title"
-                        contenteditable="{{ auth()->check() ? 'true': 'false' }}"
+                    <h2 id="reviews-title" contenteditable="{{ auth()->check() ? 'true': 'false' }}"
                         data-id="{{ optional($title)->id }}">
                         {{ optional($title)->reviews ?? 'Edit Reviews Title' }}
                     </h2>
@@ -34,7 +33,7 @@
                 <img src="{{ asset('frontend/assets/images/shape/star.svg') }}" alt="">
             </div>
             <div class="lonyo-t-text">
-                <p>{{$review->message}}</p>
+                <p>{{ \Illuminate\Support\Str::limit($review->message, 120, '…') }}</p>
             </div>
             <div class="lonyo-t-author">
                 <div class="lonyo-t-author-thumb">
