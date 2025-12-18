@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
+use App\Models\FinancialUpdate;
 use App\Models\Slider;
 use App\Models\Title;
 use Illuminate\Http\Request;
@@ -170,4 +171,20 @@ class SliderController extends Controller
         $title->save();
         return response()->json(['success' => true]);
     }
+
+    public function editFinancialUpdateFrontend(Request $request, $id){
+        $financial_update = FinancialUpdate::findOrFail($id);
+
+        if($request->has('title')){
+            $financial_update->title = $request->title;
+        }
+
+        if($request->has('description')){
+            $financial_update->description = $request->description;
+        }
+
+        $financial_update->save();
+        return response()->json(['success' => true]);
+    }
+
 }

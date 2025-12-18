@@ -46,3 +46,56 @@ $financial_update_list_items = App\Models\FinancialUpdateListItem::latest()->get
     </div>
     <div class="lonyo-content-shape2"></div>
 </div>
+
+
+{{-- CSRF Token  --}}
+<meta name="csrf-token" content="{{ csrf_token() }}">
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const titleElement = document.getElementById("financial_update-title");
+    const descElement = document.getElementById("financial_update-description");
+
+    function saveChanges(element) {
+        let financial_updatesId = element.dataset.id;
+        let field = element.id === "financial_update-title" ? "title" : "description";
+        let newValue = element.innerText.trim();
+
+        fetch(`/edit-financial-updates/${financial_updatesId}`, {
+                method: "POST",
+                headers: {
+                    "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute(
+                        "content"),
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    [field]: newValue
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    console.log(`${field} updated successfully`);
+                }
+            })
+            .catch(error => console.error("Error:", error));
+    }
+
+    // Auto save on Enter Key
+    document.addEventListener("keydown", function(e) {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            saveChanges(e.target);
+        }
+    });
+
+    // Auto save on losing foucs
+    titleElement.addEventListener("blur", function() {
+        saveChanges(titleElement);
+    });
+
+    descElement.addEventListener("blur", function() {
+        saveChanges(descElement);
+    });
+});
+</script>
