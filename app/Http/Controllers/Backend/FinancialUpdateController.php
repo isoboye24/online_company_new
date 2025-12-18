@@ -52,4 +52,47 @@ class FinancialUpdateController extends Controller
         $financial_update = FinancialUpdate::find($id);
         return view('admin/backend/financial_updates.edit', compact('financial_update'));
     }
+
+    public function update(Request $request){
+        $financial_update_id = $request->id;
+        $financial_update = FinancialUpdate::find($financial_update_id);
+
+        if ($request->file('image')) {
+            $image = $request->file('image');
+            $manager = new ImageManager(new Driver());
+            $name_gen = hexdec(uniqid()).'.'.$image->getClientOriginalExtension();
+            $img = $manager->read($image);
+            $img->resize(306,618)->save(public_path('upload/financial_update/'.$name_gen));
+            $save_url = 'upload/financial_update/'.$name_gen;
+
+            // Delete image safely
+            if ($financial_update->image && file_exists(public_path($financial_update->image))) {
+                unlink(public_path($financial_update->image));
+            }
+
+            FinancialUpdate::find($financial_update_id)->update([
+                'title' => $request->title,
+                'description' => $request->description,
+                'image' => $save_url ?? 'upload/no_image.jpg',
+            ]);
+
+            $notification = array(
+                'message' => 'Financial Update Updated Successfully',
+                'alert-type' => 'success'
+            );
+        }
+        else{
+            FinancialUpdate::find($financial_update_id)->update([
+                'title' => $request->title,
+                'description' => $request->description,
+            ]);
+
+            $notification = array(
+                'message' => 'Financial Update Updated without Successfully',
+                'alert-type' => 'success'
+            );
+        }
+
+        return redirect()->route('admin.backend.financial_updates.index')->with($notification);
+    }
 }
