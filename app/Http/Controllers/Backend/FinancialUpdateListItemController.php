@@ -33,4 +33,9 @@ class FinancialUpdateListItemController extends Controller
 
         return redirect()->route('admin.backend.financial_update_list_items.index')->with($notification);
     }
+
+    public function edit($id){
+        $financial_update_list_item = FinancialUpdateListItem::find($id);
+        return view('admin/backend/financial_update_list_items.edit', compact('financial_update_list_item'));
+    }
 }
