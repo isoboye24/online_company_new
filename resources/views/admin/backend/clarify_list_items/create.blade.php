@@ -9,7 +9,7 @@
 
         <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
             <div class="flex-grow-1">
-                <h4 class="fs-18 fw-semibold m-0">Add Feature
+                <h4 class="fs-18 fw-semibold m-0">Add Clarify List Item
                 </h4>
             </div>
         </div>
@@ -30,14 +30,14 @@
                                             <div class="card-header">
                                                 <div class="row align-items-center">
                                                     <div class="col">
-                                                        <h4 class="card-title mb-0">Add Feature</h4>
+                                                        <h4 class="card-title mb-0">Add Clarify List Item</h4>
                                                     </div>
                                                     <!--end col-->
                                                 </div>
                                             </div>
 
-                                            <form action="{{ route('admin.backend.features.store') }}" method="POST"
-                                                enctype="multipart/form-data">
+                                            <form action="{{ route('admin.backend.clarify_list_items.store') }}"
+                                                method="POST" enctype="multipart/form-data">
                                                 @csrf
 
                                                 <div class="card-body">
@@ -46,14 +46,6 @@
                                                         <label class="form-label"> Title</label>
                                                         <div class="col-lg-12 col-xl-12">
                                                             <input class="form-control" type="text" name="title"
-                                                                value="">
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="form-group mb-3 row">
-                                                        <label class="form-label">Icon</label>
-                                                        <div class="col-lg-12 col-xl-12">
-                                                            <input class="form-control" type="text" name="icon"
                                                                 value="">
                                                         </div>
                                                     </div>

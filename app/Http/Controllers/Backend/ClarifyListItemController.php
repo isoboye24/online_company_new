@@ -12,4 +12,23 @@ class ClarifyListItemController extends Controller
         $clarify_list_items = ClarifyListItems::latest()->get();
         return view('admin.backend.clarify_list_items.index', compact('clarify_list_items'));
     }
+
+    public function create(){
+        return view('admin.backend.clarify_list_items.create');
+    }
+
+    public function store(Request $request){
+
+       ClarifyListItems::create([
+                'title' => $request->title,
+                'description' => $request->description,
+            ]);
+
+            $notification = array(
+                'message' => 'Clarify item list Inserted Successfully',
+                'alert-type' => 'success'
+            );
+
+        return redirect()->route('admin.backend.clarify_list_items.index')->with($notification);
+    }
 }
