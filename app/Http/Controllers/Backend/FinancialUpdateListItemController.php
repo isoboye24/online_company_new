@@ -56,4 +56,23 @@ class FinancialUpdateListItemController extends Controller
 
         return redirect()->route('admin.backend.financial_update_list_items.index')->with($notification);
     }
+
+    public function destroy($id)
+    {
+        $item = FinancialUpdateListItem::find($id);
+
+        if (!$item) {
+            return redirect()->route('admin.backend.financial_update_list_items.index')->with([
+                'message' => 'Financial Update List Item not found',
+                'alert-type' => 'error'
+            ]);
+        }
+
+        $item->delete();
+
+        return redirect()->route('admin.backend.financial_update_list_items.index')->with([
+            'message' => 'Financial Update List Item deleted successfully',
+            'alert-type' => 'success'
+        ]);
+    }
 }
