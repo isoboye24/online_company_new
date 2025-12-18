@@ -12,4 +12,8 @@ class FinancialUpdateListItemController extends Controller
         $financial_update_list_items = FinancialUpdateListItem::latest()->get();
         return view('admin.backend.financial_update_list_items.index', compact('financial_update_list_items'));
     }
+
+    public function create(){
+        return view('admin.backend.financial_update_list_items.create');
+    }
 }
