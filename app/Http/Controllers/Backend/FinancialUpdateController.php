@@ -12,4 +12,8 @@ class FinancialUpdateController extends Controller
         $financial_updates = FinancialUpdate::latest()->get();
         return view('admin.backend.financial_updates.index', compact('financial_updates'));
     }
+
+    public function create(){
+        return view('admin.backend.financial_updates.create');
+    }
 }

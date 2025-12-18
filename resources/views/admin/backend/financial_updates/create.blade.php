@@ -9,7 +9,7 @@
 
         <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
             <div class="flex-grow-1">
-                <h4 class="fs-18 fw-semibold m-0">Add Clarify
+                <h4 class="fs-18 fw-semibold m-0">Add Financial Update
                 </h4>
             </div>
         </div>
@@ -30,14 +30,14 @@
                                             <div class="card-header">
                                                 <div class="row align-items-center">
                                                     <div class="col">
-                                                        <h4 class="card-title mb-0">Add Clarify</h4>
+                                                        <h4 class="card-title mb-0">Add Financial Update</h4>
                                                     </div>
                                                     <!--end col-->
                                                 </div>
                                             </div>
 
-                                            <form action="{{ route('admin.backend.clarifies.store') }}" method="POST"
-                                                enctype="multipart/form-data">
+                                            <form action="{{ route('admin.backend.financial_updates.store') }}"
+                                                method="POST" enctype="multipart/form-data">
                                                 @csrf
 
                                                 <div class="card-body">
