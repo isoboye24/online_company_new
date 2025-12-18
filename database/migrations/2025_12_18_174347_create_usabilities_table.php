@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('icon')->nullable();
             $table->text('description')->nullable();
             $table->string('video_link')->nullable();
+            $table->string('contact_text')->nullable();
             $table->string('contact_link')->nullable();
             $table->timestamps();
         });

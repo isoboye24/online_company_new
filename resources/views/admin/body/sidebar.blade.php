@@ -103,7 +103,7 @@
                     </div>
                 </li>
 
-                <!-- Clarify -->
+                <!-- Financial updates -->
                 <li>
                     <a href="#FinancialUpdates" data-bs-toggle="collapse">
                         <i data-feather="dollar-sign"></i>
@@ -120,6 +120,23 @@
                                 <a href="{{ route('admin.backend.financial_update_list_items.index') }}"
                                     class="tp-link">All
                                     Financial Update List Items</a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Usability -->
+                <li>
+                    <a href="#Usability" data-bs-toggle="collapse">
+                        <i data-feather="dollar-sign"></i>
+                        <span>Usabilities Setup </span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <div class="collapse" id="Usability">
+                        <ul class="nav-second-level">
+                            <li>
+                                <a href="{{ route('admin.backend.usabilities.index') }}" class="tp-link">All
+                                    Usabilities</a>
                             </li>
                         </ul>
                     </div>
