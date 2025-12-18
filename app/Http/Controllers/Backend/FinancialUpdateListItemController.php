@@ -38,4 +38,22 @@ class FinancialUpdateListItemController extends Controller
         $financial_update_list_item = FinancialUpdateListItem::find($id);
         return view('admin/backend/financial_update_list_items.edit', compact('financial_update_list_item'));
     }
+
+    public function update(Request $request){
+        $financial_update_list_item_id = $request->id;
+
+            FinancialUpdateListItem::find($financial_update_list_item_id)->update([
+                'title' => $request->title,
+                'icon' => $request->icon,
+                'description' => $request->description,
+            ]);
+
+            $notification = array(
+                'message' => 'Financial Update List Item Updated Successfully',
+                'alert-type' => 'success'
+            );
+
+
+        return redirect()->route('admin.backend.financial_update_list_items.index')->with($notification);
+    }
 }

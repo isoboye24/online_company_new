@@ -70,7 +70,7 @@
                 <!-- Feature -->
                 <li>
                     <a href="#features" data-bs-toggle="collapse">
-                        <i data-feather="alert-octagon"></i>
+                        <i data-feather="star"></i>
                         <span> Features Setup </span>
                         <span class="menu-arrow"></span>
                     </a>
@@ -86,7 +86,7 @@
                 <!-- Clarify -->
                 <li>
                     <a href="#Clarifies" data-bs-toggle="collapse">
-                        <i data-feather="alert-octagon"></i>
+                        <i data-feather="monitor"></i>
                         <span> Clarifies Setup </span>
                         <span class="menu-arrow"></span>
                     </a>
@@ -106,7 +106,7 @@
                 <!-- Clarify -->
                 <li>
                     <a href="#FinancialUpdates" data-bs-toggle="collapse">
-                        <i data-feather="alert-octagon"></i>
+                        <i data-feather="dollar-sign"></i>
                         <span>Financial Setup </span>
                         <span class="menu-arrow"></span>
                     </a>
