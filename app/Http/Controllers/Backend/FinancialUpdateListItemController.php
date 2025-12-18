@@ -16,4 +16,21 @@ class FinancialUpdateListItemController extends Controller
     public function create(){
         return view('admin.backend.financial_update_list_items.create');
     }
+
+
+    public function store(Request $request){
+
+       FinancialUpdateListItem::create([
+                'title' => $request->title,
+                'icon' => $request->icon,
+                'description' => $request->description,
+            ]);
+
+            $notification = array(
+                'message' => 'Financial Update List Item Inserted Successfully',
+                'alert-type' => 'success'
+            );
+
+        return redirect()->route('admin.backend.financial_update_list_items.index')->with($notification);
+    }
 }
