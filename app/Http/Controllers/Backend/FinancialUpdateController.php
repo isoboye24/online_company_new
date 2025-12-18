@@ -47,4 +47,9 @@ class FinancialUpdateController extends Controller
         }
         return redirect()->route('admin.backend.financial_updates.index')->with($notification);
     }
+
+    public function edit($id){
+        $financial_update = FinancialUpdate::find($id);
+        return view('admin/backend/financial_updates.edit', compact('financial_update'));
+    }
 }
