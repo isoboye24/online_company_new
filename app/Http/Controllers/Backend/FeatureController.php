@@ -56,7 +56,7 @@ class FeatureController extends Controller
         return redirect()->route('admin.backend.features.index')->with($notification);
     }
 
-     public function destroy($id)
+    public function destroy($id)
     {
         $item = Feature::find($id);
 

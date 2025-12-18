@@ -53,4 +53,23 @@ class ClarifyListItemController extends Controller
 
         return redirect()->route('admin.backend.clarify_list_items.index')->with($notification);
     }
+
+    public function destroy($id)
+    {
+        $item = ClarifyListItems::find($id);
+
+        if (!$item) {
+            return redirect()->route('admin.backend.clarify_list_items.index')->with([
+                'message' => 'Clarify list item not found',
+                'alert-type' => 'error'
+            ]);
+        }
+
+        $item->delete();
+
+        return redirect()->route('admin.backend.clarify_list_items.index')->with([
+            'message' => 'Clarify list item deleted successfully',
+            'alert-type' => 'success'
+        ]);
+    }
 }
