@@ -1,5 +1,6 @@
 @php
 $financial_update = App\Models\FinancialUpdate::first();
+$financial_update_list_items = App\Models\FinancialUpdateListItem::latest()->get();
 @endphp
 
 <div class="lonyo-section-padding4 position-relative">
@@ -17,29 +18,28 @@ $financial_update = App\Models\FinancialUpdate::first();
 
 
                     <div class="mt-50">
+
+                        <!-- Tabs -->
                         <ul class="tabs">
-                            <li class="active-tab">
-                                <img src="{{ asset('frontend/assets/images/v1/tv.svg') }}" alt="">
-                                <h4>Unified Dashboard</h4>
+                            @foreach($financial_update_list_items as $index => $item)
+                            <li class="{{ $index === 0 ? 'active-tab' : '' }}">
+                                <img src="{{ asset('frontend/assets/images/v1/'.$item->icon.'.svg') }}" alt="">
+                                <h4>{{ $item->title }}</h4>
                             </li>
-                            <li>
-                                <img src="{{ asset('frontend/assets/images/v1/alerm.svg') }}" alt="">
-                                <h4>Real-Time Updates</h4>
-                            </li>
+                            @endforeach
                         </ul>
+
+                        <!-- Tabs Content -->
                         <ul class="tabs-content">
-                            <li>
-                                View all your accounts, transactions & investments in one central location. See
-                                every credit & debit transaction as it happens across all your accounts. Get a
-                                complete view of your expenses with expense categories.
+                            @foreach($financial_update_list_items as $index => $item)
+                            <li class="{{ $index === 0 ? 'active-tab' : '' }}">
+                                {{ $item->description }}
                             </li>
-                            <li>
-                                This feature ensures you can easily stay on top of your finances by consolidating
-                                all updates into a single dashboard.View all your accounts, transactions iew of your
-                                expenses with expense categories.
-                            </li>
+                            @endforeach
                         </ul>
+
                     </div>
+
                 </div>
             </div>
         </div>
