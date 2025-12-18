@@ -95,4 +95,27 @@ class FinancialUpdateController extends Controller
 
         return redirect()->route('admin.backend.financial_updates.index')->with($notification);
     }
+
+    public function destroy($id){
+        $item = FinancialUpdate::find($id);
+
+        if (!$item) {
+            return redirect()->route('admin.backend.financial_updates.index')->with([
+                'message' => 'Financial Update not found',
+                'alert-type' => 'error'
+            ]);
+        }
+
+        // Delete image safely
+        if ($item->image && file_exists(public_path($item->image))) {
+            unlink(public_path($item->image));
+        }
+
+        $item->delete();
+
+        return redirect()->route('admin.backend.financial_updates.index')->with([
+            'message' => 'Financial Update deleted successfully',
+            'alert-type' => 'success'
+        ]);
+    }
 }
