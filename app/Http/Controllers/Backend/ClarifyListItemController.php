@@ -31,4 +31,26 @@ class ClarifyListItemController extends Controller
 
         return redirect()->route('admin.backend.clarify_list_items.index')->with($notification);
     }
+
+    public function edit($id){
+        $clarify_list_item = ClarifyListItems::find($id);
+        return view('admin/backend/clarify_list_items.edit', compact('clarify_list_item'));
+    }
+
+    public function update(Request $request){
+        $clarify_list_item_id = $request->id;
+
+            ClarifyListItems::find($clarify_list_item_id)->update([
+                'title' => $request->title,
+                'description' => $request->description,
+            ]);
+
+            $notification = array(
+                'message' => 'Clarify list item Updated Successfully',
+                'alert-type' => 'success'
+            );
+
+
+        return redirect()->route('admin.backend.clarify_list_items.index')->with($notification);
+    }
 }
