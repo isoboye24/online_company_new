@@ -116,6 +116,11 @@
                                 <a href="{{ route('admin.backend.financial_updates.index') }}" class="tp-link">All
                                     Financial Updates</a>
                             </li>
+                            <li>
+                                <a href="{{ route('admin.backend.financial_update_list_items.index') }}"
+                                    class="tp-link">All
+                                    Financial Update List Items</a>
+                            </li>
                         </ul>
                     </div>
                 </li>

@@ -5,6 +5,7 @@ use App\Http\Controllers\Backend\ClarifyController;
 use App\Http\Controllers\Backend\ClarifyListItemController;
 use App\Http\Controllers\Backend\FeatureController;
 use App\Http\Controllers\Backend\FinancialUpdateController;
+use App\Http\Controllers\Backend\FinancialUpdateListItemController;
 use App\Http\Controllers\Backend\ProfileController;
 use App\Http\Controllers\Backend\ReviewController;
 use App\Http\Controllers\Backend\SliderController;
@@ -46,6 +47,7 @@ Route::middleware('auth')->prefix('admin/backend')->name('admin.backend.')->grou
      Route::resource('clarifies', ClarifyController::class);
      Route::resource('clarify_list_items', ClarifyListItemController::class);
      Route::resource('financial_updates', FinancialUpdateController::class);
+     Route::resource('financial_update_list_items', FinancialUpdateListItemController::class);
 });
 
 Route::middleware('auth')->group(function () {
