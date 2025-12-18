@@ -95,6 +95,10 @@
                             <li>
                                 <a href="{{ route('admin.backend.clarifies.index') }}" class="tp-link">All Clarifies</a>
                             </li>
+                            <li>
+                                <a href="{{ route('admin.backend.clarify_list_items.index') }}" class="tp-link">All
+                                    Clarifies List Items</a>
+                            </li>
                         </ul>
                     </div>
                 </li>

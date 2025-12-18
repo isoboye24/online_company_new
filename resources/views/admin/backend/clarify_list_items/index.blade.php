@@ -31,7 +31,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach ($features as $key=> $item)
+                                @foreach ($clarify_list_items as $key=> $item)
                                 <tr>
                                     <!-- <td>{{ $key+1 }}</td> -->
                                     <td>{{ $item->title }}</td>

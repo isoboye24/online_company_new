@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Backend\AdminController;
 use App\Http\Controllers\Backend\ClarifyController;
+use App\Http\Controllers\Backend\ClarifyListItemController;
 use App\Http\Controllers\Backend\FeatureController;
 use App\Http\Controllers\Backend\ProfileController;
 use App\Http\Controllers\Backend\ReviewController;
@@ -42,6 +43,7 @@ Route::middleware('auth')->prefix('admin/backend')->name('admin.backend.')->grou
      Route::resource('sliders', SliderController::class);
      Route::resource('features', FeatureController::class);
      Route::resource('clarifies', ClarifyController::class);
+     Route::resource('clarify_list_items', ClarifyListItemController::class);
 });
 
 Route::middleware('auth')->group(function () {
