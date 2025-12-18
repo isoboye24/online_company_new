@@ -15,6 +15,8 @@ $clarify = App\Models\Clarify::first();
                     <h2>{{$clarify->title}}</h2>
                     <p class="data mt-3"> {{$clarify->description}}</p>
 
+
+
                     <div class="lonyo-faq-wrap1 mt-50">
                         <div class="lonyo-faq-item open" data-aos="fade-up" data-aos-duration="500">
                             <div class="lonyo-faq-header">
