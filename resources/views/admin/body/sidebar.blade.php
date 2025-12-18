@@ -103,6 +103,23 @@
                     </div>
                 </li>
 
+                <!-- Clarify -->
+                <li>
+                    <a href="#FinancialUpdates" data-bs-toggle="collapse">
+                        <i data-feather="alert-octagon"></i>
+                        <span>Financial Setup </span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <div class="collapse" id="FinancialUpdates">
+                        <ul class="nav-second-level">
+                            <li>
+                                <a href="{{ route('admin.backend.financial_updates.index') }}" class="tp-link">All
+                                    Financial Updates</a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
 
 
                 <li class="menu-title mt-2">General</li>
