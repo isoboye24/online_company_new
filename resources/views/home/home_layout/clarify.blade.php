@@ -1,5 +1,6 @@
 @php
 $clarify = App\Models\Clarify::first();
+$clarify_list_items = App\Models\ClarifyListItems::latest()->get();
 @endphp
 
 <section class="lonyo-section-padding6">
@@ -16,11 +17,11 @@ $clarify = App\Models\Clarify::first();
                     <p class="data mt-3"> {{$clarify->description}}</p>
 
 
-
+                    @foreach($clarify_list_items as $item)
                     <div class="lonyo-faq-wrap1 mt-50">
                         <div class="lonyo-faq-item open" data-aos="fade-up" data-aos-duration="500">
                             <div class="lonyo-faq-header">
-                                <h4>Real-Time Expense Tracking:</h4>
+                                <h4>{{$item->title}}</h4>
                                 <div class="lonyo-active-icon">
                                     <img class="plasicon" src="{{ asset('frontend/assets/images/v1/mynus.svg') }}"
                                         alt="">
@@ -29,44 +30,13 @@ $clarify = App\Models\Clarify::first();
                                 </div>
                             </div>
                             <div class="lonyo-faq-body">
-                                <p>Automatically and syncs with bank accounts and credit cards to provide instant
-                                    updates on spending, helping users stay aware of their all daily transactions.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="lonyo-faq-item" data-aos="fade-up" data-aos-duration="700">
-                            <div class="lonyo-faq-header">
-                                <h4>Comprehensive Financial Overview:</h4>
-                                <div class="lonyo-active-icon">
-                                    <img class="plasicon" src="{{ asset('frontend/assets/images/v1/mynus.svg') }}"
-                                        alt="">
-                                    <img class="mynusicon" src="{{ asset('frontend/assets/images/v1/plas.svg') }}"
-                                        alt="">
-                                </div>
-                            </div>
-                            <div class="lonyo-faq-body">
-                                <p>Automatically and syncs with bank accounts and credit cards to provide instant
-                                    updates on spending, helping users stay aware of their all daily transactions.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="lonyo-faq-item" data-aos="fade-up" data-aos-duration="900">
-                            <div class="lonyo-faq-header">
-                                <h4>Stress-Reducing Automation:</h4>
-                                <div class="lonyo-active-icon">
-                                    <img class="plasicon" src="{{ asset('frontend/assets/images/v1/mynus.svg') }}"
-                                        alt="">
-                                    <img class="mynusicon" src="{{ asset('frontend/assets/images/v1/plas.svg') }}"
-                                        alt="">
-                                </div>
-                            </div>
-                            <div class="lonyo-faq-body">
-                                <p>Automatically and syncs with bank accounts and credit cards to provide instant
-                                    updates on spending, helping users stay aware of their all daily transactions.
+                                <p>{{$item->description}}
                                 </p>
                             </div>
                         </div>
                     </div>
+                    @endforeach
+
                 </div>
             </div>
         </div>
