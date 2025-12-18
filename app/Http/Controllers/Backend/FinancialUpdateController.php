@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Backend;
 use App\Http\Controllers\Controller;
 use App\Models\FinancialUpdate;
 use Illuminate\Http\Request;
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\ImageManager;
 
 class FinancialUpdateController extends Controller
 {
@@ -15,5 +17,34 @@ class FinancialUpdateController extends Controller
 
     public function create(){
         return view('admin.backend.financial_updates.create');
+    }
+
+    public function store(Request $request){
+        if ($request->file('image')) {
+            $image = $request->file('image');
+            $manager = new ImageManager(new Driver());
+            $name_gen = hexdec(uniqid()).'.'.$image->getClientOriginalExtension();
+            $img = $manager->read($image);
+            $img->resize(306,618)->save(public_path('upload/financial_update/'.$name_gen));
+            $save_url = 'upload/financial_update/'.$name_gen;
+
+            FinancialUpdate::create([
+                'title' => $request->title,
+                'description' => $request->description,
+                'image' => $save_url ?? 'upload/no_image.jpg',
+            ]);
+
+            $notification = array(
+                'message' => 'Financial update Inserted Successfully',
+                'alert-type' => 'success'
+            );
+        }
+        else{
+            $notification = array(
+                    'message' => 'Please, fill up all the fields',
+                    'alert-type' => 'warning'
+                );
+        }
+        return redirect()->route('admin.backend.financial_updates.index')->with($notification);
     }
 }
