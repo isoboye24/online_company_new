@@ -81,6 +81,24 @@
                                                         </div>
                                                     </div>
 
+                                                    <div class="form-group mb-3 row">
+                                                        <label class="form-label">Usability Photo</label>
+                                                        <div class="col-lg-12 col-xl-12">
+                                                            <input class="form-control" type="file" name="image"
+                                                                id="image">
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group mb-3 row">
+                                                        <label class="form-label"> </label>
+                                                        <div class="col-lg-12 col-xl-12">
+                                                            <img id="showImage" src="{{ url('upload/no_image.jpg') }}"
+                                                                class="rounded-circle avatar-xxl img-thumbnail float-start"
+                                                                alt="image slider">
+
+                                                        </div>
+                                                    </div>
+
                                                     <button type="submit" class="btn btn-primary">Save Changes</button>
 
                                                 </div>
