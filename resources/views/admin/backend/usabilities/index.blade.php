@@ -25,7 +25,6 @@
                                 <tr>
                                     <!-- <th>Sl</th> -->
                                     <th>Title</th>
-                                    <th>Image</th>
                                     <th>Description</th>
                                     <th>Video Link</th>
                                     <th>Contact Text</th>

@@ -12,4 +12,8 @@ class UsabilityController extends Controller
         $usabilities = Usability::latest()->get();
         return view('admin.backend.usabilities.index', compact('usabilities'));
     }
+
+    public function create(){
+        return view('admin.backend.usabilities.create');
+    }
 }
