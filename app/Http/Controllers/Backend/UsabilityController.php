@@ -50,4 +50,9 @@ class UsabilityController extends Controller
         }
         return redirect()->route('admin.backend.usabilities.index')->with($notification);
     }
+
+    public function edit($id){
+        $usability = Usability::find($id);
+        return view('admin/backend/usabilities.edit', compact('usability'));
+    }
 }

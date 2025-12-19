@@ -9,7 +9,7 @@
 
         <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
             <div class="flex-grow-1">
-                <h4 class="fs-18 fw-semibold m-0">Edit Clarify
+                <h4 class="fs-18 fw-semibold m-0">Edit Usability
                 </h4>
             </div>
         </div>
@@ -30,19 +30,20 @@
                                             <div class="card-header">
                                                 <div class="row align-items-center">
                                                     <div class="col">
-                                                        <h4 class="card-title mb-0">Edit Clarify</h4>
+                                                        <h4 class="card-title mb-0">Edit Usability</h4>
                                                     </div>
                                                     <!--end col-->
                                                 </div>
                                             </div>
 
-                                            <form action="{{ route('admin.backend.clarifies.update', $clarify->id) }}"
+                                            <form
+                                                action="{{ route('admin.backend.usabilities.update', $usability->id) }}"
                                                 method="POST" enctype="multipart/form-data">
 
                                                 @csrf
                                                 @method('PUT')
 
-                                                <input type="hidden" name="id" value="{{ $clarify->id }}">
+                                                <input type="hidden" name="id" value="{{ $usability->id }}">
 
                                                 <div class="card-body">
 
@@ -50,7 +51,7 @@
                                                         <label class="form-label"> Title</label>
                                                         <div class="col-lg-12 col-xl-12">
                                                             <input class="form-control" type="text" name="title"
-                                                                value="{{ $clarify->title }}">
+                                                                value="{{ $usability->title }}">
                                                         </div>
                                                     </div>
 
@@ -58,12 +59,36 @@
                                                         <label class="form-label">Description</label>
                                                         <div class="col-lg-12 col-xl-12">
                                                             <textarea name="description"
-                                                                class="form-control">{{ $clarify->description }}</textarea>
+                                                                class="form-control">{{ $usability->description }}</textarea>
                                                         </div>
                                                     </div>
 
                                                     <div class="form-group mb-3 row">
-                                                        <label class="form-label">Clarify Image</label>
+                                                        <label class="form-label"> Video link</label>
+                                                        <div class="col-lg-12 col-xl-12">
+                                                            <input class="form-control" type="text" name="title"
+                                                                value="{{ $usability->video_link }}">
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group mb-3 row">
+                                                        <label class="form-label"> Button text</label>
+                                                        <div class="col-lg-12 col-xl-12">
+                                                            <input class="form-control" type="text" name="title"
+                                                                value="{{ $usability->contact_text }}">
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group mb-3 row">
+                                                        <label class="form-label"> Button link</label>
+                                                        <div class="col-lg-12 col-xl-12">
+                                                            <input class="form-control" type="text" name="title"
+                                                                value="{{ $usability->contact_link }}">
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group mb-3 row">
+                                                        <label class="form-label">Usability Photo</label>
                                                         <div class="col-lg-12 col-xl-12">
                                                             <input class="form-control" type="file" name="image"
                                                                 id="image">
@@ -73,9 +98,9 @@
                                                     <div class="form-group mb-3 row">
                                                         <label class="form-label"> </label>
                                                         <div class="col-lg-12 col-xl-12">
-                                                            <img id="showImage" src="{{ asset($clarify->image) }}"
+                                                            <img id="showImage" src="{{ asset($usability->image) }}"
                                                                 class="rounded-circle avatar-xxl img-thumbnail float-start"
-                                                                alt="image clarify">
+                                                                alt="Photo Usability">
 
                                                         </div>
                                                     </div>
