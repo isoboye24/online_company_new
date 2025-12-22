@@ -41,10 +41,12 @@ $usability_list_items = App\Models\UsabilityListItem::orderBy('id')
                             alt="">
                     </div>
                     <div class="lonyo-process-title">
-                        <h4>{{ $item->title }}</h4>
+                        <h4 class="editable-title" contenteditable="{{ auth()->check() ? 'true': 'false' }}"
+                            data-id="{{ optional($item)->id }}">{{ $item->title }}</h4>
                     </div>
                     <div class="lonyo-process-data">
-                        <p>{{ $item->description }}</p>
+                        <p class="editable-description" contenteditable="{{ auth()->check() ? 'true': 'false' }}"
+                            data-id="{{ optional($item)->id }}">{{ $item->description }}</p>
                     </div>
                 </div>
             </div>
@@ -54,3 +56,53 @@ $usability_list_items = App\Models\UsabilityListItem::orderBy('id')
         </div>
     </div>
 </div>
+
+
+{{-- CSRF Token  --}}
+<meta name="csrf-token" content="{{ csrf_token() }}">
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    function saveChanges(element) {
+        let connectId = element.dataset.id;
+        let field = element.classList.contains("editable-title") ? "title" : "description";
+        let newValue = element.innerText.trim();
+
+        fetch(`/update-usability-connect-list-item/${connectId}`, {
+                method: "POST",
+                headers: {
+                    "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute(
+                        "content"),
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    [field]: newValue
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    console.log(`${field} updated successfully`);
+                }
+            })
+            .catch(error => console.error("Error:", error));
+    }
+
+    // Auto save on Enter Key
+    document.addEventListener("keydown", function(e) {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            saveChanges(e.target);
+        }
+    });
+
+    // Auto save on losing foucs
+    document.querySelectorAll(".editable-title, .editable-description").forEach(el => {
+        el.addEventListener("blur", function() {
+            saveChanges(el);
+        });
+    });
+
+});
+</script>

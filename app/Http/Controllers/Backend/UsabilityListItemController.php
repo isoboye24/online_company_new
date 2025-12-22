@@ -72,4 +72,19 @@ class UsabilityListItemController extends Controller
             'alert-type' => 'success'
         ]);
     }
+
+    public function updateUsabilityConnectListItem(Request $request, $id){
+        $usability_list_item = UsabilityListItem::findOrFail($id);
+
+        if($request->has('title')){
+            $usability_list_item->title = $request->title;
+        }
+
+        if($request->has('description')){
+            $usability_list_item->description = $request->description;
+        }
+
+        $usability_list_item->save();
+        return response()->json(['success' => true]);
+    }
 }

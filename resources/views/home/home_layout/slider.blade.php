@@ -8,13 +8,14 @@ $slider = App\Models\Slider::first();
             <div class="col-lg-7 d-flex align-items-center">
                 <div class="lonyo-hero-content" data-aos="fade-up" data-aos-duration="700">
 
-                    <h2 id="slider-title" contenteditable="{{ auth()->check() ? 'true': 'false' }}"
-                        data-id="{{ optional($slider)->id }}">
+                    <h1 id="slider-title" contenteditable="{{ auth()->check() ? 'true': 'false' }}"
+                        data-id="{{ optional($slider)->id }}" class="hero-title">
                         {{ optional($slider)->title ?? 'Edit Slider Title' }}
-                    </h2>
+                    </h1>
 
                     <p class="text mt-4" id="slider-description"
-                        contenteditable="{{ auth()->check() ? 'true': 'false' }}" data-id="{{ $slider->id }}">
+                        contenteditable="{{ auth()->check() ? 'true': 'false' }}" data-id="{{ $slider->id }}"
+                        class="text">
                         {{ $slider->description }}
                     </p>
 

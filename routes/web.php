@@ -60,4 +60,5 @@ Route::middleware('auth')->group(function () {
     Route::post('/edit-reviews/{id}', [SliderController::class, 'editReviews']);
     Route::post('/edit-answers/{id}', [SliderController::class, 'editAnswers']);
     Route::post('/edit-financial-updates/{id}', [SliderController::class, 'editFinancialUpdateFrontend']);
+    Route::post('/update-usability-connect-list-item/{id}', [UsabilityListItemController::class, 'updateUsabilityConnectListItem']);
 });
