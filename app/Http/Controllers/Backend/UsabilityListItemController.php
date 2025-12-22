@@ -36,4 +36,21 @@ class UsabilityListItemController extends Controller
         $usability_list_item = UsabilityListItem::find($id);
         return view('admin/backend/usability_list_items.edit', compact('usability_list_item'));
     }
+
+    public function update(Request $request){
+        $usability_list_item_id = $request->id;
+
+            UsabilityListItem::find($usability_list_item_id)->update([
+                'title' => $request->title,
+                'description' => $request->description,
+            ]);
+
+            $notification = array(
+                'message' => 'Usability list item Updated Successfully',
+                'alert-type' => 'success'
+            );
+
+
+        return redirect()->route('admin.backend.usability_list_items.index')->with($notification);
+    }
 }
