@@ -53,4 +53,23 @@ class UsabilityListItemController extends Controller
 
         return redirect()->route('admin.backend.usability_list_items.index')->with($notification);
     }
+
+    public function destroy($id)
+    {
+        $item = UsabilityListItem::find($id);
+
+        if (!$item) {
+            return redirect()->route('admin.backend.usability_list_items.index')->with([
+                'message' => 'Usability list item not found',
+                'alert-type' => 'error'
+            ]);
+        }
+
+        $item->delete();
+
+        return redirect()->route('admin.backend.usability_list_items.index')->with([
+            'message' => 'Usability list item deleted successfully',
+            'alert-type' => 'success'
+        ]);
+    }
 }
