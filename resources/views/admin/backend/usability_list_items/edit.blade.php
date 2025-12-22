@@ -9,7 +9,7 @@
 
         <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
             <div class="flex-grow-1">
-                <h4 class="fs-18 fw-semibold m-0">Edit Usability
+                <h4 class="fs-18 fw-semibold m-0">Edit Usability List Item
                 </h4>
             </div>
         </div>
@@ -30,20 +30,20 @@
                                             <div class="card-header">
                                                 <div class="row align-items-center">
                                                     <div class="col">
-                                                        <h4 class="card-title mb-0">Edit Usability</h4>
+                                                        <h4 class="card-title mb-0">Edit Usability List Item</h4>
                                                     </div>
                                                     <!--end col-->
                                                 </div>
                                             </div>
 
                                             <form
-                                                action="{{ route('admin.backend.usabilities.update', $usability->id) }}"
+                                                action="{{ route('admin.backend.usability_list_items.update', $usability_list_item->id) }}"
                                                 method="POST" enctype="multipart/form-data">
 
                                                 @csrf
                                                 @method('PUT')
 
-                                                <input type="hidden" name="id" value="{{ $usability->id }}">
+                                                <input type="hidden" name="id" value="{{ $usability_list_item->id }}">
 
                                                 <div class="card-body">
 
@@ -51,7 +51,7 @@
                                                         <label class="form-label"> Title</label>
                                                         <div class="col-lg-12 col-xl-12">
                                                             <input class="form-control" type="text" name="title"
-                                                                value="{{ $usability->title }}">
+                                                                value="{{ $usability_list_item->title }}">
                                                         </div>
                                                     </div>
 
@@ -59,49 +59,7 @@
                                                         <label class="form-label">Description</label>
                                                         <div class="col-lg-12 col-xl-12">
                                                             <textarea name="description"
-                                                                class="form-control">{{ $usability->description }}</textarea>
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="form-group mb-3 row">
-                                                        <label class="form-label"> Video link</label>
-                                                        <div class="col-lg-12 col-xl-12">
-                                                            <input class="form-control" type="text" name="title"
-                                                                value="{{ $usability->video_link }}">
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="form-group mb-3 row">
-                                                        <label class="form-label"> Button text</label>
-                                                        <div class="col-lg-12 col-xl-12">
-                                                            <input class="form-control" type="text" name="title"
-                                                                value="{{ $usability->contact_text }}">
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="form-group mb-3 row">
-                                                        <label class="form-label"> Button link</label>
-                                                        <div class="col-lg-12 col-xl-12">
-                                                            <input class="form-control" type="text" name="title"
-                                                                value="{{ $usability->contact_link }}">
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="form-group mb-3 row">
-                                                        <label class="form-label">Usability Photo</label>
-                                                        <div class="col-lg-12 col-xl-12">
-                                                            <input class="form-control" type="file" name="image"
-                                                                id="image">
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="form-group mb-3 row">
-                                                        <label class="form-label"> </label>
-                                                        <div class="col-lg-12 col-xl-12">
-                                                            <img id="showImage" src="{{ asset($usability->image) }}"
-                                                                class="rounded-circle avatar-xxl img-thumbnail float-start"
-                                                                alt="Photo Usability">
-
+                                                                class="form-control">{{ $usability_list_item->description }}</textarea>
                                                         </div>
                                                     </div>
 

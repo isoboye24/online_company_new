@@ -31,4 +31,9 @@ class UsabilityListItemController extends Controller
 
         return redirect()->route('admin.backend.usability_list_items.index')->with($notification);
     }
+
+    public function edit($id){
+        $usability_list_item = UsabilityListItem::find($id);
+        return view('admin/backend/usability_list_items.edit', compact('usability_list_item'));
+    }
 }
