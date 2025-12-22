@@ -25,6 +25,7 @@
                                 <tr>
                                     <!-- <th>Sl</th> -->
                                     <th>Title</th>
+                                    <th>Photo</th>
                                     <th>Description</th>
                                     <th>Video Link</th>
                                     <th>Contact Text</th>
@@ -39,6 +40,9 @@
                                     <td>{{ $item->title }}</td>
                                     <td> <img src="{{ asset($item->image) }}" style="width:70px; height:40px;"> </td>
                                     <td>{{ Str::limit($item->description, 50, '...')  }}</td>
+                                    <td>{{ $item->video_link }}</td>
+                                    <td>{{ $item->contact_text }}</td>
+                                    <td>{{ $item->contact_link }}</td>
                                     <td class="">
                                         <a href="#" class="btn btn-warning btn-sm"><i class="fa-solid fa-eye"></i></a>
                                         <a href="{{route('admin.backend.usabilities.edit', $item->id)}}"
