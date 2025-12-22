@@ -15,7 +15,7 @@
                     <div class="card-header d-flex justify-content-between align-items-center">
                         <h5 class="card-title mb-0">All Usability Connect List Items</h5>
                         <a href="{{ route('admin.backend.usability_list_items.create') }}" class="btn btn-success">Add
-                            Usability</a>
+                            Usability Connect List Items</a>
                     </div><!-- end card header -->
 
 
