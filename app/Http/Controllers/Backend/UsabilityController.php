@@ -104,4 +104,27 @@ class UsabilityController extends Controller
 
         return redirect()->route('admin.backend.usabilities.index')->with($notification);
     }
+
+    public function destroy($id){
+        $item = Usability::find($id);
+
+        if (!$item) {
+            return redirect()->route('admin.backend.usabilities.index')->with([
+                'message' => 'Slider not found',
+                'alert-type' => 'error'
+            ]);
+        }
+
+        // Delete image safely
+        if ($item->image && file_exists(public_path($item->image))) {
+            unlink(public_path($item->image));
+        }
+
+        $item->delete();
+
+        return redirect()->route('admin.backend.usabilities.index')->with([
+            'message' => 'Usability deleted successfully',
+            'alert-type' => 'success'
+        ]);
+    }
 }
