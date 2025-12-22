@@ -136,7 +136,13 @@
                         <ul class="nav-second-level">
                             <li>
                                 <a href="{{ route('admin.backend.usabilities.index') }}" class="tp-link">All
-                                    Usabilities</a>
+                                    Usabilities
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('admin.backend.usability_list_items.index') }}" class="tp-link">All
+                                    Usability Connect List
+                                </a>
                             </li>
                         </ul>
                     </div>

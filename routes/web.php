@@ -10,6 +10,7 @@ use App\Http\Controllers\Backend\ProfileController;
 use App\Http\Controllers\Backend\ReviewController;
 use App\Http\Controllers\Backend\SliderController;
 use App\Http\Controllers\Backend\UsabilityController;
+use App\Http\Controllers\Backend\UsabilityListItemController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -50,6 +51,7 @@ Route::middleware('auth')->prefix('admin/backend')->name('admin.backend.')->grou
      Route::resource('financial_updates', FinancialUpdateController::class);
      Route::resource('financial_update_list_items', FinancialUpdateListItemController::class);
      Route::resource('usabilities', UsabilityController::class);
+     Route::resource('usability_list_items', UsabilityListItemController::class);
 });
 
 Route::middleware('auth')->group(function () {
