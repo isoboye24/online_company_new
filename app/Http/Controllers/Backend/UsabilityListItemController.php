@@ -16,4 +16,19 @@ class UsabilityListItemController extends Controller
     public function create(){
         return view('admin.backend.usability_list_items.create');
     }
+
+    public function store(Request $request){
+
+       UsabilityListItem::create([
+                'title' => $request->title,
+                'description' => $request->description,
+            ]);
+
+            $notification = array(
+                'message' => 'Usability item list Inserted Successfully',
+                'alert-type' => 'success'
+            );
+
+        return redirect()->route('admin.backend.usability_list_items.index')->with($notification);
+    }
 }
