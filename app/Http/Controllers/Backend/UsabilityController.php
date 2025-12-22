@@ -25,7 +25,7 @@ class UsabilityController extends Controller
             $manager = new ImageManager(new Driver());
             $name_gen = hexdec(uniqid()).'.'.$image->getClientOriginalExtension();
             $img = $manager->read($image);
-            $img->resize(306,618)->save(public_path('upload/usability/'.$name_gen));
+            $img->resize(560,400)->save(public_path('upload/usability/'.$name_gen));
             $save_url = 'upload/usability/'.$name_gen;
 
             Usability::create([
@@ -65,7 +65,7 @@ class UsabilityController extends Controller
             $manager = new ImageManager(new Driver());
             $name_gen = hexdec(uniqid()).'.'.$image->getClientOriginalExtension();
             $img = $manager->read($image);
-            $img->resize(306,618)->save(public_path('upload/usability/'.$name_gen));
+            $img->resize(560,400)->save(public_path('upload/usability/'.$name_gen));
             $save_url = 'upload/usability/'.$name_gen;
 
             // Delete image safely
