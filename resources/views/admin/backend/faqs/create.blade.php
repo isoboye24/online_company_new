@@ -9,7 +9,7 @@
 
         <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
             <div class="flex-grow-1">
-                <h4 class="fs-18 fw-semibold m-0">Add Usability Connect List Item
+                <h4 class="fs-18 fw-semibold m-0">Add FAQ
                 </h4>
             </div>
         </div>
@@ -29,30 +29,29 @@
                                             <div class="card-header">
                                                 <div class="row align-items-center">
                                                     <div class="col">
-                                                        <h4 class="card-title mb-0">Add Connect List Item</h4>
+                                                        <h4 class="card-title mb-0">Add FAQ</h4>
                                                     </div>
                                                     <!--end col-->
                                                 </div>
                                             </div>
 
-                                            <form action="{{ route('admin.backend.usability_list_items.store') }}"
-                                                method="POST" enctype="multipart/form-data">
+                                            <form action="{{ route('admin.backend.faqs.store') }}" method="POST"
+                                                enctype="multipart/form-data">
                                                 @csrf
 
                                                 <div class="card-body">
                                                     <div class="form-group mb-3 row">
-                                                        <label class="form-label"> Title</label>
+                                                        <label class="form-label"> Question</label>
                                                         <div class="col-lg-12 col-xl-12">
-                                                            <input class="form-control" type="text" name="title"
+                                                            <input class="form-control" type="text" name="question"
                                                                 value="">
                                                         </div>
                                                     </div>
 
                                                     <div class="form-group mb-3 row">
-                                                        <label class="form-label">Description</label>
+                                                        <label class="form-label">Answer</label>
                                                         <div class="col-lg-12 col-xl-12">
-                                                            <textarea name="description"
-                                                                class="form-control"></textarea>
+                                                            <textarea name="answer" class="form-control"></textarea>
                                                         </div>
                                                     </div>
 

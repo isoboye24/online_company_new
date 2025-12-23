@@ -12,4 +12,8 @@ class FAQController extends Controller
         $faqs = FAQ::latest()->get();
         return view('admin.backend.faqs.index', compact('faqs'));
     }
+
+    public function create(){
+        return view('admin.backend.faqs.create');
+    }
 }
