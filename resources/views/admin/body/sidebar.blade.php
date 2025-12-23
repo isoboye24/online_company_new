@@ -148,6 +148,24 @@
                     </div>
                 </li>
 
+                <!-- Usability -->
+                <li>
+                    <a href="#faq" data-bs-toggle="collapse">
+                        <i data-feather="dollar-sign"></i>
+                        <span>FAQ Setup </span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <div class="collapse" id="faq">
+                        <ul class="nav-second-level">
+                            <li>
+                                <a href="{{ route('admin.backend.faqs.index') }}" class="tp-link">All FAQs
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+
 
 
                 <li class="menu-title mt-2">General</li>

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Backend\AdminController;
 use App\Http\Controllers\Backend\ClarifyController;
 use App\Http\Controllers\Backend\ClarifyListItemController;
+use App\Http\Controllers\Backend\FAQController;
 use App\Http\Controllers\Backend\FeatureController;
 use App\Http\Controllers\Backend\FinancialUpdateController;
 use App\Http\Controllers\Backend\FinancialUpdateListItemController;
@@ -52,6 +53,7 @@ Route::middleware('auth')->prefix('admin/backend')->name('admin.backend.')->grou
      Route::resource('financial_update_list_items', FinancialUpdateListItemController::class);
      Route::resource('usabilities', UsabilityController::class);
      Route::resource('usability_list_items', UsabilityListItemController::class);
+     Route::resource('faqs', FAQController::class);
 });
 
 Route::middleware('auth')->group(function () {
