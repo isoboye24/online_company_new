@@ -31,4 +31,9 @@ class FAQController extends Controller
 
         return redirect()->route('admin.backend.faqs.index')->with($notification);
     }
+
+    public function edit($id){
+        $faq = FAQ::find($id);
+        return view('admin/backend/faqs.edit', compact('faq'));
+    }
 }
