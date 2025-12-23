@@ -36,4 +36,21 @@ class FAQController extends Controller
         $faq = FAQ::find($id);
         return view('admin/backend/faqs.edit', compact('faq'));
     }
+
+    public function update(Request $request){
+        $faq_id = $request->id;
+
+            FAQ::find($faq_id)->update([
+                'question' => $request->question,
+                'answer' => $request->answer,
+            ]);
+
+            $notification = array(
+                'message' => 'FAQ Updated Successfully',
+                'alert-type' => 'success'
+            );
+
+
+        return redirect()->route('admin.backend.faqs.index')->with($notification);
+    }
 }

@@ -35,7 +35,6 @@
                                     <td>{{ Str::limit($item->question, 50, '...') }}</td>
                                     <td>{{ Str::limit($item->answer, 50, '...')  }}</td>
                                     <td class="">
-                                        <a href="#" class="btn btn-warning btn-sm"><i class="fa-solid fa-eye"></i></a>
                                         <a href="{{route('admin.backend.faqs.edit', $item->id)}}"
                                             class="btn btn-success btn-sm"><i class="fa-solid fa-pencil"></i></a>
                                         <form action="{{ route('admin.backend.faqs.destroy', $item->id) }}"
