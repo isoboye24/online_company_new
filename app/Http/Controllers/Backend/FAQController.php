@@ -16,4 +16,19 @@ class FAQController extends Controller
     public function create(){
         return view('admin.backend.faqs.create');
     }
+
+    public function store(Request $request){
+
+       FAQ::create([
+                'question' => $request->question,
+                'answer' => $request->answer,
+            ]);
+
+            $notification = array(
+                'message' => 'FAQ Inserted Successfully',
+                'alert-type' => 'success'
+            );
+
+        return redirect()->route('admin.backend.faqs.index')->with($notification);
+    }
 }
