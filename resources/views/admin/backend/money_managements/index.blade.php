@@ -38,7 +38,6 @@
                                     <td> <img src="{{ asset($item->image) }}" style="width:70px; height:40px;"> </td>
                                     <td>{{ Str::limit($item->description, 50, '...')  }}</td>
                                     <td class="">
-                                        <a href="#" class="btn btn-warning btn-sm"><i class="fa-solid fa-eye"></i></a>
                                         <a href="{{route('admin.backend.money_managements.edit', $item->id)}}"
                                             class="btn btn-success btn-sm"><i class="fa-solid fa-pencil"></i></a>
                                         <form action="{{ route('admin.backend.money_managements.destroy', $item->id) }}"
