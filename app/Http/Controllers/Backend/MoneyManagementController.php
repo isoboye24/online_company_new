@@ -12,4 +12,8 @@ class MoneyManagementController extends Controller
         $money_managements = MoneyManagement::latest()->get();
         return view('admin.backend.money_managements.index', compact('money_managements'));
     }
+
+    public function create(){
+        return view('admin.backend.money_managements.create');
+    }
 }
