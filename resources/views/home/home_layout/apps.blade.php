@@ -13,8 +13,12 @@ $money_management = App\Models\MoneyManagement::first();
             </div>
             <div class="col-lg-6">
                 <div class="lonyo-default-content lonyo-cta-wrap" data-aos="fade-up" data-aos-duration="700">
-                    <h2>{{$money_management->title}}</h2>
-                    <p>{{$money_management->description}}</p>
+                    <h2 id="editable-title" contenteditable="{{ auth()->check() ? 'true': 'false' }}"
+                        data-id="{{ $money_management->id }}">{{ $money_management->title }}
+                    </h2>
+                    <p id="editable-description" contenteditable="{{ auth()->check() ? 'true': 'false' }}"
+                        data-id="{{ $money_management->id }}">{{ $money_management->description }}
+                    </p>
                     <div class="lonyo-cta-info mt-50" data-aos="fade-up" data-aos-duration="900">
                         <ul>
                             <li>
@@ -33,3 +37,53 @@ $money_management = App\Models\MoneyManagement::first();
         @endif
     </div>
 </section>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const titleElement = document.getElementById("editable-title");
+    const descElement = document.getElementById("editable-description");
+
+    function saveChanges(element) {
+        let sliderId = element.dataset.id;
+        let field = element.id === "editable-title" ? "title" : "description";
+        let newValue = element.innerText.trim();
+
+        fetch(`/update-money-management/${sliderId}`, {
+                method: "POST",
+                headers: {
+                    "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute(
+                        "content"),
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    [field]: newValue
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    console.log(`${field} updated successfully`);
+                }
+            })
+            .catch(error => console.error("Error:", error));
+    }
+
+    // Auto save on Enter Key
+    document.addEventListener("keydown", function(e) {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            saveChanges(e.target);
+        }
+    });
+
+    // Auto save on losing foucs
+    titleElement.addEventListener("blur", function() {
+        saveChanges(titleElement);
+    });
+
+    descElement.addEventListener("blur", function() {
+        saveChanges(descElement);
+    });
+});
+</script>

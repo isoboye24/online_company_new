@@ -118,4 +118,19 @@ class MoneyManagementController extends Controller
             'alert-type' => 'success'
         ]);
     }
+
+    public function editMoneyManagementOnFrontend(Request $request, $id){
+        $money_management = MoneyManagement::findOrFail($id);
+
+        if($request->has('title')){
+            $money_management->title = $request->title;
+        }
+
+        if($request->has('description')){
+            $money_management->description = $request->description;
+        }
+
+        $money_management->save();
+        return response()->json(['success' => true]);
+    }
 }
