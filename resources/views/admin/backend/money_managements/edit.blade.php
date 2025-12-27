@@ -9,7 +9,7 @@
 
         <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
             <div class="flex-grow-1">
-                <h4 class="fs-18 fw-semibold m-0">Edit Clarify
+                <h4 class="fs-18 fw-semibold m-0">Edit Money Management
                 </h4>
             </div>
         </div>
@@ -30,19 +30,20 @@
                                             <div class="card-header">
                                                 <div class="row align-items-center">
                                                     <div class="col">
-                                                        <h4 class="card-title mb-0">Edit Clarify</h4>
+                                                        <h4 class="card-title mb-0">Edit Money Management</h4>
                                                     </div>
                                                     <!--end col-->
                                                 </div>
                                             </div>
 
-                                            <form action="{{ route('admin.backend.clarifies.update', $clarify->id) }}"
+                                            <form
+                                                action="{{ route('admin.backend.money_managements.update', $money_management->id) }}"
                                                 method="POST" enctype="multipart/form-data">
 
                                                 @csrf
                                                 @method('PUT')
 
-                                                <input type="hidden" name="id" value="{{ $clarify->id }}">
+                                                <input type="hidden" name="id" value="{{ $money_management->id }}">
 
                                                 <div class="card-body">
 
@@ -50,7 +51,7 @@
                                                         <label class="form-label"> Title</label>
                                                         <div class="col-lg-12 col-xl-12">
                                                             <input class="form-control" type="text" name="title"
-                                                                value="{{ $clarify->title }}">
+                                                                value="{{ $money_management->title }}">
                                                         </div>
                                                     </div>
 
@@ -58,12 +59,12 @@
                                                         <label class="form-label">Description</label>
                                                         <div class="col-lg-12 col-xl-12">
                                                             <textarea name="description"
-                                                                class="form-control">{{ $clarify->description }}</textarea>
+                                                                class="form-control">{{ $money_management->description }}</textarea>
                                                         </div>
                                                     </div>
 
                                                     <div class="form-group mb-3 row">
-                                                        <label class="form-label">Clarify Image</label>
+                                                        <label class="form-label">Money Management Image</label>
                                                         <div class="col-lg-12 col-xl-12">
                                                             <input class="form-control" type="file" name="image"
                                                                 id="image">
@@ -73,9 +74,10 @@
                                                     <div class="form-group mb-3 row">
                                                         <label class="form-label"> </label>
                                                         <div class="col-lg-12 col-xl-12">
-                                                            <img id="showImage" src="{{ asset($clarify->image) }}"
+                                                            <img id="showImage"
+                                                                src="{{ asset($money_management->image) }}"
                                                                 class="rounded-circle avatar-xxl img-thumbnail float-start"
-                                                                alt="image clarify">
+                                                                alt="image money management">
 
                                                         </div>
                                                     </div>

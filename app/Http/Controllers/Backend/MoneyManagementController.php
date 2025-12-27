@@ -47,4 +47,9 @@ class MoneyManagementController extends Controller
         }
         return redirect()->route('admin.backend.money_managements.index')->with($notification);
     }
+
+    public function edit($id){
+        $money_management = MoneyManagement::find($id);
+        return view('admin/backend/money_managements.edit', compact('money_management'));
+    }
 }
