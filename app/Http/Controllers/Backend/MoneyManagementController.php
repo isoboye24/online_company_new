@@ -52,4 +52,47 @@ class MoneyManagementController extends Controller
         $money_management = MoneyManagement::find($id);
         return view('admin/backend/money_managements.edit', compact('money_management'));
     }
+
+    public function update(Request $request){
+        $money_management_id = $request->id;
+        $money_management = MoneyManagement::find($money_management_id);
+
+        if ($request->file('image')) {
+            $image = $request->file('image');
+            $manager = new ImageManager(new Driver());
+            $name_gen = hexdec(uniqid()).'.'.$image->getClientOriginalExtension();
+            $img = $manager->read($image);
+            $img->resize(306,481)->save(public_path('upload/money_management/'.$name_gen));
+            $save_url = 'upload/money_management/'.$name_gen;
+
+            // Delete image safely
+            if ($money_management->image && file_exists(public_path($money_management->image))) {
+                unlink(public_path($money_management->image));
+            }
+
+            MoneyManagement::find($money_management_id)->update([
+                'title' => $request->title,
+                'description' => $request->description,
+                'image' => $save_url ?? 'upload/no_image.jpg',
+            ]);
+
+            $notification = array(
+                'message' => 'Money Management Updated Successfully',
+                'alert-type' => 'success'
+            );
+        }
+        else{
+            MoneyManagement::find($money_management_id)->update([
+                'title' => $request->title,
+                'description' => $request->description,
+            ]);
+
+            $notification = array(
+                'message' => 'Money Management Updated without Successfully',
+                'alert-type' => 'success'
+            );
+        }
+
+        return redirect()->route('admin.backend.money_managements.index')->with($notification);
+    }
 }
