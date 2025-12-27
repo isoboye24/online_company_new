@@ -7,6 +7,7 @@ use App\Http\Controllers\Backend\FAQController;
 use App\Http\Controllers\Backend\FeatureController;
 use App\Http\Controllers\Backend\FinancialUpdateController;
 use App\Http\Controllers\Backend\FinancialUpdateListItemController;
+use App\Http\Controllers\Backend\MoneyManagementController;
 use App\Http\Controllers\Backend\ProfileController;
 use App\Http\Controllers\Backend\ReviewController;
 use App\Http\Controllers\Backend\SliderController;
@@ -54,6 +55,7 @@ Route::middleware('auth')->prefix('admin/backend')->name('admin.backend.')->grou
      Route::resource('usabilities', UsabilityController::class);
      Route::resource('usability_list_items', UsabilityListItemController::class);
      Route::resource('faqs', FAQController::class);
+     Route::resource('money_managements', MoneyManagementController::class);
 });
 
 Route::middleware('auth')->group(function () {

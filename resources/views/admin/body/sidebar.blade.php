@@ -148,7 +148,7 @@
                     </div>
                 </li>
 
-                <!-- Usability -->
+                <!-- FAQ -->
                 <li>
                     <a href="#faq" data-bs-toggle="collapse">
                         <i data-feather="dollar-sign"></i>
@@ -165,6 +165,23 @@
                     </div>
                 </li>
 
+                <!-- Money management -->
+                <li>
+                    <a href="#faq" data-bs-toggle="collapse">
+                        <i data-feather="dollar-sign"></i>
+                        <span>Money Mgts Setup </span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <div class="collapse" id="faq">
+                        <ul class="nav-second-level">
+                            <li>
+                                <a href="{{ route('admin.backend.money_managements.index') }}" class="tp-link">All Money
+                                    Mgts
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
 
 
 
