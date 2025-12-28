@@ -52,4 +52,47 @@ class TeamController extends Controller
         $team = Team::find($id);
         return view('admin/backend/teams.edit', compact('team'));
     }
+
+    public function update(Request $request){
+        $team_id = $request->id;
+        $team = Team::find($team_id);
+
+        if ($request->file('image')) {
+            $image = $request->file('image');
+            $manager = new ImageManager(new Driver());
+            $name_gen = hexdec(uniqid()).'.'.$image->getClientOriginalExtension();
+            $img = $manager->read($image);
+            $img->resize(560,400)->save(public_path('upload/team/'.$name_gen));
+            $save_url = 'upload/team/'.$name_gen;
+
+            // Delete image safely
+            if ($team->image && file_exists(public_path($team->image))) {
+                unlink(public_path($team->image));
+            }
+
+            Team::find($team_id)->update([
+                'name' => $request->name,
+                'position' => $request->position,
+                'image' => $save_url ?? 'upload/no_image.jpg',
+            ]);
+
+            $notification = array(
+                'message' => 'Team Member Updated Successfully',
+                'alert-type' => 'success'
+            );
+        }
+        else{
+            Team::find($team_id)->update([
+                'name' => $request->name,
+                'position' => $request->position,
+            ]);
+
+            $notification = array(
+                'message' => 'Team Member Updated without Successfully',
+                'alert-type' => 'success'
+            );
+        }
+
+        return redirect()->route('admin.backend.teams.index')->with($notification);
+    }
 }
