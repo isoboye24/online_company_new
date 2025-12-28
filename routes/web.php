@@ -13,6 +13,7 @@ use App\Http\Controllers\Backend\ReviewController;
 use App\Http\Controllers\Backend\SliderController;
 use App\Http\Controllers\Backend\UsabilityController;
 use App\Http\Controllers\Backend\UsabilityListItemController;
+use App\Http\Controllers\Frontend\TeamController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -67,4 +68,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/update-usability-connect-list-item/{id}', [UsabilityListItemController::class, 'updateUsabilityConnectListItem']);
     Route::post('/update-money-management/{id}', [MoneyManagementController::class, 'editMoneyManagementOnFrontend']);
     Route::post('/edit-app-image/{id}', [MoneyManagementController::class, 'editAppImage']);
+});
+
+// Outside login - what visitors can also see
+Route::prefix('/')->name('home.')->group(function () {
+     Route::resource('team', TeamController::class);
 });
