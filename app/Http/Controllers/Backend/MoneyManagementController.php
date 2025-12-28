@@ -133,4 +133,34 @@ class MoneyManagementController extends Controller
         $money_management->save();
         return response()->json(['success' => true]);
     }
+
+    public function editAppImage(Request $request, $id){
+        $money_management = MoneyManagement::findOrFail($id);
+
+        if ($request->file('image')) {
+            $image = $request->file('image');
+            $manager = new ImageManager(new Driver());
+            $name_gen = hexdec(uniqid()).'.'.$image->getClientOriginalExtension();
+            $img = $manager->read($image);
+            $img->resize(306,481)->save(public_path('upload/money_management/'.$name_gen));
+            $save_url = 'upload/money_management/'.$name_gen;
+
+            if (file_exists(public_path($money_management->image))) {
+                @unlink(public_path($money_management->image));
+            }
+
+            $money_management->update([
+                'image' => $save_url,
+            ]);
+
+            return response()->json([
+                'success' =>  true,
+                'image_url' => asset($save_url),
+                'message' => 'Image Updated Successfully'
+            ]);
+        }
+
+        return response()->json(['success' => false, 'message' => 'Image Upload Failed'],400);
+
+    }
 }
