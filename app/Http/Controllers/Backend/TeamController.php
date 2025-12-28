@@ -12,4 +12,8 @@ class TeamController extends Controller
         $teams = Team::latest()->get();
         return view('admin.backend.teams.index', compact('teams'));
     }
+
+    public function create(){
+        return view('admin.backend.teams.create');
+    }
 }

@@ -9,7 +9,7 @@
 
         <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
             <div class="flex-grow-1">
-                <h4 class="fs-18 fw-semibold m-0">Add Clarify
+                <h4 class="fs-18 fw-semibold m-0">Add Team Member
                 </h4>
             </div>
         </div>
@@ -30,30 +30,29 @@
                                             <div class="card-header">
                                                 <div class="row align-items-center">
                                                     <div class="col">
-                                                        <h4 class="card-title mb-0">Add Clarify</h4>
+                                                        <h4 class="card-title mb-0">Add Team Member</h4>
                                                     </div>
                                                     <!--end col-->
                                                 </div>
                                             </div>
 
-                                            <form action="{{ route('admin.backend.clarifies.store') }}" method="POST"
+                                            <form action="{{ route('admin.backend.teams.store') }}" method="POST"
                                                 enctype="multipart/form-data">
                                                 @csrf
 
                                                 <div class="card-body">
                                                     <div class="form-group mb-3 row">
-                                                        <label class="form-label"> Title</label>
+                                                        <label class="form-label"> Name</label>
                                                         <div class="col-lg-12 col-xl-12">
-                                                            <input class="form-control" type="text" name="title"
+                                                            <input class="form-control" type="text" name="name"
                                                                 value="">
                                                         </div>
                                                     </div>
 
                                                     <div class="form-group mb-3 row">
-                                                        <label class="form-label">Description</label>
+                                                        <label class="form-label">Position</label>
                                                         <div class="col-lg-12 col-xl-12">
-                                                            <textarea name="description"
-                                                                class="form-control"></textarea>
+                                                            <textarea name="position" class="form-control"></textarea>
                                                         </div>
                                                     </div>
 
