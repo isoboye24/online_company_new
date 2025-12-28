@@ -52,7 +52,8 @@
                                                     <div class="form-group mb-3 row">
                                                         <label class="form-label">Position</label>
                                                         <div class="col-lg-12 col-xl-12">
-                                                            <textarea name="position" class="form-control"></textarea>
+                                                            <input class="form-control" type="text" name="position"
+                                                                value="">
                                                         </div>
                                                     </div>
 
