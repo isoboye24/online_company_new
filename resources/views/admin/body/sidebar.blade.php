@@ -167,16 +167,33 @@
 
                 <!-- Money management -->
                 <li>
-                    <a href="#faq" data-bs-toggle="collapse">
+                    <a href="#app" data-bs-toggle="collapse">
                         <i data-feather="dollar-sign"></i>
                         <span>Money Mgts Setup </span>
                         <span class="menu-arrow"></span>
                     </a>
-                    <div class="collapse" id="faq">
+                    <div class="collapse" id="app">
                         <ul class="nav-second-level">
                             <li>
                                 <a href="{{ route('admin.backend.money_managements.index') }}" class="tp-link">All Money
                                     Mgts
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Team -->
+                <li>
+                    <a href="#team" data-bs-toggle="collapse">
+                        <i data-feather="dollar-sign"></i>
+                        <span>Team Setup </span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <div class="collapse" id="team">
+                        <ul class="nav-second-level">
+                            <li>
+                                <a href="{{ route('admin.backend.teams.index') }}" class="tp-link">All Teams
                                 </a>
                             </li>
                         </ul>
