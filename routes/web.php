@@ -11,6 +11,7 @@ use App\Http\Controllers\Backend\MoneyManagementController;
 use App\Http\Controllers\Backend\ProfileController;
 use App\Http\Controllers\Backend\ReviewController;
 use App\Http\Controllers\Backend\SliderController;
+use App\Http\Controllers\Backend\TeamController as BackendTeamController;
 use App\Http\Controllers\Backend\UsabilityController;
 use App\Http\Controllers\Backend\UsabilityListItemController;
 use App\Http\Controllers\Frontend\TeamController;
@@ -57,8 +58,10 @@ Route::middleware('auth')->prefix('admin/backend')->name('admin.backend.')->grou
      Route::resource('usability_list_items', UsabilityListItemController::class);
      Route::resource('faqs', FAQController::class);
      Route::resource('money_managements', MoneyManagementController::class);
+     Route::resource('teams', BackendTeamController::class);
 });
 
+// FRONTEND EDITS
 Route::middleware('auth')->group(function () {
     Route::post('/edit-slider/{id}', [SliderController::class, 'editSlider']);
     Route::post('/edit-features/{id}', [SliderController::class, 'editFeatures']);
