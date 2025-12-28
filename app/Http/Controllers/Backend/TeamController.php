@@ -47,4 +47,9 @@ class TeamController extends Controller
         }
         return redirect()->route('admin.backend.teams.index')->with($notification);
     }
+
+    public function edit($id){
+        $team = Team::find($id);
+        return view('admin/backend/teams.edit', compact('team'));
+    }
 }
