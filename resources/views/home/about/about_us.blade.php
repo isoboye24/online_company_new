@@ -51,13 +51,16 @@
 
 <section class="lonyo-section-padding3 position-relative">
     <div class="container">
+
+        @php
+        $coreValue = App\Models\CoreValue::first();
+        @endphp
+
         <div class="row">
             <div class="col-lg-7">
                 <div class="lonyo-default-content pr-50 feature-wrap">
-                    <h2>Our core values ​​serve as our driving force</h2>
-                    <p class="max-w616">Our core values ​​are at the core of everything we do. Ensuring the integrity,
-                        security and privacy of your data. Innovation, providing cutting-edge tools to simplify
-                        financial management. </p>
+                    <h2>{{ $coreValue->title }}</h2>
+                    <p class="max-w616">{{ $coreValue->description }}</p>
                 </div>
             </div>
             <div class="col-lg-5">
