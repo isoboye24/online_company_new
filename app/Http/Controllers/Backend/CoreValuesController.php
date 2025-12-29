@@ -36,4 +36,21 @@ class CoreValuesController extends Controller
         $core_value = CoreValue::find($id);
         return view('admin/backend/core_values.edit', compact('core_value'));
     }
+
+    public function update(Request $request){
+        $core_value_id = $request->id;
+
+            CoreValue::find($core_value_id)->update([
+                'title' => $request->title,
+                'description' => $request->description,
+            ]);
+
+            $notification = array(
+                'message' => 'Core Value Updated Successfully',
+                'alert-type' => 'success'
+            );
+
+
+        return redirect()->route('admin.backend.core_values.index')->with($notification);
+    }
 }
