@@ -12,4 +12,8 @@ class CoreValuesController extends Controller
         $core_values = CoreValue::latest()->get();
         return view('admin.backend.core_values.index', compact('core_values'));
     }
+
+    public function create(){
+        return view('admin.backend.core_values.create');
+    }
 }
