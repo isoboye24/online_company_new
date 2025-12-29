@@ -30,21 +30,26 @@
             <h2>Meet our brilliant team members</h2>
         </div>
 
+        @php
+        $teams = App\Models\Team::limit(6)->get();
+        @endphp
+
         <div class="row">
+            @foreach($teams as $team)
             <div class="col-lg-3 col-md-6">
                 <div class="lonyo-team-wrap" data-aos="fade-up" data-aos-duration="500">
                     <div class="lonyo-team-thumb">
-                        <a href="single-team.html"><img src="{{ asset('frontend/assets/images/about-us/t1.png') }}"
-                                alt=""></a>
+                        <a href="single-team.html"><img src="{{ asset($team->image) }}" alt=""></a>
                     </div>
                     <div class="lonyo-team-content2">
                         <a href="single-team.html">
-                            <h6>Michael Chen</h6>
+                            <h6>{{$team->name}}</h6>
                         </a>
-                        <p>Chief Executive Officer</p>
+                        <p>{{$team->position}}</p>
                     </div>
                 </div>
             </div>
+            @endforeach
         </div>
 
         <div class="mt-50 team-btn" data-aos="fade-up" data-aos-duration="700">

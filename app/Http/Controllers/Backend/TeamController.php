@@ -62,7 +62,7 @@ class TeamController extends Controller
             $manager = new ImageManager(new Driver());
             $name_gen = hexdec(uniqid()).'.'.$image->getClientOriginalExtension();
             $img = $manager->read($image);
-            $img->resize(560,400)->save(public_path('upload/team/'.$name_gen));
+            $img->resize(306,400)->save(public_path('upload/team/'.$name_gen));
             $save_url = 'upload/team/'.$name_gen;
 
             // Delete image safely
