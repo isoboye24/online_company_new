@@ -31,4 +31,9 @@ class CoreValuesController extends Controller
 
         return redirect()->route('admin.backend.core_values.index')->with($notification);
     }
+
+    public function edit($id){
+        $core_value = CoreValue::find($id);
+        return view('admin/backend/core_values.edit', compact('core_value'));
+    }
 }
