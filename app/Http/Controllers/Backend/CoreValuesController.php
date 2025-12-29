@@ -16,4 +16,19 @@ class CoreValuesController extends Controller
     public function create(){
         return view('admin.backend.core_values.create');
     }
+
+    public function store(Request $request){
+
+       CoreValue::create([
+                'title' => $request->title,
+                'description' => $request->description,
+            ]);
+
+            $notification = array(
+                'message' => 'Core Value Inserted Successfully',
+                'alert-type' => 'success'
+            );
+
+        return redirect()->route('admin.backend.core_values.index')->with($notification);
+    }
 }
