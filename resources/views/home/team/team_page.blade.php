@@ -31,7 +31,7 @@
         </div>
 
         @php
-        $teams = App\Models\Team::limit(6)->get();
+        $teams = App\Models\Team::limit(4)->get();
         @endphp
 
         <div class="row">
