@@ -36,14 +36,14 @@
                                                 </div>
                                             </div>
 
-                                            <form action="{{ route('admin.backend.teams.store') }}" method="POST"
-                                                enctype="multipart/form-data">
+                                            <form id="myForm" action="{{ route('admin.backend.teams.store') }}"
+                                                method="POST" enctype="multipart/form-data">
                                                 @csrf
 
                                                 <div class="card-body">
                                                     <div class="form-group mb-3 row">
                                                         <label class="form-label"> Name</label>
-                                                        <div class="col-lg-12 col-xl-12">
+                                                        <div class="Form-group col-lg-12 col-xl-12">
                                                             <input class="form-control" type="text" name="name"
                                                                 value="">
                                                         </div>
@@ -51,7 +51,7 @@
 
                                                     <div class="form-group mb-3 row">
                                                         <label class="form-label">Position</label>
-                                                        <div class="col-lg-12 col-xl-12">
+                                                        <div class="form-group col-lg-12 col-xl-12">
                                                             <input class="form-control" type="text" name="position"
                                                                 value="">
                                                         </div>
@@ -92,6 +92,42 @@
     </div>
 </div>
 
+
+<script type="text/javascript">
+$(document).ready(function() {
+    $('#myForm').validate({
+        rules: {
+            name: {
+                required: true,
+            },
+            position: {
+                required: true,
+            },
+
+        },
+        messages: {
+            name: {
+                required: 'Name field is required',
+            },
+            position: {
+                required: 'Position field is required',
+            },
+
+        },
+        errorElement: 'span',
+        errorPlacement: function(error, element) {
+            error.addClass('invalid-feedback');
+            element.closest('.form-group').append(error);
+        },
+        highlight: function(element, errorClass, validClass) {
+            $(element).addClass('is-invalid');
+        },
+        unhighlight: function(element, errorClass, validClass) {
+            $(element).removeClass('is-invalid');
+        },
+    });
+});
+</script>
 
 <script type="text/javascript">
 $(document).ready(function() {
