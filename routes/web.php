@@ -3,6 +3,7 @@
 use App\Http\Controllers\Backend\AdminController;
 use App\Http\Controllers\Backend\ClarifyController;
 use App\Http\Controllers\Backend\ClarifyListItemController;
+use App\Http\Controllers\Backend\CoreValuesController;
 use App\Http\Controllers\Backend\FAQController;
 use App\Http\Controllers\Backend\FeatureController;
 use App\Http\Controllers\Backend\FinancialUpdateController;
@@ -60,6 +61,7 @@ Route::middleware('auth')->prefix('admin/backend')->name('admin.backend.')->grou
      Route::resource('faqs', FAQController::class);
      Route::resource('money_managements', MoneyManagementController::class);
      Route::resource('teams', BackendTeamController::class);
+     Route::resource('core_values', CoreValuesController::class);
 });
 
 // FRONTEND EDITS

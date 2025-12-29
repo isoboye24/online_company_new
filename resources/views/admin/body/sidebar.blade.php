@@ -200,6 +200,24 @@
                     </div>
                 </li>
 
+                <!-- Core values -->
+                <li>
+                    <a href="#coreValues" data-bs-toggle="collapse">
+                        <i data-feather="dollar-sign"></i>
+                        <span>Core Values Setup </span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <div class="collapse" id="coreValues">
+                        <ul class="nav-second-level">
+                            <li>
+                                <a href="{{ route('admin.backend.core_values.index') }}" class="tp-link">All Core Values
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+
 
 
                 <li class="menu-title mt-2">General</li>
