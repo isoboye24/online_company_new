@@ -16,4 +16,19 @@ class CoreValuesListItemController extends Controller
     public function create(){
         return view('admin.backend.core_value_list_items.create');
     }
+
+    public function store(Request $request){
+
+       CoreValueListItem::create([
+                'title' => $request->title,
+                'description' => $request->description,
+            ]);
+
+            $notification = array(
+                'message' => 'Core Value List Item Inserted Successfully',
+                'alert-type' => 'success'
+            );
+
+        return redirect()->route('admin.backend.core_value_list_items.index')->with($notification);
+    }
 }
