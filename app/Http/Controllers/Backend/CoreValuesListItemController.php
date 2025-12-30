@@ -52,4 +52,23 @@ class CoreValuesListItemController extends Controller
 
         return redirect()->route('admin.backend.core_value_list_items.index')->with($notification);
     }
+
+    public function destroy($id)
+    {
+        $item = CoreValueListItem::find($id);
+
+        if (!$item) {
+            return redirect()->route('admin.backend.core_value_list_items.index')->with([
+                'message' => 'Core Value List Item not found',
+                'alert-type' => 'error'
+            ]);
+        }
+
+        $item->delete();
+
+        return redirect()->route('admin.backend.core_value_list_items.index')->with([
+            'message' => 'Core Value List Item deleted successfully',
+            'alert-type' => 'success'
+        ]);
+    }
 }
