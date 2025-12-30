@@ -36,4 +36,20 @@ class CoreValuesListItemController extends Controller
         $core_value_list_item = CoreValueListItem::find($id);
         return view('admin/backend/core_value_list_items.edit', compact('core_value_list_item'));
     }
+
+    public function update(Request $request){
+        $core_value_list_item_id = $request->id;
+
+            CoreValueListItem::find($core_value_list_item_id)->update([
+                'title' => $request->title,
+                'description' => $request->description,
+            ]);
+
+            $notification = array(
+                'message' => 'Core Value List Item Updated Successfully',
+                'alert-type' => 'success'
+            );
+
+        return redirect()->route('admin.backend.core_value_list_items.index')->with($notification);
+    }
 }
