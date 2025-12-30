@@ -66,6 +66,8 @@
                 </div>
             </div>
             <div class="col-lg-5">
+
+
                 <div class="lonyo-about-us-feature-wrap one" data-aos="fade-up" data-aos-duration="500">
                     <div class="lonyo-about-us-feature-icon">
                         <img src="assets/images/about-us/icon1.svg" alt="">
@@ -76,6 +78,9 @@
                             financial needs and solutions.</p>
                     </div>
                 </div>
+
+
+
                 <div class="lonyo-about-us-feature-wrap two" data-aos="fade-up" data-aos-duration="700">
                     <div class="lonyo-about-us-feature-icon">
                         <img src="assets/images/about-us/icon2.svg" alt="">
