@@ -213,6 +213,11 @@
                                 <a href="{{ route('admin.backend.core_values.index') }}" class="tp-link">All Core Values
                                 </a>
                             </li>
+                            <li>
+                                <a href="{{ route('admin.backend.core_value_list_items.index') }}" class="tp-link">All
+                                    Core Value List Items
+                                </a>
+                            </li>
                         </ul>
                     </div>
                 </li>

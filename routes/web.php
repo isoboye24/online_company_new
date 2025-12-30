@@ -4,6 +4,7 @@ use App\Http\Controllers\Backend\AdminController;
 use App\Http\Controllers\Backend\ClarifyController;
 use App\Http\Controllers\Backend\ClarifyListItemController;
 use App\Http\Controllers\Backend\CoreValuesController;
+use App\Http\Controllers\Backend\CoreValuesListItemController;
 use App\Http\Controllers\Backend\FAQController;
 use App\Http\Controllers\Backend\FeatureController;
 use App\Http\Controllers\Backend\FinancialUpdateController;
@@ -62,6 +63,7 @@ Route::middleware('auth')->prefix('admin/backend')->name('admin.backend.')->grou
      Route::resource('money_managements', MoneyManagementController::class);
      Route::resource('teams', BackendTeamController::class);
      Route::resource('core_values', CoreValuesController::class);
+     Route::resource('core_value_list_items', CoreValuesListItemController::class);
 });
 
 // FRONTEND EDITS
@@ -77,7 +79,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/edit-core-values/{id}', [CoreValuesController::class, 'editCoreValues']);
 });
 
-// Outside login - what visitors can also see
+// Outside login - what visitors can also see - pages
 Route::prefix('/')->name('home.')->group(function () {
      Route::resource('team', TeamController::class);
      Route::resource('about', AboutController::class);
