@@ -74,6 +74,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/update-usability-connect-list-item/{id}', [UsabilityListItemController::class, 'updateUsabilityConnectListItem']);
     Route::post('/update-money-management/{id}', [MoneyManagementController::class, 'editMoneyManagementOnFrontend']);
     Route::post('/edit-app-image/{id}', [MoneyManagementController::class, 'editAppImage']);
+    Route::post('/edit-core-values/{id}', [CoreValuesController::class, 'editCoreValues']);
 });
 
 // Outside login - what visitors can also see

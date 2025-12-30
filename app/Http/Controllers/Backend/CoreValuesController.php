@@ -72,4 +72,19 @@ class CoreValuesController extends Controller
             'alert-type' => 'success'
         ]);
     }
+
+    public function editCoreValues(Request $request, $id){
+        $core_value = CoreValue::findOrFail($id);
+
+        if($request->has('title')){
+            $core_value->title = $request->title;
+        }
+
+        if($request->has('description')){
+            $core_value->description = $request->description;
+        }
+
+        $core_value->save();
+        return response()->json(['success' => true]);
+    }
 }
