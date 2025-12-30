@@ -31,4 +31,9 @@ class CoreValuesListItemController extends Controller
 
         return redirect()->route('admin.backend.core_value_list_items.index')->with($notification);
     }
+
+    public function edit($id){
+        $core_value_list_item = CoreValueListItem::find($id);
+        return view('admin/backend/core_value_list_items.edit', compact('core_value_list_item'));
+    }
 }

@@ -9,7 +9,7 @@
 
         <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
             <div class="flex-grow-1">
-                <h4 class="fs-18 fw-semibold m-0">Edit Core Value
+                <h4 class="fs-18 fw-semibold m-0">Edit Core Value List Item
                 </h4>
             </div>
         </div>
@@ -30,20 +30,20 @@
                                             <div class="card-header">
                                                 <div class="row align-items-center">
                                                     <div class="col">
-                                                        <h4 class="card-title mb-0">Edit Core Value</h4>
+                                                        <h4 class="card-title mb-0">Edit Core Value List Item</h4>
                                                     </div>
                                                     <!--end col-->
                                                 </div>
                                             </div>
 
                                             <form
-                                                action="{{ route('admin.backend.core_values.update', $core_value->id) }}"
+                                                action="{{ route('admin.backend.core_value_list_items.update', $core_value_list_item->id) }}"
                                                 method="POST" enctype="multipart/form-data">
 
                                                 @csrf
                                                 @method('PUT')
 
-                                                <input type="hidden" name="id" value="{{ $core_value->id }}">
+                                                <input type="hidden" name="id" value="{{ $core_value_list_item->id }}">
 
                                                 <div class="card-body">
 
@@ -51,7 +51,7 @@
                                                         <label class="form-label"> Title</label>
                                                         <div class="col-lg-12 col-xl-12">
                                                             <input class="form-control" type="text" name="title"
-                                                                value="{{ $core_value->title }}">
+                                                                value="{{ $core_value_list_item->title }}">
                                                         </div>
                                                     </div>
 
@@ -59,7 +59,7 @@
                                                         <label class="form-label">Description</label>
                                                         <div class="col-lg-12 col-xl-12">
                                                             <textarea name="description"
-                                                                class="form-control">{{ $core_value->description }}</textarea>
+                                                                class="form-control">{{ $core_value_list_item->description }}</textarea>
                                                         </div>
                                                     </div>
 
