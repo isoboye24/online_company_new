@@ -12,4 +12,8 @@ class CoreValuesListItemController extends Controller
         $core_value_list_items = CoreValueListItem::latest()->get();
         return view('admin.backend.core_value_list_items.index', compact('core_value_list_items'));
     }
+
+    public function create(){
+        return view('admin.backend.core_value_list_items.create');
+    }
 }
