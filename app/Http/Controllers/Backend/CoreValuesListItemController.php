@@ -72,18 +72,18 @@ class CoreValuesListItemController extends Controller
         ]);
     }
 
-    // public function editCoreValueListItems(Request $request, $id){
-    //     $core_value_list_item = CoreValueListItem::findOrFail($id);
+    public function editCoreValueListItems(Request $request, $id){
+        $core_value_list_item = CoreValueListItem::findOrFail($id);
 
-    //     if($request->has('title')){
-    //         $core_value_list_item->title = $request->title;
-    //     }
+        if($request->has('title')){
+            $core_value_list_item->title = $request->title;
+        }
 
-    //     if($request->has('description')){
-    //         $core_value_list_item->description = $request->description;
-    //     }
+        if($request->has('description')){
+            $core_value_list_item->description = $request->description;
+        }
 
-    //     $core_value_list_item->save();
-    //     return response()->json(['success' => true]);
-    // }
+        $core_value_list_item->save();
+        return response()->json(['success' => true]);
+    }
 }

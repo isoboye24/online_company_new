@@ -77,8 +77,10 @@
                         <img src=" {{ asset('frontend/assets/images/about-us/icon' . $counter . '.svg') }}" alt="">
                     </div>
                     <div class="lonyo-about-us-feature-content">
-                        <h4>{{$item->title}}</h4>
-                        <p>{{$item->description}}</p>
+                        <h4 class="list-editable-title" contenteditable="{{ auth()->check() ? 'true' : 'false' }}"
+                            data-id="{{ $item->id }}">{{$item->title}}</h4>
+                        <p class="list-editable-description" contenteditable="{{ auth()->check() ? 'true' : 'false' }}"
+                            data-id="{{ $item->id }}">{{$item->description}}</p>
                     </div>
                 </div>
                 @php $counter++; @endphp
@@ -147,43 +149,70 @@
 <script>
 document.addEventListener("DOMContentLoaded", function() {
 
-    function saveChanges(element) {
-        let coreValueId = element.dataset.id;
-        let field = element.classList.contains("editable-title") ? "title" : "description";
-        let newValue = element.innerText.trim();
+    function saveCoreValue(el) {
+        if (!el.dataset.id) return;
 
-        fetch(`/edit-core-values/${coreValueId}`, {
-                method: "POST",
-                headers: {
-                    "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute(
-                        "content"),
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    [field]: newValue
-                })
+        let field = el.classList.contains("editable-title") ?
+            "title" :
+            "description";
+
+        fetch(`/edit-core-values/${el.dataset.id}`, {
+            method: "POST",
+            headers: {
+                "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content,
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                [field]: el.innerText.trim()
             })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    console.log(`${field} updated successfully`);
-                }
-            })
-            .catch(error => console.error("Error:", error));
+        });
     }
 
-    // Auto save on Enter Key
-    document.addEventListener("keydown", function(e) {
-        if (e.key === "Enter") {
-            e.preventDefault();
-            saveChanges(e.target);
-        }
+    document.querySelectorAll(".editable-title, .editable-description").forEach(el => {
+        el.addEventListener("blur", () => saveCoreValue(el));
+        el.addEventListener("keydown", e => {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                saveCoreValue(el);
+                el.blur();
+            }
+        });
     });
 
-    // Auto save on losing focus
-    document.querySelectorAll(".editable-title, .editable-description").forEach(el => {
-        el.addEventListener("blur", function() {
-            saveChanges(el);
+});
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    function saveListItem(el) {
+        if (!el.dataset.id) return;
+
+        let field = el.classList.contains("list-editable-title") ?
+            "title" :
+            "description";
+
+        fetch(`/edit-core-value-list-items/${el.dataset.id}`, {
+            method: "POST",
+            headers: {
+                "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content,
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                [field]: el.innerText.trim()
+            })
+        });
+    }
+
+    document.querySelectorAll(".list-editable-title, .list-editable-description").forEach(el => {
+        el.addEventListener("blur", () => saveListItem(el));
+        el.addEventListener("keydown", e => {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                saveListItem(el);
+                el.blur();
+            }
         });
     });
 
