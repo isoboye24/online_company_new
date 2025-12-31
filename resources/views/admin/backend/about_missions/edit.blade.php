@@ -9,7 +9,7 @@
 
         <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
             <div class="flex-grow-1">
-                <h4 class="fs-18 fw-semibold m-0">Edit Money Management
+                <h4 class="fs-18 fw-semibold m-0">Edit Mission
                 </h4>
             </div>
         </div>
@@ -30,20 +30,20 @@
                                             <div class="card-header">
                                                 <div class="row align-items-center">
                                                     <div class="col">
-                                                        <h4 class="card-title mb-0">Edit Money Management</h4>
+                                                        <h4 class="card-title mb-0">Edit Mission</h4>
                                                     </div>
                                                     <!--end col-->
                                                 </div>
                                             </div>
 
                                             <form
-                                                action="{{ route('admin.backend.money_managements.update', $money_management->id) }}"
+                                                action="{{ route('admin.backend.about_missions.update', $about_mission->id) }}"
                                                 method="POST" enctype="multipart/form-data">
 
                                                 @csrf
                                                 @method('PUT')
 
-                                                <input type="hidden" name="id" value="{{ $money_management->id }}">
+                                                <input type="hidden" name="id" value="{{ $about_mission->id }}">
 
                                                 <div class="card-body">
 
@@ -51,15 +51,20 @@
                                                         <label class="form-label"> Title</label>
                                                         <div class="col-lg-12 col-xl-12">
                                                             <input class="form-control" type="text" name="title"
-                                                                value="{{ $money_management->title }}">
+                                                                value="{{ $about_mission->title }}">
                                                         </div>
                                                     </div>
 
                                                     <div class="form-group mb-3 row">
                                                         <label class="form-label">Description</label>
                                                         <div class="col-lg-12 col-xl-12">
-                                                            <textarea name="description"
-                                                                class="form-control">{{ $money_management->description }}</textarea>
+                                                            <div id="quill-editor" style="height: 200px;"
+                                                                name="description">
+
+                                                                {{ $about_mission->description }}
+                                                            </div>
+
+                                                            <input type="hidden" name="description" id="description">
                                                         </div>
                                                     </div>
 
@@ -74,8 +79,7 @@
                                                     <div class="form-group mb-3 row">
                                                         <label class="form-label"> </label>
                                                         <div class="col-lg-12 col-xl-12">
-                                                            <img id="showImage"
-                                                                src="{{ asset($money_management->image) }}"
+                                                            <img id="showImage" src="{{ asset($about_mission->image) }}"
                                                                 class="rounded-circle avatar-xxl img-thumbnail float-start"
                                                                 alt="image money management">
 
@@ -112,6 +116,14 @@ $(document).ready(function() {
         reader.readAsDataURL(e.target.files['0']);
     })
 })
+</script>
+
+
+<script>
+document.querySelector('form').addEventListener('submit', function() {
+    document.getElementById('description').value = quill.root.innerHTML;
+    // document.getElementById('description').value = quill.getText(); - This is to store plain text (without formatting)
+});
 </script>
 
 @endsection

@@ -47,4 +47,9 @@ class AboutMissionController extends Controller
         }
         return redirect()->route('admin.backend.about_missions.index')->with($notification);
     }
+
+    public function edit($id){
+        $about_mission = AboutMission::find($id);
+        return view('admin/backend/about_missions.edit', compact('about_mission'));
+    }
 }
