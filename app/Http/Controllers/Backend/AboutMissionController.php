@@ -62,7 +62,7 @@ class AboutMissionController extends Controller
             $manager = new ImageManager(new Driver());
             $name_gen = hexdec(uniqid()).'.'.$image->getClientOriginalExtension();
             $img = $manager->read($image);
-            $img->resize(306,481)->save(public_path('upload/about_mission/'.$name_gen));
+            $img->resize(526,550)->save(public_path('upload/about_mission/'.$name_gen));
             $save_url = 'upload/about_mission/'.$name_gen;
 
             // Delete image safely
@@ -94,5 +94,28 @@ class AboutMissionController extends Controller
         }
 
         return redirect()->route('admin.backend.about_missions.index')->with($notification);
+    }
+
+    public function destroy($id){
+        $item = AboutMission::find($id);
+
+        if (!$item) {
+            return redirect()->route('admin.backend.about_missions.index')->with([
+                'message' => 'Mission not found',
+                'alert-type' => 'error'
+            ]);
+        }
+
+        // Delete image safely
+        if ($item->image && file_exists(public_path($item->image))) {
+            unlink(public_path($item->image));
+        }
+
+        $item->delete();
+
+        return redirect()->route('admin.backend.about_missions.index')->with([
+            'message' => 'Mission deleted successfully',
+            'alert-type' => 'success'
+        ]);
     }
 }
