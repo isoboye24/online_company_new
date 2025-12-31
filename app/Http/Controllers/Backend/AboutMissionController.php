@@ -12,4 +12,8 @@ class AboutMissionController extends Controller
         $about_missions = AboutMission::latest()->get();
         return view('admin.backend.about_missions.index', compact('about_missions'));
     }
+
+    public function create(){
+        return view('admin.backend.about_missions.create');
+    }
 }
