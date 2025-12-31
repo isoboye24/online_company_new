@@ -52,13 +52,12 @@
                                                     <div class="form-group mb-3 row">
                                                         <label class="form-label">Description</label>
                                                         <div class="col-lg-12 col-xl-12">
-                                                            <div id="quill-editor" style="height: 400px;">
+                                                            <div id="quill-editor" style="height: 200px;"></div>
 
-                                                                <input type="hidden" name="description"
-                                                                    id="description">
-                                                            </div>
+                                                            <input type="hidden" name="description" id="description">
                                                         </div>
                                                     </div>
+
 
                                                     <div class="form-group mb-3 row">
                                                         <label class="form-label">Image</label>
@@ -108,11 +107,15 @@ $(document).ready(function() {
 })
 </script>
 
+
+
 <script>
 document.querySelector('form').addEventListener('submit', function() {
     document.getElementById('description').value = quill.root.innerHTML;
+    // document.getElementById('description').value = quill.getText(); - This is to store plain text (without formatting)
 });
 </script>
+
 
 
 @endsection
