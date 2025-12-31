@@ -52,8 +52,11 @@
                                                     <div class="form-group mb-3 row">
                                                         <label class="form-label">Description</label>
                                                         <div class="col-lg-12 col-xl-12">
-                                                            <textarea name="description"
-                                                                class="form-control"></textarea>
+                                                            <div id="quill-editor" style="height: 400px;">
+
+                                                                <input type="hidden" name="description"
+                                                                    id="description">
+                                                            </div>
                                                         </div>
                                                     </div>
 
@@ -70,7 +73,7 @@
                                                         <div class="col-lg-12 col-xl-12">
                                                             <img id="showImage" src="{{ url('upload/no_image.jpg') }}"
                                                                 class="rounded-circle avatar-xxl img-thumbnail float-start"
-                                                                alt="image money management">
+                                                                alt="image mission">
                                                         </div>
                                                     </div>
 
@@ -104,5 +107,12 @@ $(document).ready(function() {
     })
 })
 </script>
+
+<script>
+document.querySelector('form').addEventListener('submit', function() {
+    document.getElementById('description').value = quill.root.innerHTML;
+});
+</script>
+
 
 @endsection
