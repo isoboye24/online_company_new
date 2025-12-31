@@ -10,7 +10,7 @@ use Intervention\Image\Drivers\Gd\Driver;
 
 class MoneyManagementController extends Controller
 {
-     public function index(){
+    public function index(){
         $money_managements = MoneyManagement::latest()->get();
         return view('admin.backend.money_managements.index', compact('money_managements'));
     }

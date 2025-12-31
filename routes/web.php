@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Backend\AboutMissionController;
 use App\Http\Controllers\Backend\AdminController;
 use App\Http\Controllers\Backend\ClarifyController;
 use App\Http\Controllers\Backend\ClarifyListItemController;
@@ -64,6 +65,7 @@ Route::middleware('auth')->prefix('admin/backend')->name('admin.backend.')->grou
      Route::resource('teams', BackendTeamController::class);
      Route::resource('core_values', CoreValuesController::class);
      Route::resource('core_value_list_items', CoreValuesListItemController::class);
+     Route::resource('about_missions', AboutMissionController::class);
 });
 
 // FRONTEND EDITS

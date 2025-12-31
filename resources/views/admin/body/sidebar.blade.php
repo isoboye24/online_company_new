@@ -38,7 +38,7 @@
                 <!-- Review -->
                 <li>
                     <a href="#sidebarAuth" data-bs-toggle="collapse">
-                        <i data-feather="users"></i>
+                        <i data-feather="twitch"></i>
                         <span> Reviews Setup </span>
                         <span class="menu-arrow"></span>
                     </a>
@@ -128,7 +128,7 @@
                 <!-- Usability -->
                 <li>
                     <a href="#Usability" data-bs-toggle="collapse">
-                        <i data-feather="dollar-sign"></i>
+                        <i data-feather="activity"></i>
                         <span>Usabilities Setup </span>
                         <span class="menu-arrow"></span>
                     </a>
@@ -151,7 +151,7 @@
                 <!-- FAQ -->
                 <li>
                     <a href="#faq" data-bs-toggle="collapse">
-                        <i data-feather="dollar-sign"></i>
+                        <i data-feather="help-circle"></i>
                         <span>FAQ Setup </span>
                         <span class="menu-arrow"></span>
                     </a>
@@ -168,7 +168,7 @@
                 <!-- Money management -->
                 <li>
                     <a href="#app" data-bs-toggle="collapse">
-                        <i data-feather="dollar-sign"></i>
+                        <i data-feather="bar-chart"></i>
                         <span>Money Mgts Setup </span>
                         <span class="menu-arrow"></span>
                     </a>
@@ -186,7 +186,7 @@
                 <!-- Team -->
                 <li>
                     <a href="#team" data-bs-toggle="collapse">
-                        <i data-feather="dollar-sign"></i>
+                        <i data-feather="user-plus"></i>
                         <span>Team Setup </span>
                         <span class="menu-arrow"></span>
                     </a>
@@ -200,15 +200,20 @@
                     </div>
                 </li>
 
-                <!-- Core values -->
+                <!-- About page -->
                 <li>
-                    <a href="#coreValues" data-bs-toggle="collapse">
-                        <i data-feather="dollar-sign"></i>
-                        <span>Core Values Setup </span>
+                    <a href="#aboutPage" data-bs-toggle="collapse">
+                        <i data-feather="users"></i>
+                        <span>About Page Setup </span>
                         <span class="menu-arrow"></span>
                     </a>
-                    <div class="collapse" id="coreValues">
+                    <div class="collapse" id="aboutPage">
                         <ul class="nav-second-level">
+                            <li>
+                                <a href="{{ route('admin.backend.about_missions.index') }}" class="tp-link">All
+                                    About Mission
+                                </a>
+                            </li>
                             <li>
                                 <a href="{{ route('admin.backend.core_values.index') }}" class="tp-link">All Core Values
                                 </a>
