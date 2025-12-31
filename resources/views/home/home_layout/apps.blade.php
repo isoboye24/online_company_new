@@ -80,7 +80,7 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     });
 
-    // Auto save on losing foucs
+    // Auto save on losing focus
     document.querySelectorAll(".editable-title, .editable-description").forEach(el => {
         el.addEventListener("blur", function() {
             saveChanges(el);

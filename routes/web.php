@@ -78,6 +78,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/edit-app-image/{id}', [MoneyManagementController::class, 'editAppImage']);
     Route::post('/edit-core-values/{id}', [CoreValuesController::class, 'editCoreValues']);
     Route::post('/edit-core-value-list-items/{id}', [CoreValuesListItemController::class, 'editCoreValueListItems']);
+    Route::post('/edit-clarifies/{id}', [ClarifyController::class, 'editClarifyOnFrontend']);
+    Route::post('/edit-clarifies-image/{id}', [ClarifyController::class, 'editClarifyImageOnFrontend']);
 });
 
 // Outside login - what visitors can also see - pages

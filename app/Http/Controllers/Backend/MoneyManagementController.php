@@ -119,7 +119,7 @@ class MoneyManagementController extends Controller
         ]);
     }
 
-    public function editMoneyManagementOnFrontend(Request $request, $id){
+    public function editClarifyOnFrontend(Request $request, $id){
         $money_management = MoneyManagement::findOrFail($id);
 
         if($request->has('title')){

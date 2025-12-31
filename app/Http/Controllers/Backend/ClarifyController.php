@@ -118,4 +118,49 @@ class ClarifyController extends Controller
             'alert-type' => 'success'
         ]);
     }
+
+    public function editClarifyOnFrontend(Request $request, $id){
+        $clarify = Clarify::findOrFail($id);
+
+        if($request->has('title')){
+            $clarify->title = $request->title;
+        }
+
+        if($request->has('description')){
+            $clarify->description = $request->description;
+        }
+
+        $clarify->save();
+        return response()->json(['success' => true]);
+    }
+
+    public function editClarifyImageOnFrontend(Request $request, $id){
+        $clarify = Clarify::findOrFail($id);
+
+        if ($request->file('image')) {
+            $image = $request->file('image');
+            $manager = new ImageManager(new Driver());
+            $name_gen = hexdec(uniqid()).'.'.$image->getClientOriginalExtension();
+            $img = $manager->read($image);
+            $img->resize(306,618)->save(public_path('upload/clarify/'.$name_gen));
+            $save_url = 'upload/clarify/'.$name_gen;
+
+            if (file_exists(public_path($clarify->image))) {
+                @unlink(public_path($clarify->image));
+            }
+
+            $clarify->update([
+                'image' => $save_url,
+            ]);
+
+            return response()->json([
+                'success' =>  true,
+                'image_url' => asset($save_url),
+                'message' => 'Image Updated Successfully'
+            ]);
+        }
+
+        return response()->json(['success' => false, 'message' => 'Image Upload Failed'],400);
+
+    }
 }
