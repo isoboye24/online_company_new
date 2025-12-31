@@ -11,12 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('about_missions', function (Blueprint $table) {
-            $table->id();
-            $table->string('title')->nullable();
-            $table->string('description')->nullable();
-            $table->string('image')->nullable();
-            $table->timestamps();
+         Schema::table('about_missions', function (Blueprint $table) {
+            if (!Schema::hasColumn('about_missions', 'description')) {
+                $table->text('description')->nullable();
+            }
         });
     }
 
@@ -25,6 +23,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('about_missions');
+        Schema::table('about_missions', function (Blueprint $table) {
+            //
+        });
     }
 };

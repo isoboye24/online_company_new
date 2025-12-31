@@ -52,4 +52,47 @@ class AboutMissionController extends Controller
         $about_mission = AboutMission::find($id);
         return view('admin/backend/about_missions.edit', compact('about_mission'));
     }
+
+    public function update(Request $request){
+        $about_mission_id = $request->id;
+        $about_mission = AboutMission::find($about_mission_id);
+
+        if ($request->file('image')) {
+            $image = $request->file('image');
+            $manager = new ImageManager(new Driver());
+            $name_gen = hexdec(uniqid()).'.'.$image->getClientOriginalExtension();
+            $img = $manager->read($image);
+            $img->resize(306,481)->save(public_path('upload/about_mission/'.$name_gen));
+            $save_url = 'upload/about_mission/'.$name_gen;
+
+            // Delete image safely
+            if ($about_mission->image && file_exists(public_path($about_mission->image))) {
+                unlink(public_path($about_mission->image));
+            }
+
+            AboutMission::find($about_mission_id)->update([
+                'title' => $request->title,
+                'description' => $request->description,
+                'image' => $save_url ?? 'upload/no_image.jpg',
+            ]);
+
+            $notification = array(
+                'message' => 'Mission Updated Successfully',
+                'alert-type' => 'success'
+            );
+        }
+        else{
+            AboutMission::find($about_mission_id)->update([
+                'title' => $request->title,
+                'description' => $request->description,
+            ]);
+
+            $notification = array(
+                'message' => 'Mission Updated without Successfully',
+                'alert-type' => 'success'
+            );
+        }
+
+        return redirect()->route('admin.backend.about_missions.index')->with($notification);
+    }
 }
