@@ -43,8 +43,12 @@ $counter = 1;
             </div>
             <div class="col-lg-7 d-flex align-items-center">
                 <div class="lonyo-default-content pl-32" data-aos="fade-up" data-aos-duration="900">
-                    <h2>{{$mission->title}}</h2>
-                    {!! $mission->description !!}
+                    <h2 class="mission-title" contenteditable="{{ auth()->check() ? 'true' : 'false' }}"
+                        data-id="{{ $mission->id }}">{{$mission->title}}</h2>
+                    <div class="mission-description" contenteditable="{{ auth()->check() ? 'true' : 'false' }}"
+                        data-id="{{ $mission->id }}">
+                        {!! $mission->description !!}
+                    </div>
                 </div>
             </div>
         </div>
@@ -142,6 +146,7 @@ $counter = 1;
 {{-- CSRF Token  --}}
 <meta name="csrf-token" content="{{ csrf_token() }}">
 
+
 <script>
 document.addEventListener("DOMContentLoaded", function() {
 
@@ -207,6 +212,42 @@ document.addEventListener("DOMContentLoaded", function() {
             if (e.key === "Enter") {
                 e.preventDefault();
                 saveListItem(el);
+                el.blur();
+            }
+        });
+    });
+});
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    function saveMission(el) {
+        if (!el.dataset.id) return;
+
+        let field = el.classList.contains("mission-title") ?
+            "title" :
+            "description";
+
+        fetch(`/edit-about-mission/${el.dataset.id}`, {
+            method: "POST",
+            headers: {
+                "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content,
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                [field]: el.innerText.trim()
+            })
+        });
+    }
+
+    document.querySelectorAll(".mission-title, .mission-description").forEach(el => {
+        el.addEventListener("blur", () => saveMission(el));
+        el.addEventListener("keydown", e => {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                saveMission(el);
                 el.blur();
             }
         });

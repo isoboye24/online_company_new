@@ -118,4 +118,19 @@ class AboutMissionController extends Controller
             'alert-type' => 'success'
         ]);
     }
+
+    public function editAboutMissionOnFrontend(Request $request, $id){
+        $about_mission = AboutMission::findOrFail($id);
+
+        if($request->has('title')){
+            $about_mission->title = $request->title;
+        }
+
+        if($request->has('description')){
+            $about_mission->description = $request->description;
+        }
+
+        $about_mission->save();
+        return response()->json(['success' => true]);
+    }
 }
