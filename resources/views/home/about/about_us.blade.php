@@ -152,6 +152,13 @@ $counter = 1;
 
 
 <script>
+document.querySelector('form').addEventListener('submit', function() {
+    document.getElementById('description').value = quill.root.innerHTML;
+    // document.getElementById('description').value = quill.getText(); - This is to store plain text (without formatting)
+});
+</script>
+
+<script>
 document.addEventListener("DOMContentLoaded", function() {
 
     function saveCoreValue(el) {
