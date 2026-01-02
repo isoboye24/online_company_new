@@ -14,8 +14,10 @@
 
                     <div class="card-header d-flex justify-content-between align-items-center">
                         <h5 class="card-title mb-0">Blog Categories</h5>
-                        <a href="{{ route('admin.backend.blog_categories.create') }}" class="btn btn-success">Add
-                            Category</a>
+                        <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                            data-bs-target="#standard-modal">
+                            Add Blog Category
+                        </button>
                     </div><!-- end card header -->
 
 
@@ -60,5 +62,31 @@
 
     </div>
 </div>
+
+
+
+<!-- Default Modal -->
+<div class="modal fade" id="standard-modal" tabindex="-1" aria-labelledby="standard-modalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="standard-modalLabel">Blog Category</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h5>Text in a modal</h5>
+                <p>Duis mollis, est non commodo luctus, nisi erat porttitor ligula.</p>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
 
 @endsection
