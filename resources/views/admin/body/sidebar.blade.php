@@ -227,6 +227,24 @@
                     </div>
                 </li>
 
+                <!-- Blog page -->
+                <li>
+                    <a href="#blog" data-bs-toggle="collapse">
+                        <i data-feather="list"></i>
+                        <span>Blog Page Setup </span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <div class="collapse" id="blog">
+                        <ul class="nav-second-level">
+                            <li>
+                                <a href="{{ route('admin.backend.blog_categories.index') }}" class="tp-link">
+                                    Blog Categories
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
 
 
 
