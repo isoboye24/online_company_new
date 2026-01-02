@@ -38,7 +38,11 @@ $counter = 1;
         <div class="row">
             <div class="col-lg-5">
                 <div class="lonyo-about-us-thumb2 pr-51" data-aos="fade-up" data-aos-duration="700">
-                    <img src="{{ asset($mission->image) }}" alt="">
+                    <img id="missionImage" data-id="{{ $mission->id }}" src="{{ asset($mission->image) }}" alt=""
+                        style="cursor: pointer; width:100%; max-width:526px;">
+                    @if (auth()->check())
+                    <input type="file" id="uploadImage" style="display: none" @auth data-auth="1" @endauth>
+                    @endif
                 </div>
             </div>
             <div class="col-lg-7 d-flex align-items-center">
@@ -251,6 +255,41 @@ document.addEventListener("DOMContentLoaded", function() {
                 el.blur();
             }
         });
+    });
+
+
+    /// IMAGE UPLOADED FUNCTION START
+    let imageElement = document.getElementById("missionImage");
+    let uploadInput = document.getElementById("uploadImage");
+
+    if (uploadInput) {
+        imageElement.addEventListener("click", function() {
+            uploadInput.click();
+        });
+    }
+
+    uploadInput.addEventListener("change", function() {
+        let file = this.files[0];
+        if (!file) return;
+
+        let formData = new FormData();
+        formData.append("image", file);
+        formData.append("_token", document.querySelector('meta[name="csrf-token"]').getAttribute(
+            "content"));
+
+        fetch(`/edit-about-mission-image/${imageElement.dataset.id}`, {
+                method: "POST",
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    imageElement.src = data.image_url;
+                    console.log(`Image updated successfully`);
+                }
+            })
+            .catch(error => console.error("Error:", error));
+
     });
 
 });
