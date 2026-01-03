@@ -12,4 +12,19 @@ class BlogCategory extends Controller
         $blog_categories = ModelsBlogCategory::latest()->get();
         return view('admin.backend.blog_categories.index', compact('blog_categories'));
     }
+
+    public function store(Request $request){
+
+       ModelsBlogCategory::create([
+                'category_name' => $request->category_name,
+                'category_slug' => strtolower(str_replace(' ', '-', $request->category_name))
+            ]);
+
+            $notification = array(
+                'message' => 'Blog Category Inserted Successfully',
+                'alert-type' => 'success'
+            );
+
+        return redirect()->route('admin.backend.blog_categories.index')->with($notification);
+    }
 }

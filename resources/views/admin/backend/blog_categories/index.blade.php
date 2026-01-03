@@ -35,8 +35,8 @@
                                 @foreach ($blog_categories as $key=> $item)
                                 <tr>
                                     <!-- <td>{{ $key+1 }}</td> -->
-                                    <td>{{ $item->title }}</td>
-                                    <td>{{ Str::limit($item->description, 50, '...')  }}</td>
+                                    <td>{{ $item->category_name }}</td>
+                                    <td>{{ $item->category_slug }}</td>
                                     <td class="">
                                         <a href="{{route('admin.backend.blog_categories.edit', $item->id)}}"
                                             class="btn btn-success btn-sm"><i class="fa-solid fa-pencil"></i></a>
@@ -73,7 +73,7 @@
                 <h1 class="modal-title fs-5" id="standard-modalLabel">Blog Category</h1>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form action="admin.backend.blog_categories.store" method="post">
+            <form action="{{ route('admin.backend.blog_categories.store') }}" method="post">
                 @csrf
                 <div class="modal-body">
                     <div class="form-group col-md-12">
