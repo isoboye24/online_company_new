@@ -35,159 +35,178 @@
                 </li>
                 <li class="menu-title">Pages</li>
 
-                <!-- Review -->
+                <!-- Home page -->
                 <li>
-                    <a href="#sidebarAuth" data-bs-toggle="collapse">
-                        <i data-feather="twitch"></i>
-                        <span> Reviews Setup </span>
-                        <span class="menu-arrow"></span>
-                    </a>
-                    <div class="collapse" id="sidebarAuth">
-                        <ul class="nav-second-level">
-                            <li>
-                                <a href="{{ route('admin.backend.reviews.index') }}" class="tp-link">All Reviews</a>
-                            </li>
-                        </ul>
-                    </div>
-                </li>
-
-                <!-- Slider -->
-                <li>
-                    <a href="#sidebarError" data-bs-toggle="collapse">
-                        <i data-feather="alert-octagon"></i>
-                        <span> Slider Setup </span>
-                        <span class="menu-arrow"></span>
-                    </a>
-                    <div class="collapse" id="sidebarError">
-                        <ul class="nav-second-level">
-                            <li>
-                                <a href="{{ route('admin.backend.sliders.index') }}" class="tp-link">All Sliders</a>
-                            </li>
-                        </ul>
-                    </div>
-                </li>
-
-                <!-- Feature -->
-                <li>
-                    <a href="#features" data-bs-toggle="collapse">
-                        <i data-feather="star"></i>
-                        <span> Features Setup </span>
-                        <span class="menu-arrow"></span>
-                    </a>
-                    <div class="collapse" id="features">
-                        <ul class="nav-second-level">
-                            <li>
-                                <a href="{{ route('admin.backend.features.index') }}" class="tp-link">All Features</a>
-                            </li>
-                        </ul>
-                    </div>
-                </li>
-
-                <!-- Clarify -->
-                <li>
-                    <a href="#Clarifies" data-bs-toggle="collapse">
-                        <i data-feather="monitor"></i>
-                        <span> Clarifies Setup </span>
-                        <span class="menu-arrow"></span>
-                    </a>
-                    <div class="collapse" id="Clarifies">
-                        <ul class="nav-second-level">
-                            <li>
-                                <a href="{{ route('admin.backend.clarifies.index') }}" class="tp-link">All Clarifies</a>
-                            </li>
-                            <li>
-                                <a href="{{ route('admin.backend.clarify_list_items.index') }}" class="tp-link">All
-                                    Clarifies List Items</a>
-                            </li>
-                        </ul>
-                    </div>
-                </li>
-
-                <!-- Financial updates -->
-                <li>
-                    <a href="#FinancialUpdates" data-bs-toggle="collapse">
-                        <i data-feather="dollar-sign"></i>
-                        <span>Financial Setup </span>
-                        <span class="menu-arrow"></span>
-                    </a>
-                    <div class="collapse" id="FinancialUpdates">
-                        <ul class="nav-second-level">
-                            <li>
-                                <a href="{{ route('admin.backend.financial_updates.index') }}" class="tp-link">All
-                                    Financial Updates</a>
-                            </li>
-                            <li>
-                                <a href="{{ route('admin.backend.financial_update_list_items.index') }}"
-                                    class="tp-link">All
-                                    Financial Update List Items</a>
-                            </li>
-                        </ul>
-                    </div>
-                </li>
-
-                <!-- Usability -->
-                <li>
-                    <a href="#Usability" data-bs-toggle="collapse">
+                    <a href="#homePage" data-bs-toggle="collapse">
                         <i data-feather="activity"></i>
-                        <span>Usabilities Setup </span>
+                        <span>Home Page Setup</span>
                         <span class="menu-arrow"></span>
                     </a>
-                    <div class="collapse" id="Usability">
+
+                    <div class="collapse" id="homePage">
                         <ul class="nav-second-level">
+
+                            <!-- Slider Setup -->
                             <li>
-                                <a href="{{ route('admin.backend.usabilities.index') }}" class="tp-link">All
-                                    Usabilities
+                                <a href="#sliderMain" data-bs-toggle="collapse">
+                                    <span>Slider Section</span>
+                                    <span class="menu-arrow"></span>
                                 </a>
+
+                                <div class="collapse" id="sliderMain">
+                                    <ul class="nav-third-level">
+                                        <li>
+                                            <a href="{{ route('admin.backend.sliders.index') }}" class="tp-link">All
+                                                Sliders</a>
+                                        </li>
+                                    </ul>
+                                </div>
                             </li>
+
+                            <!-- Slider Setup -->
                             <li>
-                                <a href="{{ route('admin.backend.usability_list_items.index') }}" class="tp-link">All
-                                    Usability Connect List
+                                <a href="#featuresMain" data-bs-toggle="collapse">
+                                    <span>Features Section</span>
+                                    <span class="menu-arrow"></span>
                                 </a>
+
+                                <div class="collapse" id="featuresMain">
+                                    <ul class="nav-third-level">
+                                        <li>
+                                            <a href="{{ route('admin.backend.features.index') }}" class="tp-link">All
+                                                Features</a>
+                                        </li>
+                                    </ul>
+                                </div>
                             </li>
+
+
+                            <!-- Clarify -->
+                            <li>
+                                <a href="#Clarifies" data-bs-toggle="collapse">
+                                    <span> Clarifies Section </span>
+                                    <span class="menu-arrow"></span>
+                                </a>
+                                <div class="collapse" id="Clarifies">
+                                    <ul class="nav-second-level">
+                                        <li>
+                                            <a href="{{ route('admin.backend.clarifies.index') }}" class="tp-link">All
+                                                Clarifies</a>
+                                        </li>
+                                        <li>
+                                            <a href="{{ route('admin.backend.clarify_list_items.index') }}"
+                                                class="tp-link">All
+                                                Clarifies List Items</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+
+                            <!-- Financial updates -->
+                            <li>
+                                <a href="#FinancialUpdates" data-bs-toggle="collapse">
+                                    <span>Financial Section </span>
+                                    <span class="menu-arrow"></span>
+                                </a>
+                                <div class="collapse" id="FinancialUpdates">
+                                    <ul class="nav-second-level">
+                                        <li>
+                                            <a href="{{ route('admin.backend.financial_updates.index') }}"
+                                                class="tp-link">All
+                                                Financial Updates</a>
+                                        </li>
+                                        <li>
+                                            <a href="{{ route('admin.backend.financial_update_list_items.index') }}"
+                                                class="tp-link">All
+                                                Financial Update List Items</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+
+                            <!-- Usability -->
+                            <li>
+                                <a href="#Usability" data-bs-toggle="collapse">
+                                    <span>Usabilities Section </span>
+                                    <span class="menu-arrow"></span>
+                                </a>
+                                <div class="collapse" id="Usability">
+                                    <ul class="nav-second-level">
+                                        <li>
+                                            <a href="{{ route('admin.backend.usabilities.index') }}" class="tp-link">All
+                                                Usabilities
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="{{ route('admin.backend.usability_list_items.index') }}"
+                                                class="tp-link">All
+                                                Usability Connect List
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+
+                            <!-- Review -->
+                            <li>
+                                <a href="#sidebarAuth" data-bs-toggle="collapse">
+                                    <span> Reviews Section </span>
+                                    <span class="menu-arrow"></span>
+                                </a>
+                                <div class="collapse" id="sidebarAuth">
+                                    <ul class="nav-second-level">
+                                        <li>
+                                            <a href="{{ route('admin.backend.reviews.index') }}" class="tp-link">All
+                                                Reviews</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+
+                            <!-- FAQ -->
+                            <li>
+                                <a href="#faq" data-bs-toggle="collapse">
+                                    <span>FAQ Section </span>
+                                    <span class="menu-arrow"></span>
+                                </a>
+                                <div class="collapse" id="faq">
+                                    <ul class="nav-second-level">
+                                        <li>
+                                            <a href="{{ route('admin.backend.faqs.index') }}" class="tp-link">All FAQs
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+
+                            <!-- Money management -->
+                            <li>
+                                <a href="#app" data-bs-toggle="collapse">
+                                    <span>Money Mgts Section </span>
+                                    <span class="menu-arrow"></span>
+                                </a>
+                                <div class="collapse" id="app">
+                                    <ul class="nav-second-level">
+                                        <li>
+                                            <a href="{{ route('admin.backend.money_managements.index') }}"
+                                                class="tp-link">All Money
+                                                Mgts
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+
                         </ul>
                     </div>
                 </li>
 
-                <!-- FAQ -->
-                <li>
-                    <a href="#faq" data-bs-toggle="collapse">
-                        <i data-feather="help-circle"></i>
-                        <span>FAQ Setup </span>
-                        <span class="menu-arrow"></span>
-                    </a>
-                    <div class="collapse" id="faq">
-                        <ul class="nav-second-level">
-                            <li>
-                                <a href="{{ route('admin.backend.faqs.index') }}" class="tp-link">All FAQs
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </li>
 
-                <!-- Money management -->
-                <li>
-                    <a href="#app" data-bs-toggle="collapse">
-                        <i data-feather="bar-chart"></i>
-                        <span>Money Mgts Setup </span>
-                        <span class="menu-arrow"></span>
-                    </a>
-                    <div class="collapse" id="app">
-                        <ul class="nav-second-level">
-                            <li>
-                                <a href="{{ route('admin.backend.money_managements.index') }}" class="tp-link">All Money
-                                    Mgts
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </li>
-
-                <!-- Team -->
+                <!-- Team Page -->
                 <li>
                     <a href="#team" data-bs-toggle="collapse">
                         <i data-feather="user-plus"></i>
-                        <span>Team Setup </span>
+                        <span>Team Page Setup </span>
                         <span class="menu-arrow"></span>
                     </a>
                     <div class="collapse" id="team">
