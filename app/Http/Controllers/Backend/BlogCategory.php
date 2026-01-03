@@ -48,4 +48,23 @@ class BlogCategory extends Controller
         return redirect()->back()->with($notification);
     }
 
+    public function destroy($id)
+    {
+        $item = ModelsBlogCategory::find($id);
+
+        if (!$item) {
+            return redirect()->route('admin.backend.blog_categories.index')->with([
+                'message' => 'Blog Category not found',
+                'alert-type' => 'error'
+            ]);
+        }
+
+        $item->delete();
+
+        return redirect()->route('admin.backend.blog_categories.index')->with([
+            'message' => 'Blog Category deleted successfully',
+            'alert-type' => 'success'
+        ]);
+    }
+
 }
