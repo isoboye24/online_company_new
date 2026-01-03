@@ -25,6 +25,11 @@ class BlogCategory extends Controller
                 'alert-type' => 'success'
             );
 
-        return redirect()->route('admin.backend.blog_categories.index')->with($notification);
+        return redirect()->back()->with($notification);
+    }
+
+    public function edit($id){
+        $blog_category = ModelsBlogCategory::find($id);
+        return response()->json( $blog_category);
     }
 }

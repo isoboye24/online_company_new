@@ -38,8 +38,12 @@
                                     <td>{{ $item->category_name }}</td>
                                     <td>{{ $item->category_slug }}</td>
                                     <td class="">
-                                        <a href="{{route('admin.backend.blog_categories.edit', $item->id)}}"
-                                            class="btn btn-success btn-sm"><i class="fa-solid fa-pencil"></i></a>
+                                        <button type="button" class="btn btn-success btn-sm" data-bs-toggle="modal"
+                                            data-bs-target="#model-for-update" id="{{$item->id}}"
+                                            onclick="categoryEdit(this.id)">
+                                            <i class="fa-solid fa-pencil"></i>
+                                        </button>
+
                                         <form action="{{ route('admin.backend.blog_categories.destroy', $item->id) }}"
                                             method="POST" style="display:inline;">
                                             @csrf
@@ -89,7 +93,45 @@
     </div>
 </div>
 
+<!-- Update Modal -->
+<div class="modal fade" id="model-for-update" tabindex="-1" aria-labelledby="standard-modalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="standard-modalLabel">Edit Blog Category</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="" method="post">
+                @csrf
+                <div class="modal-body">
+                    <div class="form-group col-md-12">
+                        <label for="category_name" class="form-label">Blog Category Name</label>
+                        <input type="text" name="category_name" class="form-control" id="category">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Update changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 
+
+<script>
+function categoryEdit(id) {
+    $.ajax({
+        type: 'GET',
+        url: `/admin/backend/blog_categories/${id}/edit`,
+        dataType: 'json',
+
+        success: function(data) {
+            $('#category').val(data.category_name);
+            $('#category_id').val(data.id);
+        }
+    })
+}
+</script>
 
 
 @endsection
