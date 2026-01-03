@@ -34,7 +34,6 @@
                             <tbody>
                                 @foreach ($blog_categories as $key=> $item)
                                 <tr>
-                                    <!-- <td>{{ $key+1 }}</td> -->
                                     <td>{{ $item->category_name }}</td>
                                     <td>{{ $item->category_slug }}</td>
                                     <td class="">
@@ -101,8 +100,12 @@
                 <h1 class="modal-title fs-5" id="standard-modalLabel">Edit Blog Category</h1>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form action="" method="post">
+            <form action="" method="post" id="updateCategoryForm">
                 @csrf
+                @method('PUT')
+
+                <input type="hidden" name="category_id" id="category_id">
+
                 <div class="modal-body">
                     <div class="form-group col-md-12">
                         <label for="category_name" class="form-label">Blog Category Name</label>
@@ -126,9 +129,21 @@ function categoryEdit(id) {
         dataType: 'json',
 
         success: function(data) {
+
+            // Fill form fields
             $('#category').val(data.category_name);
             $('#category_id').val(data.id);
+            console.log(data);
+
+
+            // Dynamically set update route
+            $('#updateCategoryForm').attr(
+                'action',
+                `/admin/backend/blog_categories/${data.id}`
+            );
         }
+
+
     })
 }
 </script>

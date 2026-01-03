@@ -32,4 +32,20 @@ class BlogCategory extends Controller
         $blog_category = ModelsBlogCategory::find($id);
         return response()->json( $blog_category);
     }
+
+    public function update(Request $request, $id)
+    {
+        ModelsBlogCategory::findOrFail($id)->update([
+            'category_name' => $request->category_name,
+            'category_slug' => strtolower(str_replace(' ', '-', $request->category_name)),
+        ]);
+
+        $notification = array(
+                'message' => 'Blog Category Updated Successfully',
+                'alert-type' => 'success'
+            );
+
+        return redirect()->back()->with($notification);
+    }
+
 }
