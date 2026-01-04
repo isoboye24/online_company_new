@@ -260,6 +260,11 @@
                                     Blog Categories
                                 </a>
                             </li>
+                            <li>
+                                <a href="{{ route('admin.backend.blog_posts.index') }}" class="tp-link">
+                                    Blog Posts
+                                </a>
+                            </li>
                         </ul>
                     </div>
                 </li>

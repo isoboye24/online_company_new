@@ -2,7 +2,8 @@
 
 use App\Http\Controllers\Backend\AboutMissionController;
 use App\Http\Controllers\Backend\AdminController;
-use App\Http\Controllers\Backend\BlogCategory;
+use App\Http\Controllers\Backend\BlogCategoryController;
+use App\Http\Controllers\Backend\BlogPostController;
 use App\Http\Controllers\Backend\ClarifyController;
 use App\Http\Controllers\Backend\ClarifyListItemController;
 use App\Http\Controllers\Backend\CoreValuesController;
@@ -67,7 +68,8 @@ Route::middleware('auth')->prefix('admin/backend')->name('admin.backend.')->grou
      Route::resource('core_values', CoreValuesController::class);
      Route::resource('core_value_list_items', CoreValuesListItemController::class);
      Route::resource('about_missions', AboutMissionController::class);
-     Route::resource('blog_categories', BlogCategory::class);
+     Route::resource('blog_categories', BlogCategoryController::class);
+     Route::resource('blog_posts', BlogPostController::class);
 });
 
 // FRONTEND EDITS
