@@ -9,7 +9,7 @@
 
         <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
             <div class="flex-grow-1">
-                <h4 class="fs-18 fw-semibold m-0">Add Mission
+                <h4 class="fs-18 fw-semibold m-0">Add Blog Post
                 </h4>
             </div>
         </div>
@@ -30,21 +30,40 @@
                                             <div class="card-header">
                                                 <div class="row align-items-center">
                                                     <div class="col">
-                                                        <h4 class="card-title mb-0">Add Mission</h4>
+                                                        <h4 class="card-title mb-0">Add Blog Post</h4>
                                                     </div>
                                                     <!--end col-->
                                                 </div>
                                             </div>
 
-                                            <form action="{{ route('admin.backend.about_missions.store') }}"
-                                                method="POST" enctype="multipart/form-data">
+                                            <form action="{{ route('admin.backend.blog_posts.store') }}" method="POST"
+                                                enctype="multipart/form-data">
                                                 @csrf
 
                                                 <div class="card-body">
                                                     <div class="form-group mb-3 row">
+                                                        <label class="form-label">Blog Category</label>
+                                                        <div class="col-lg-6 col-xl-6">
+                                                            <select class="form-select" name="blog_category_id"
+                                                                id="example-select">
+
+                                                                <option selected="">Select Category
+                                                                </option>
+
+                                                                @foreach($blog_categories as $item)
+
+                                                                <option value="{{$item->id}}">{{$item->category_name}}
+                                                                </option>
+
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group mb-3 row">
                                                         <label class="form-label">Title</label>
-                                                        <div class="col-lg-12 col-xl-12">
-                                                            <input class="form-control" type="text" name="title"
+                                                        <div class="col-lg-6 col-xl-6">
+                                                            <input class="form-control" type="text" name="post_title"
                                                                 value="">
                                                         </div>
                                                     </div>
@@ -112,7 +131,6 @@ $(document).ready(function() {
 <script>
 document.querySelector('form').addEventListener('submit', function() {
     document.getElementById('description').value = quill.root.innerHTML;
-    // document.getElementById('description').value = quill.getText(); - This is to store plain text (without formatting)
 });
 </script>
 
