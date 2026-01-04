@@ -182,7 +182,7 @@
                             <!-- Money management -->
                             <li>
                                 <a href="#app" data-bs-toggle="collapse">
-                                    <span>Money Mgts Section </span>
+                                    <span>App Section </span>
                                     <span class="menu-arrow"></span>
                                 </a>
                                 <div class="collapse" id="app">
