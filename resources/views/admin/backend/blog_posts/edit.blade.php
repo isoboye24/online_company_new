@@ -36,9 +36,14 @@
                                                 </div>
                                             </div>
 
-                                            <form action="{{ route('admin.backend.blog_posts.store') }}" method="POST"
-                                                enctype="multipart/form-data">
+                                            <form
+                                                action="{{ route('admin.backend.blog_posts.update', $blog_post->id) }}"
+                                                method="POST" enctype="multipart/form-data">
+
                                                 @csrf
+                                                @method('PUT')
+
+                                                <input type="hidden" name="id" value="{{ $blog_post->id }}">
 
                                                 <div class="card-body">
                                                     <div class="form-group mb-3 row">
