@@ -38,7 +38,7 @@
                                     <td>{{ $item->post_title }}</td>
                                     <td>{{ $item->post_slug }}</td>
                                     <td> <img src="{{ asset($item->image) }}" style="width:70px; height:40px;"> </td>
-                                    <td>{{ $item->blog_category_id }}</td>
+                                    <td>{{ $item->category->category_name }}</td>
                                     <td>{{ Str::limit($item->description, 50, '...')  }}</td>
                                     <td class="">
                                         <a href="{{route('admin.backend.blog_posts.edit', $item->id)}}"
