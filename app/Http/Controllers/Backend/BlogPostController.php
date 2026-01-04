@@ -52,4 +52,10 @@ class BlogPostController extends Controller
         }
         return redirect()->route('admin.backend.blog_posts.index')->with($notification);
     }
+
+    public function edit($id){
+        $blog_post = BlogPost::find($id);
+        $blog_categories = BlogCategory::latest()->get();
+        return view('admin/backend/blog_posts.edit', compact('blog_post', 'blog_categories'));
+    }
 }

@@ -9,7 +9,7 @@
 
         <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
             <div class="flex-grow-1">
-                <h4 class="fs-18 fw-semibold m-0">Edit Mission
+                <h4 class="fs-18 fw-semibold m-0">Edit Blog Post
                 </h4>
             </div>
         </div>
@@ -30,46 +30,59 @@
                                             <div class="card-header">
                                                 <div class="row align-items-center">
                                                     <div class="col">
-                                                        <h4 class="card-title mb-0">Edit Mission</h4>
+                                                        <h4 class="card-title mb-0">Edit Blog Post</h4>
                                                     </div>
                                                     <!--end col-->
                                                 </div>
                                             </div>
 
-                                            <form
-                                                action="{{ route('admin.backend.about_missions.update', $about_mission->id) }}"
-                                                method="POST" enctype="multipart/form-data">
-
+                                            <form action="{{ route('admin.backend.blog_posts.store') }}" method="POST"
+                                                enctype="multipart/form-data">
                                                 @csrf
-                                                @method('PUT')
-
-                                                <input type="hidden" name="id" value="{{ $about_mission->id }}">
 
                                                 <div class="card-body">
+                                                    <div class="form-group mb-3 row">
+                                                        <label class="form-label">Blog Category</label>
+                                                        <div class="col-lg-6 col-xl-6">
+                                                            <select class="form-select" name="blog_category_id"
+                                                                id="example-select">
+
+                                                                <option selected="">Select Category
+                                                                </option>
+
+                                                                @foreach($blog_categories as $item)
+
+                                                                <option value="{{$item->id}}"
+                                                                    {{$item->id == $blog_post->blog_category_id ? 'selected' : ''}}>
+                                                                    {{$item->category_name}}
+                                                                </option>
+
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+                                                    </div>
 
                                                     <div class="form-group mb-3 row">
-                                                        <label class="form-label"> Title</label>
-                                                        <div class="col-lg-12 col-xl-12">
-                                                            <input class="form-control" type="text" name="title"
-                                                                value="{{ $about_mission->title }}">
+                                                        <label class="form-label">Title</label>
+                                                        <div class="col-lg-6 col-xl-6">
+                                                            <input class="form-control" type="text" name="post_title"
+                                                                value="{{$blog_post->post_title}}">
                                                         </div>
                                                     </div>
 
                                                     <div class="form-group mb-3 row">
                                                         <label class="form-label">Description</label>
                                                         <div class="col-lg-12 col-xl-12">
-                                                            <div id="quill-editor" style="height: 200px;"
-                                                                name="description">
-
-                                                                {{ $about_mission->description }}
-                                                            </div>
+                                                            <div id="quill-editor" style="height: 200px;">
+                                                                {!! $blog_post->description !!}</div>
 
                                                             <input type="hidden" name="description" id="description">
                                                         </div>
                                                     </div>
 
+
                                                     <div class="form-group mb-3 row">
-                                                        <label class="form-label">Money Management Image</label>
+                                                        <label class="form-label">Image</label>
                                                         <div class="col-lg-12 col-xl-12">
                                                             <input class="form-control" type="file" name="image"
                                                                 id="image">
@@ -79,15 +92,13 @@
                                                     <div class="form-group mb-3 row">
                                                         <label class="form-label"> </label>
                                                         <div class="col-lg-12 col-xl-12">
-                                                            <img id="showImage" src="{{ asset($about_mission->image) }}"
+                                                            <img id="showImage" src="{{ asset($blog_post->image) }}"
                                                                 class="rounded-circle avatar-xxl img-thumbnail float-start"
-                                                                alt="image money management">
-
+                                                                alt="image mission">
                                                         </div>
                                                     </div>
 
-                                                    <button type="submit" class="btn btn-primary">Update
-                                                        Changes</button>
+                                                    <button type="submit" class="btn btn-primary">Save Changes</button>
 
                                                 </div>
                                                 <!--end card-body-->
@@ -119,11 +130,13 @@ $(document).ready(function() {
 </script>
 
 
+
 <script>
 document.querySelector('form').addEventListener('submit', function() {
     document.getElementById('description').value = quill.root.innerHTML;
-    // document.getElementById('description').value = quill.getText(); - This is to store plain text (without formatting)
 });
 </script>
+
+
 
 @endsection
