@@ -15,4 +15,19 @@ class BlogController extends Controller
         $recentPosts = BlogPost::latest()->limit(3)->get();
         return view('home.blog.blog_page', compact('blog_categories', 'blogPosts', 'recentPosts'));
     }
+
+    public function show($slug)
+    {
+        $post = BlogPost::where('post_slug', $slug)->firstOrFail();
+
+        $recentPosts = BlogPost::latest()->limit(3)->get();
+        $blog_categories = BlogCategory::latest()->withCount('posts')->get();
+
+        return view('home.blog.single_blog', compact(
+            'post',
+            'recentPosts',
+            'blog_categories'
+        ));
+    }
+
 }

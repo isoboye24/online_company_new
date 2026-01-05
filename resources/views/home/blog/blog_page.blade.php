@@ -39,7 +39,7 @@
                     <div class="lonyo-blog-meta">
                         <ul>
                             <li>
-                                <a href="single-blog.html">
+                                <a href="{{ route('home.blog.show', $item->post_slug) }}">
                                     <img src="{{ asset('frontend/assets/images/blog/date.svg') }}"
                                         alt="">{{ $item->created_at->format('M d Y')  }}
                                 </a>

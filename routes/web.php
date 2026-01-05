@@ -95,5 +95,8 @@ Route::middleware('auth')->group(function () {
 Route::prefix('/')->name('home.')->group(function () {
      Route::resource('team', TeamController::class);
      Route::resource('about', AboutController::class);
-     Route::resource('blog', BlogController::class);
+
+     Route::get('/blog/{slug}', [BlogController::class, 'show'])
+    ->name('home.blog.show');
+     Route::resource('blog', BlogController::class)->except(['show']);
 });
