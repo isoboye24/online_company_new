@@ -11,7 +11,8 @@
                     <div class="breadcrumb-menu">
                         <ul>
                             <li><a href="index.html">Home</a></li>
-                            <li><img src="assets/images/blog/right-arrow.svg" alt="right-arrow"></li>
+                            <li><img src="{{ asset('frontend/assets/images/blog/right-arrow.svg') }} "
+                                    alt="right-arrow"></li>
                             <li aria-current="page">Blog Details</li>
                         </ul>
                     </div>
@@ -27,66 +28,38 @@
     <div class="container">
         <div class="row">
             <div class="col-lg-8">
+
                 <div class="lonyo-blog-d-wrap">
                     <div class="lonyo-blog-d-thumb" data-aos="fade-up" data-aos-duration="700">
-                        <img src="assets/images/blog/b7.png" alt="">
+                        <img src="{{asset($postDetails->image)}}" alt="">
                     </div>
                     <div class="lonyo-blog-meta pb-0">
                         <ul>
                             <li>
-                                <a href="single-blog.html"><img src="assets/images/blog/date.svg" alt="">June 15,
-                                    2025</a>
+                                <a href="single-blog.html"><img
+                                        src="{{ asset('frontend/assets/images/blog/date.svg') }}"
+                                        alt="">{{$postDetails->created_at->format('D M Y')}}</a>
                             </li>
                             <li>
-                                <a href="single-blog.html"><img src="assets/images/blog/clock.svg" alt="">5 min read</a>
+                                <a href="single-blog.html"><img
+                                        src="{{ asset('frontend/assets/images/blog/clock.svg') }}" alt="">5 min read</a>
                             </li>
                         </ul>
                     </div>
+
                     <div class="lonyo-blog-d-content">
-                        <h2><a href="single-blog.html">Why do need personal finance software?</a></h2>
-                        <p>Personal finance software can help you manage your money more effectively and save on
-                            expenses. It can help you track your spending, set financial goals, and make informed
-                            financial decisions.</p>
-                        <p class="mt-10">Personal finance software can also help you stay disciplined with your spending
-                            and make better financial decisions. When selecting the best free personal finance software,
-                            consider the following factors:</p>
-                        <ul>
-                            <li>Ease of Use: Look for an app that’s intuitive and easy to navigate. If it’s too
-                                complicated, you may not stick with it.</li>
-                            <li>Mobile Access: If you want to manage your finances on the go, choose an app that’s
-                                available on mobile devices.</li>
-                            <li>Integration with Accounts: Make sure the software can sync with your bank, credit card,
-                                and investment accounts to streamline tracking.</li>
-                        </ul>
+                        <h2><a href="single-blog.html">{{$postDetails->post_title}}</a></h2>
+                        {!! $postDetails->description !!}
+
                         <blockquote data-aos="fade-up" data-aos-duration="700">
                             <h4>"Make sure you have financial intelligence… I don’t care if you have money or you don’t
                                 have money.”</h4>
                             <h4 class="mt-10">– Daymond John</h4>
                         </blockquote>
                     </div>
-                    <div class="lonyo-blog-d-content">
-                        <h2><a href="single-blog.html">Advantages of personal finance software:</a></h2>
-                        <p>This type of software helps you track and manage your finances – including checking, savings,
-                            credit cards, and investments all in one place. When selecting the best free personal
-                            finance software, consider the following factors:</p>
-                        <ul>
-                            <li>Track Your Spending: Free apps automatically track your spending, giving you a clear
-                                picture of where your money.</li>
-                            <li>Create Budgets: Budgeting becomes simple, allowing you to set spending limits in
-                                different categories and stick.</li>
-                            <li>Set Savings Goals: You can set and monitor savings goals for everything from vacations
-                                to emergency funds.</li>
-                        </ul>
-                    </div>
-                    <div class="lonyo-blog-d-content">
-                        <h2><a href="single-blog.html">Final thoughts personal finance software:</a></h2>
-                        <p>A personal finance software is a fintech product that allows users to monitor their
-                            expenditures, manage finances, explore spending habits, plan their budget, and save money.
-                            To bring maximum value to financial service consumers. </p>
-                        <p class="mt-10">Such software should have a user-friendly interface, and present data in an
-                            understandable visual format, be super secure, flexible, and customizable, integrate with
-                            payment systems and banks, and offer 24/7 customer support.  </p>
-                    </div>
+
+
+
                     <div class="lonyo-blog-d-content-wrap">
                         <div class="lonyo-blog-widgets widgets2">
                             <h4>Tags</h4>
@@ -97,6 +70,7 @@
                                 </ul>
                             </div>
                         </div>
+
                         <div class="tag-share-social">
                             <h4>Share:</h4>
                             <ul>
@@ -148,8 +122,9 @@
                                 </li>
                             </ul>
                         </div>
+
                     </div>
-                    <div class="lonyo-blog-d-comment-box">
+                    <div class="lonyo-blog-d-comment-box mb-5">
                         <h4>Comments:</h4>
                         <div class="lonyo-blog-d-comment-wrap1">
                             <div class="lonyo-blog-d-comment-thumb">
@@ -165,35 +140,10 @@
                                 <a href="single-blog.html">Reply</a>
                             </div>
                         </div>
-                        <div class="lonyo-blog-d-comment-wrap pl-101">
-                            <div class="lonyo-blog-d-comment-thumb">
-                                <img src="assets/images/blog/b9.png" alt="">
-                            </div>
-                            <div class="lonyo-blog-d-comment-data">
-                                <h5>Adam Mac</h5>
-                                <span>September 22, 2025</span>
-                                <p>It's a tool to secure financial future, helping consumers track spending, pay bills,
-                                    budgets and create savings.</p>
-                            </div>
-                            <div class="reply-btn">
-                                <a href="single-blog.html">Reply</a>
-                            </div>
-                        </div>
-                        <div class="lonyo-blog-d-comment-wrap1 wrap2">
-                            <div class="lonyo-blog-d-comment-thumb">
-                                <img src="assets/images/blog/b10.png" alt="">
-                            </div>
-                            <div class="lonyo-blog-d-comment-data1">
-                                <h5>William Thomas</h5>
-                                <span>June 21, 2025</span>
-                                <p>Yes exactly! Personal finance software gives a clear picture of your situation by
-                                    effortlessly organizing & tracking expenses.</p>
-                            </div>
-                            <div class="reply-btn">
-                                <a href="single-blog.html">Reply</a>
-                            </div>
-                        </div>
+
                     </div>
+
+                    <!-- Leave Comment -->
                     <div class="lonyo-blog-d-comment-box2" data-aos="fade-up" data-aos-duration="700">
                         <h4>Leave a comments:</h4>
                         <div class="lonyo-contact-box">
@@ -217,7 +167,9 @@
                         </div>
                     </div>
                 </div>
+
             </div>
+
             <div class="col-lg-4">
                 <div class="lonyo-blog-sidebar" data-aos="fade-left" data-aos-duration="700">
                     <div class="lonyo-blog-widgets">
@@ -228,75 +180,47 @@
                             </div>
                         </form>
                     </div>
+
                     <div class="lonyo-blog-widgets">
                         <h4>Categories:</h4>
                         <div class="lonyo-blog-categorie">
                             <ul>
-                                <li><a href="single-blog.html">Finance <span>10</span></a></li>
-                                <li><a href="single-blog.html">Business <span>18</span></a></li>
-                                <li><a href="single-blog.html">Technology <span>03</span></a></li>
-                                <li><a href="single-blog.html">Development <span>07</span></a></li>
-                                <li><a href="single-blog.html">Uncategorized <span>49</span></a></li>
+                                @foreach($blog_categories as $item)
+                                <li><a href="single-blog.html">{{$item->category_name}}
+                                        <span>({{$item->posts_count}})</span></a></li>
+                                @endforeach
                             </ul>
                         </div>
                     </div>
+
                     <div class="lonyo-blog-widgets">
                         <h4>Recent Posts</h4>
+
+                        @foreach($recentPosts as $item)
                         <a class="lonyo-blog-recent-post-item" href="single-blog.html">
                             <div class="lonyo-blog-recent-post-thumb">
-                                <img src="assets/images/blog/b4.png" alt="">
+                                <img src="{{ asset($item->image) }}" alt="" style="width:150px; height:120px;">
                             </div>
                             <div class="lonyo-blog-recent-post-data">
                                 <ul>
-                                    <li><img src="assets/images/blog/date.svg" alt="">June 15, 2025</li>
+                                    <li><img src="{{ asset('frontend/assets/images/blog/date.svg') }} "
+                                            alt="">{{ $item->created_at->format('M d Y')  }}</li>
                                 </ul>
                                 <div>
-                                    <h4>7 businesses for easy money</h4>
+                                    <h4>{{$item->post_title}}</h4>
                                 </div>
                             </div>
                         </a>
-                        <a class="lonyo-blog-recent-post-item" href="single-blog.html">
-                            <div class="lonyo-blog-recent-post-thumb">
-                                <img src="assets/images/blog/b5.png" alt="">
-                            </div>
-                            <div class="lonyo-blog-recent-post-data">
-                                <ul>
-                                    <li><img src="assets/images/blog/date.svg" alt="">June 12, 2025</li>
-                                </ul>
-                                <div>
-                                    <h4>10 Finance apps for you to use</h4>
-                                </div>
-                            </div>
-                        </a>
-                        <a class="lonyo-blog-recent-post-item" href="single-blog.html">
-                            <div class="lonyo-blog-recent-post-thumb">
-                                <img src="assets/images/blog/b6.png" alt="">
-                            </div>
-                            <div class="lonyo-blog-recent-post-data">
-                                <ul>
-                                    <li><img src="assets/images/blog/date.svg" alt="">June 08, 2025</li>
-                                </ul>
-                                <div>
-                                    <h4>How to create a stock market</h4>
-                                </div>
-                            </div>
-                        </a>
+                        @endforeach
+
+
                     </div>
-                    <div class="lonyo-blog-widgets">
-                        <h4>Tags</h4>
-                        <div class="lonyo-blog-tags">
-                            <ul>
-                                <li><a href="single-blog.html">Software</a></li>
-                                <li><a href="single-blog.html">Business</a></li>
-                                <li><a href="single-blog.html">App</a></li>
-                                <li><a href="single-blog.html">Solutions</a></li>
-                                <li><a href="single-blog.html">Finance</a></li>
-                            </ul>
-                        </div>
-                    </div>
+
                 </div>
             </div>
         </div>
+
+
         <div class="deivdead-line"></div>
         <div class="lonyo-section-title center max-width-700">
             <h2>Check out the related articles and news</h2>

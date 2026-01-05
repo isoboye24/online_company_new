@@ -48,7 +48,7 @@
                         </ul>
                     </div>
                     <div class="lonyo-blog-content">
-                        <h2><a href="single-blog.html"> {{ $item->post_title }}</a></h2>
+                        <h2><a href="{{ route('home.blog.show', $item->post_slug) }}"> {{ $item->post_title }}</a></h2>
                         <p>{!! Str::limit($item->description, 180, '...') !!}</p>
                     </div>
                     <div class="lonyo-blog-btn">
