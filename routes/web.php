@@ -20,6 +20,7 @@ use App\Http\Controllers\Backend\TeamController as BackendTeamController;
 use App\Http\Controllers\Backend\UsabilityController;
 use App\Http\Controllers\Backend\UsabilityListItemController;
 use App\Http\Controllers\Frontend\AboutController;
+use App\Http\Controllers\Frontend\BlogController;
 use App\Http\Controllers\Frontend\TeamController;
 use Illuminate\Support\Facades\Route;
 
@@ -94,4 +95,5 @@ Route::middleware('auth')->group(function () {
 Route::prefix('/')->name('home.')->group(function () {
      Route::resource('team', TeamController::class);
      Route::resource('about', AboutController::class);
+     Route::resource('blog', BlogController::class);
 });

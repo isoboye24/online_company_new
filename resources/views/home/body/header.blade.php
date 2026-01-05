@@ -39,7 +39,7 @@
                                 <a href="contact-us.html">Portfolio</a>
                             </li>
                             <li>
-                                <a href="#">Blog</a>
+                                <a href="{{ route('home.blog.index') }}">Blog</a>
                             </li>
 
                             <li>
