@@ -34,29 +34,25 @@
             @endphp
             <div class="col-lg-8">
 
-                @foreach($blogPosts as $item)
+                @foreach ($blogPosts as $item)
+
                 <div class="lonyo-blog-wrap" data-aos="fade-up" data-aos-duration="500">
                     <div class="lonyo-blog-thumb">
-                        <img src="{{ asset() }} " alt="">
+                        <img src="{{ asset($item->image) }}" alt="">
                     </div>
                     <div class="lonyo-blog-meta">
                         <ul>
                             <li>
                                 <a href="single-blog.html"><img
-                                        src="{{ asset('frontend/assets/images/blog/date.svg') }} " alt="">June 15,
-                                    2025</a>
+                                        src="{{ asset('frontend/assets/images/blog/date.svg') }}"
+                                        alt="">{{ $item->created_at->format('M d Y')  }}</a>
                             </li>
-                            <li>
-                                <a href="single-blog.html"><img
-                                        src="{{ asset('frontend/assets/images/blog/clock.svg') }} " alt="">5 min
-                                    read</a>
-                            </li>
+
                         </ul>
                     </div>
                     <div class="lonyo-blog-content">
-                        <h2><a href="single-blog.html">A guide to free personal finance software</a></h2>
-                        <p>Imagine having a tool that meticulously tracks all income and expenses savings all in one
-                            place — sounds like a...</p>
+                        <h2><a href="single-blog.html"> {{ $item->post_title }}</a></h2>
+                        <p>{!! Str::limit($item->description, 180, '...') !!}</p>
                     </div>
                     <div class="lonyo-blog-btn">
                         <a href="single-blog.html" class="lonyo-default-btn blog-btn">continue reading</a>
@@ -100,11 +96,9 @@
                         <h4>Categories:</h4>
                         <div class="lonyo-blog-categorie">
                             <ul>
-                                <li><a href="single-blog.html">Finance <span>10</span></a></li>
-                                <li><a href="single-blog.html">Business <span>18</span></a></li>
-                                <li><a href="single-blog.html">Technology <span>03</span></a></li>
-                                <li><a href="single-blog.html">Development <span>07</span></a></li>
-                                <li><a href="single-blog.html">Uncategorized <span>49</span></a></li>
+                                @foreach($blog_categories as $item)
+                                <li><a href="single-blog.html">{{$item->category_name}} <span>10</span></a></li>
+                                @endforeach
                             </ul>
                         </div>
                     </div>
@@ -150,18 +144,7 @@
                             </div>
                         </a>
                     </div>
-                    <div class="lonyo-blog-widgets">
-                        <h4>Tags</h4>
-                        <div class="lonyo-blog-tags">
-                            <ul>
-                                <li><a href="single-blog.html">Software</a></li>
-                                <li><a href="single-blog.html">Business</a></li>
-                                <li><a href="single-blog.html">App</a></li>
-                                <li><a href="single-blog.html">Solutions</a></li>
-                                <li><a href="single-blog.html">Finance</a></li>
-                            </ul>
-                        </div>
-                    </div>
+
                 </div>
             </div>
         </div>
@@ -178,9 +161,3 @@
 
 
 @endsection
-
-
-
-
-{{-- CSRF Token  --}}
-<meta name="csrf-token" content="{{ csrf_token() }}">
