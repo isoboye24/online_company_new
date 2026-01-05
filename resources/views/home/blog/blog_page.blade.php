@@ -1,8 +1,6 @@
 @extends('home.home_master')
 @section('home')
 
-
-
 <div class="breadcrumb-wrapper light-bg">
     <div class="container">
 
@@ -29,9 +27,7 @@
 <div class="lonyo-section-padding9 overflow-hidden">
     <div class="container">
         <div class="row">
-            @php
-            $blogPosts = App\Models\BlogPost::limit(4)->get();
-            @endphp
+
             <div class="col-lg-8">
 
                 @foreach ($blogPosts as $item)
@@ -43,9 +39,10 @@
                     <div class="lonyo-blog-meta">
                         <ul>
                             <li>
-                                <a href="single-blog.html"><img
-                                        src="{{ asset('frontend/assets/images/blog/date.svg') }}"
-                                        alt="">{{ $item->created_at->format('M d Y')  }}</a>
+                                <a href="single-blog.html">
+                                    <img src="{{ asset('frontend/assets/images/blog/date.svg') }}"
+                                        alt="">{{ $item->created_at->format('M d Y')  }}
+                                </a>
                             </li>
 
                         </ul>
@@ -103,47 +100,27 @@
                             </ul>
                         </div>
                     </div>
+
                     <div class="lonyo-blog-widgets">
                         <h4>Recent Posts</h4>
+
+                        @foreach($recentPosts as $item)
                         <a class="lonyo-blog-recent-post-item" href="single-blog.html">
                             <div class="lonyo-blog-recent-post-thumb">
-                                <img src="assets/images/blog/b4.png" alt="">
+                                <img src="{{ asset($item->image) }}" alt="" style="width:150px; height:120px;">
                             </div>
                             <div class="lonyo-blog-recent-post-data">
                                 <ul>
-                                    <li><img src="assets/images/blog/date.svg" alt="">June 15, 2025</li>
+                                    <li><img src="{{ asset('frontend/assets/images/blog/date.svg') }} "
+                                            alt="">{{ $item->created_at->format('M d Y')  }}</li>
                                 </ul>
                                 <div>
-                                    <h4>7 businesses for easy money</h4>
+                                    <h4>{{$item->post_title}}</h4>
                                 </div>
                             </div>
                         </a>
-                        <a class="lonyo-blog-recent-post-item" href="single-blog.html">
-                            <div class="lonyo-blog-recent-post-thumb">
-                                <img src="assets/images/blog/b5.png" alt="">
-                            </div>
-                            <div class="lonyo-blog-recent-post-data">
-                                <ul>
-                                    <li><img src="assets/images/blog/date.svg" alt="">June 12, 2025</li>
-                                </ul>
-                                <div>
-                                    <h4>10 Finance apps for you to use</h4>
-                                </div>
-                            </div>
-                        </a>
-                        <a class="lonyo-blog-recent-post-item" href="single-blog.html">
-                            <div class="lonyo-blog-recent-post-thumb">
-                                <img src="assets/images/blog/b6.png" alt="">
-                            </div>
-                            <div class="lonyo-blog-recent-post-data">
-                                <ul>
-                                    <li><img src="assets/images/blog/date.svg" alt="">June 08, 2025</li>
-                                </ul>
-                                <div>
-                                    <h4>How to create a stock market</h4>
-                                </div>
-                            </div>
-                        </a>
+                        @endforeach
+
                     </div>
 
                 </div>
