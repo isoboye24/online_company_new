@@ -18,13 +18,13 @@ class BlogController extends Controller
 
     public function show($slug)
     {
-        $post = BlogPost::where('post_slug', $slug)->firstOrFail();
+        $postDetails = BlogPost::where('post_slug', $slug)->firstOrFail();
 
         $recentPosts = BlogPost::latest()->limit(3)->get();
         $blog_categories = BlogCategory::latest()->withCount('posts')->get();
 
         return view('home.blog.single_blog', compact(
-            'post',
+            'postDetails',
             'recentPosts',
             'blog_categories'
         ));

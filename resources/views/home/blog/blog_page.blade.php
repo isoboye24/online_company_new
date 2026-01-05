@@ -52,7 +52,8 @@
                         <p>{!! Str::limit($item->description, 180, '...') !!}</p>
                     </div>
                     <div class="lonyo-blog-btn">
-                        <a href="single-blog.html" class="lonyo-default-btn blog-btn">continue reading</a>
+                        <a href="{{ route('home.blog.show', $item->post_slug) }}"
+                            class="lonyo-default-btn blog-btn">continue reading</a>
                     </div>
                 </div>
                 @endforeach
