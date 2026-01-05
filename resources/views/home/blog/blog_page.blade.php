@@ -97,7 +97,8 @@
                         <div class="lonyo-blog-categorie">
                             <ul>
                                 @foreach($blog_categories as $item)
-                                <li><a href="single-blog.html">{{$item->category_name}} <span>10</span></a></li>
+                                <li><a href="single-blog.html">{{$item->category_name}}
+                                        <span>({{$item->posts_count}})</span></a></li>
                                 @endforeach
                             </ul>
                         </div>

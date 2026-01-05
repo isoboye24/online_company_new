@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 class BlogController extends Controller
 {
     public function index(){
-        $blog_categories = BlogCategory::latest()->get();
+        $blog_categories = BlogCategory::latest()->withCount('posts')->get();
         return view('home.blog.blog_page', compact('blog_categories'));
     }
 }
