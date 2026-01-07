@@ -5,7 +5,7 @@
     <div class="container">
 
         <div class="breadcrumb-content">
-            <h1 class="breadcrumb-title pb-0">Blog Details</h1>
+            <h1 class="breadcrumb-title pb-0">{{$postDetails->post_title}}</h1>
             <div class="breadcrumb-menu-wrapper">
                 <div class="breadcrumb-menu-wrap">
                     <div class="breadcrumb-menu">
@@ -73,7 +73,7 @@
                         <div class="lonyo-blog-categorie">
                             <ul>
                                 @foreach($blog_categories as $item)
-                                <li><a href="single-blog.html">{{$item->category_name}}
+                                <li><a href="{{ route('home.blog.blogs_by_category', $item->category_slug) }}">{{$item->category_name}}
                                         <span>({{$item->posts_count}})</span></a></li>
                                 @endforeach
                             </ul>

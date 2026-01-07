@@ -13,7 +13,7 @@
                             <li><a href="index.html">Home</a></li>
                             <li><img src="{{ asset('frontend/assets/images/blog/right-arrow.svg') }} "
                                     alt="right-arrow"></li>
-                            <li aria-current="page"></li>
+                            <li aria-current="page">{{$category->category_name}}</li>
                         </ul>
                     </div>
                 </div>
@@ -30,7 +30,7 @@
 
             <div class="col-lg-8">
 
-                @foreach ($blogPosts as $item)
+                @foreach ($blogs_by_category as $item)
 
                 <div class="lonyo-blog-wrap" data-aos="fade-up" data-aos-duration="500">
                     <div class="lonyo-blog-thumb">
@@ -96,7 +96,7 @@
                         <div class="lonyo-blog-categorie">
                             <ul>
                                 @foreach($blog_categories as $item)
-                                <li><a href="{{ route('home.blog.blogs_by_category', $item->post_slug) }}">{{$item->category_name}}
+                                <li><a href="{{ route('home.blog.blogs_by_category', $item->category_slug) }}">{{$item->category_name}}
                                         <span>({{$item->posts_count}})</span></a></li>
                                 @endforeach
                             </ul>

@@ -30,10 +30,10 @@ class BlogController extends Controller
         ));
     }
 
-    public function blogs_by_category($id)
+    public function blogs_by_category($slug)
     {
-        $blogs_by_category = BlogPost::where('blog_category_id', $id)->firstOrFail();
-        $category = BlogCategory::where('id', $id)->firstOrFail();
+        $category = BlogCategory::where('category_slug', $slug)->firstOrFail();
+        $blogs_by_category = BlogPost::where('blog_category_id', $category->id)->get();
 
         $recentPosts = BlogPost::latest()->limit(3)->get();
         $blog_categories = BlogCategory::latest()->withCount('posts')->get();
