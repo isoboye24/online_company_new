@@ -23,7 +23,7 @@ class BlogController extends Controller
         $recentPosts = BlogPost::latest()->limit(3)->get();
         $blog_categories = BlogCategory::latest()->withCount('posts')->get();
 
-        return view('home.blog.single_blog', compact(
+        return view('home.blog.single_blog_page', compact(
             'postDetails',
             'recentPosts',
             'blog_categories'

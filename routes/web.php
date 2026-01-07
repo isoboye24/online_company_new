@@ -96,7 +96,7 @@ Route::prefix('/')->name('home.')->group(function () {
      Route::resource('team', TeamController::class);
      Route::resource('about', AboutController::class);
 
-     Route::get('/blog/{slug}', [BlogController::class, 'show'])
-    ->name('home.blog.show');
+     Route::get('/blog/details/{slug}', [BlogController::class, 'show'])
+    ->name('blog.show');
      Route::resource('blog', BlogController::class)->except(['show']);
 });
