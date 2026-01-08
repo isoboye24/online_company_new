@@ -74,28 +74,34 @@
             <div class="col-lg-5">
                 <div class="lonyo-contact-box box2" data-aos="fade-up" data-aos-duration="700">
                     <h4>Fill the form below</h4>
-                    <form action="#">
+
+                    <form action="{{ route('admin.backend.contact_us.store') }}" method="post">
+
+                        @csrf
+
                         <div class="lonyo-main-field">
                             <p>Full name*</p>
-                            <input type="text" placeholder="Enter your name">
+                            <input type="text" name="name" placeholder="Enter your name">
                         </div>
                         <div class="lonyo-main-field">
                             <p>Email address*</p>
-                            <input type="email" placeholder="Your email address">
+                            <input type="email" name="email" placeholder="Your email address">
                         </div>
                         <p>Message</p>
                         <div class="lonyo-main-field-textarea">
-                            <textarea class="button-text" name="textarea"
+                            <textarea class="button-text" name="message"
                                 placeholder="Write your message here..."></textarea>
                         </div>
-                        <button class="lonyo-default-btn extra-btn d-block" type="button">Send your message</button>
+                        <button class="lonyo-default-btn extra-btn d-block" type="submit">Send your message</button>
                     </form>
+
                 </div>
             </div>
         </div>
     </div>
 </div>
 <!-- end -->
+
 <div class="responsive-map mb-5">
     <iframe class="lonyo-contact-us-map"
         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2822.7806761080233!2d-93.29138368446431!3d44.96844997909819!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x52b32b6ee2c87c91%3A0xc20dff2748d2bd92!2sWalker+Art+Center!5e0!3m2!1sen!2sus!4v1514524647889"
