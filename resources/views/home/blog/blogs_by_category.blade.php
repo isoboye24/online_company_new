@@ -107,7 +107,7 @@
                         <h4>Recent Posts</h4>
 
                         @foreach($recentPosts as $item)
-                        <a class="lonyo-blog-recent-post-item" href="single-blog.html">
+                        <a class="lonyo-blog-recent-post-item" href="{{ route('home.blog.show', $item->post_slug) }}">
                             <div class="lonyo-blog-recent-post-thumb">
                                 <img src="{{ asset($item->image) }}" alt="" style="width:150px; height:120px;">
                             </div>
@@ -117,7 +117,8 @@
                                             alt="">{{ $item->created_at->format('M d Y')  }}</li>
                                 </ul>
                                 <div>
-                                    <h4>{{$item->post_title}}</h4>
+                                    <h4>
+                                        {{$item->post_title}}</h4>
                                 </div>
                             </div>
                         </a>
