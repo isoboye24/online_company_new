@@ -43,7 +43,7 @@
                             </li>
 
                             <li>
-                                <a href="#">Contact</a>
+                                <a href="{{ route('home.contact.index') }}">Contact</a>
                             </li>
                         </ul>
                     </nav>

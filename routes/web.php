@@ -21,6 +21,7 @@ use App\Http\Controllers\Backend\UsabilityController;
 use App\Http\Controllers\Backend\UsabilityListItemController;
 use App\Http\Controllers\Frontend\AboutController;
 use App\Http\Controllers\Frontend\BlogController;
+use App\Http\Controllers\Frontend\ContactUsController;
 use App\Http\Controllers\Frontend\TeamController;
 use Illuminate\Support\Facades\Route;
 
@@ -97,8 +98,9 @@ Route::prefix('/')->name('home.')->group(function () {
      Route::resource('about', AboutController::class);
 
      Route::get('/blog/details/{slug}', [BlogController::class, 'show'])
-    ->name('blog.show');
+     ->name('blog.show');
      Route::get('/blog/blogs-by-category/{slug}', [BlogController::class, 'blogs_by_category'])
-    ->name('blog.blogs_by_category');
+     ->name('blog.blogs_by_category');
      Route::resource('blog', BlogController::class)->except(['show']);
+     Route::resource('contact', ContactUsController::class);
 });
