@@ -13,9 +13,7 @@
                 <div class="card">
 
                     <div class="card-header d-flex justify-content-between align-items-center">
-                        <h5 class="card-title mb-0">All Mission</h5>
-                        <a href="{{ route('admin.backend.about_missions.create') }}" class="btn btn-success">Add
-                            Mission</a>
+                        <h5 class="card-title mb-0">All Contact Us</h5>
                     </div><!-- end card header -->
 
 
@@ -24,23 +22,25 @@
                             <thead>
                                 <tr>
                                     <!-- <th>Sl</th> -->
-                                    <th>Title</th>
-                                    <th>Image</th>
-                                    <th>Description</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Message</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach ($about_missions as $key=> $item)
+                                @foreach ($contacts as $key=> $item)
                                 <tr>
                                     <!-- <td>{{ $key+1 }}</td> -->
                                     <td>{{ $item->title }}</td>
-                                    <td> <img src="{{ asset($item->image) }}" style="width:70px; height:40px;"> </td>
+                                    <td>{{ $item->email }}</td>
                                     <td>{{ Str::limit($item->description, 50, '...')  }}</td>
                                     <td class="">
-                                        <a href="{{route('admin.backend.about_missions.edit', $item->id)}}"
+                                        <a href="{{route('admin.backend.contact_us.show', $item->id)}} class=" btn
+                                            btn-warning btn-sm"><i class="fa-solid fa-eye"></i></a>
+                                        <a href="{{route('admin.backend.contact_us.edit', $item->id)}}"
                                             class="btn btn-success btn-sm"><i class="fa-solid fa-pencil"></i></a>
-                                        <form action="{{ route('admin.backend.about_missions.destroy', $item->id) }}"
+                                        <form action="{{ route('admin.backend.contact_us.destroy', $item->id) }}"
                                             method="POST" style="display:inline;">
                                             @csrf
                                             @method('DELETE')

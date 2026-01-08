@@ -269,6 +269,24 @@
                     </div>
                 </li>
 
+                <!-- Contact us page -->
+                <li>
+                    <a href="#contact" data-bs-toggle="collapse">
+                        <i data-feather="phone"></i>
+                        <span>Contact Page Setup </span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <div class="collapse" id="contact">
+                        <ul class="nav-second-level">
+                            <li>
+                                <a href="{{ route('admin.backend.contact_us.index') }}" class="tp-link">
+                                    Contact Us
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
 
 
 
