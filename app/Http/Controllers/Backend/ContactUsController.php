@@ -17,6 +17,7 @@ class ContactUsController extends Controller
 
        Contact::create([
                 'name' => $request->name,
+                'slug' => strtolower(str_replace(' ', '-', $request->name)),
                 'email' => $request->email,
                 'message' => $request->message,
             ]);
@@ -28,4 +29,6 @@ class ContactUsController extends Controller
 
         return redirect()->back()->with($notification);
     }
+
+
 }
