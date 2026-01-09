@@ -31,12 +31,11 @@
                             <tbody>
                                 @foreach ($contacts as $key=> $item)
                                 <tr>
-                                    <!-- <td>{{ $key+1 }}</td> -->
-                                    <td>{{ $item->title }}</td>
+                                    <td>{{ $item->name }}</td>
                                     <td>{{ $item->email }}</td>
-                                    <td>{{ Str::limit($item->description, 50, '...')  }}</td>
+                                    <td>{{ Str::limit($item->message, 50, '...')  }}</td>
                                     <td class="">
-                                        <a href="{{route('admin.backend.contact_us.show', $item->id)}} class=" btn
+                                        <a href="{{route('admin.backend.contact_us.show', $item->id)}}" class="btn
                                             btn-warning btn-sm"><i class="fa-solid fa-eye"></i></a>
                                         <a href="{{route('admin.backend.contact_us.edit', $item->id)}}"
                                             class="btn btn-success btn-sm"><i class="fa-solid fa-pencil"></i></a>

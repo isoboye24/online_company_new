@@ -32,6 +32,8 @@
 
     <link rel="stylesheet" href="{{ asset('frontend/assets/css/main.css') }}">
     <link rel="stylesheet" href="{{ asset('frontend/assets/css/app.min.css') }}">
+
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.css">
 </head>
 
 <body>
@@ -108,6 +110,34 @@
     <script src="{{ asset('frontend/assets/js/wow.min.js') }}"></script>
     <script src="https://maps.googleapis.com/maps/api/js?v=3&key=AIzaSyArZVfNvjnLNwJZlLJKuOiWHZ6vtQzzb1Y"></script>
     <script src="{{ asset('frontend/assets/js/slick.js') }}"></script>
+
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+    <script>
+    const flash = JSON.parse('{!! addslashes(json_encode(session()->only(["message", "alert-type"]))) !!}');
+
+    if (flash && flash.message) {
+        const type = flash['alert-type'] || 'info';
+
+        switch (type) {
+            case 'success':
+                toastr.success(flash.message);
+                break;
+            case 'warning':
+                toastr.warning(flash.message);
+                break;
+            case 'error':
+                toastr.error(flash.message);
+                break;
+            default:
+                toastr.info(flash.message);
+        }
+    }
+    </script>
+
+
+
+
 
     <script src="{{ asset('frontend/assets/js/app.js') }}"></script>
 
