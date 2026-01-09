@@ -30,5 +30,22 @@ class ContactUsController extends Controller
         return redirect()->back()->with($notification);
     }
 
+    public function destroy($id)
+    {
+        $item = Contact::find($id);
 
+        if (!$item) {
+            return redirect()->route('admin.backend.contact_us.index')->with([
+                'message' => 'Contact not found',
+                'alert-type' => 'error'
+            ]);
+        }
+
+        $item->delete();
+
+        return redirect()->route('admin.backend.contact_us.index')->with([
+            'message' => 'Contact deleted successfully',
+            'alert-type' => 'success'
+        ]);
+    }
 }
