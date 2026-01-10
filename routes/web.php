@@ -6,6 +6,7 @@ use App\Http\Controllers\Backend\BlogCategoryController;
 use App\Http\Controllers\Backend\BlogPostController;
 use App\Http\Controllers\Backend\ClarifyController;
 use App\Http\Controllers\Backend\ClarifyListItemController;
+use App\Http\Controllers\Backend\ContactPageTextsController;
 use App\Http\Controllers\Backend\ContactUsController as BackendContactUsController;
 use App\Http\Controllers\Backend\CoreValuesController;
 use App\Http\Controllers\Backend\CoreValuesListItemController;
@@ -74,8 +75,11 @@ Route::middleware('auth')->prefix('admin/backend')->name('admin.backend.')->grou
      Route::resource('blog_categories', BlogCategoryController::class);
      Route::resource('blog_posts', BlogPostController::class);
 
+     // Including special show route
      Route::resource('contact_us', BackendContactUsController::class)
-    ->parameters(['contact_us' => 'contact:slug']);
+     ->parameters(['contact_us' => 'contact:slug']);
+
+     Route::resource('contact_page_texts', ContactPageTextsController::class);
 });
 
 // FRONTEND EDITS

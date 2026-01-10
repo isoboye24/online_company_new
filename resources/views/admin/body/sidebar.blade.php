@@ -283,6 +283,11 @@
                                     Contact Us
                                 </a>
                             </li>
+                            <li>
+                                <a href="{{ route('admin.backend.contact_page_texts.index') }}" class="tp-link">
+                                    Contact Page Texts
+                                </a>
+                            </li>
                         </ul>
                     </div>
                 </li>
