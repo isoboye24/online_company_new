@@ -9,7 +9,7 @@
 
         <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
             <div class="flex-grow-1">
-                <h4 class="fs-18 fw-semibold m-0">Add Clarify List Item
+                <h4 class="fs-18 fw-semibold m-0">Add Contact Page Text
                 </h4>
             </div>
         </div>
@@ -30,13 +30,13 @@
                                             <div class="card-header">
                                                 <div class="row align-items-center">
                                                     <div class="col">
-                                                        <h4 class="card-title mb-0">Add Clarify List Item</h4>
+                                                        <h4 class="card-title mb-0">Add Contact Page Text</h4>
                                                     </div>
                                                     <!--end col-->
                                                 </div>
                                             </div>
 
-                                            <form action="{{ route('admin.backend.clarify_list_items.store') }}"
+                                            <form action="{{ route('admin.backend.contact_page_texts.store') }}"
                                                 method="POST" enctype="multipart/form-data">
                                                 @csrf
 

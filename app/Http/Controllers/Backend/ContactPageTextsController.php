@@ -12,4 +12,8 @@ class ContactPageTextsController extends Controller
         $contact_page_texts = ContactPageTexts::latest()->get();
         return view('admin.backend.contact_page_texts.index', compact('contact_page_texts'));
     }
+
+    public function create(){
+        return view('admin.backend.contact_page_texts.create');
+    }
 }
