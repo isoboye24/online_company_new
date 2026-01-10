@@ -36,4 +36,21 @@ class ContactPageTextsController extends Controller
         $contact_page_text = ContactPageTexts::find($id);
         return view('admin/backend/contact_page_texts.edit', compact('contact_page_text'));
     }
+
+    public function update(Request $request){
+        $contact_page_text_id = $request->id;
+
+            ContactPageTexts::find($contact_page_text_id)->update([
+                'title' => $request->title,
+                'description' => $request->description,
+            ]);
+
+            $notification = array(
+                'message' => 'Contact Page Texts Updated Successfully',
+                'alert-type' => 'success'
+            );
+
+
+        return redirect()->route('admin.backend.contact_page_texts.index')->with($notification);
+    }
 }
