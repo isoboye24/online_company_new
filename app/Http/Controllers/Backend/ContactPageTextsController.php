@@ -16,4 +16,19 @@ class ContactPageTextsController extends Controller
     public function create(){
         return view('admin.backend.contact_page_texts.create');
     }
+
+    public function store(Request $request){
+
+       ContactPageTexts::create([
+                'title' => $request->title,
+                'description' => $request->description,
+            ]);
+
+            $notification = array(
+                'message' => 'Contact Page Texts Inserted Successfully',
+                'alert-type' => 'success'
+            );
+
+        return redirect()->route('admin.backend.contact_page_texts.index')->with($notification);
+    }
 }
