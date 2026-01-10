@@ -53,4 +53,23 @@ class ContactPageTextsController extends Controller
 
         return redirect()->route('admin.backend.contact_page_texts.index')->with($notification);
     }
+
+    public function destroy($id)
+    {
+        $item = ContactPageTexts::find($id);
+
+        if (!$item) {
+            return redirect()->route('admin.backend.contact_page_texts.index')->with([
+                'message' => 'Contact Page Texts not found',
+                'alert-type' => 'error'
+            ]);
+        }
+
+        $item->delete();
+
+        return redirect()->route('admin.backend.contact_page_texts.index')->with([
+            'message' => 'Contact Page Texts deleted successfully',
+            'alert-type' => 'success'
+        ]);
+    }
 }
