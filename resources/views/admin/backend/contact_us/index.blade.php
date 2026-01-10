@@ -23,6 +23,7 @@
                                 <tr>
                                     <!-- <th>Sl</th> -->
                                     <th>Name</th>
+                                    <th>Slug</th>
                                     <th>Email</th>
                                     <th>Message</th>
                                     <th>Action</th>
@@ -32,13 +33,12 @@
                                 @foreach ($contacts as $key=> $item)
                                 <tr>
                                     <td>{{ $item->name }}</td>
+                                    <td>{{ $item->slug }}</td>
                                     <td>{{ $item->email }}</td>
                                     <td>{{ Str::limit($item->message, 50, '...')  }}</td>
                                     <td class="">
-                                        <a href="{{route('admin.backend.contact_us.show', $item->id)}}" class="btn
+                                        <a href="{{ route('admin.backend.contact_us.show', $item) }}" class="btn
                                             btn-warning btn-sm"><i class="fa-solid fa-eye"></i></a>
-                                        <a href="{{route('admin.backend.contact_us.edit', $item->id)}}"
-                                            class="btn btn-success btn-sm"><i class="fa-solid fa-pencil"></i></a>
                                         <form action="{{ route('admin.backend.contact_us.destroy', $item->id) }}"
                                             method="POST" style="display:inline;">
                                             @csrf

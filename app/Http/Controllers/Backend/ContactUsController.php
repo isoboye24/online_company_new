@@ -30,6 +30,15 @@ class ContactUsController extends Controller
         return redirect()->back()->with($notification);
     }
 
+    public function show(Contact $contact)
+    {
+        return view(
+            'admin.backend.contact_us.view_contact',
+            compact('contact')
+        );
+    }
+
+
     public function destroy($id)
     {
         $item = Contact::find($id);

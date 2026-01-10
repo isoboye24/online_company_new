@@ -73,7 +73,9 @@ Route::middleware('auth')->prefix('admin/backend')->name('admin.backend.')->grou
      Route::resource('about_missions', AboutMissionController::class);
      Route::resource('blog_categories', BlogCategoryController::class);
      Route::resource('blog_posts', BlogPostController::class);
-     Route::resource('contact_us', BackendContactUsController::class);
+
+     Route::resource('contact_us', BackendContactUsController::class)
+    ->parameters(['contact_us' => 'contact:slug']);
 });
 
 // FRONTEND EDITS
