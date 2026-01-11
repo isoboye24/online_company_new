@@ -38,4 +38,23 @@ class ContactInfoController extends Controller
         $contact_info = ContactInfo::find($id);
         return view('admin/backend/contact_infos.edit', compact('contact_info'));
     }
+
+    public function update(Request $request){
+        $contact_info_id = $request->id;
+
+            ContactInfo::find($contact_info_id)->update([
+                'title' => $request->title,
+                'info' => $request->info,
+                'icon' => $request->icon,
+                'link' => $request->link,
+            ]);
+
+            $notification = array(
+                'message' => 'Contact Info Updated Successfully',
+                'alert-type' => 'success'
+            );
+
+
+        return redirect()->route('admin.backend.contact_infos.index')->with($notification);
+    }
 }
