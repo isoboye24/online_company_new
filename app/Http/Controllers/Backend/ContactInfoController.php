@@ -57,4 +57,23 @@ class ContactInfoController extends Controller
 
         return redirect()->route('admin.backend.contact_infos.index')->with($notification);
     }
+
+    public function destroy($id)
+    {
+        $item = ContactInfo::find($id);
+
+        if (!$item) {
+            return redirect()->route('admin.backend.contact_infos.index')->with([
+                'message' => 'Contact Info not found',
+                'alert-type' => 'error'
+            ]);
+        }
+
+        $item->delete();
+
+        return redirect()->route('admin.backend.contact_infos.index')->with([
+            'message' => 'Contact Info deleted successfully',
+            'alert-type' => 'success'
+        ]);
+    }
 }
