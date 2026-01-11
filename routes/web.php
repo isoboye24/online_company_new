@@ -25,6 +25,7 @@ use App\Http\Controllers\Backend\UsabilityListItemController;
 use App\Http\Controllers\Frontend\AboutController;
 use App\Http\Controllers\Frontend\BlogController;
 use App\Http\Controllers\Frontend\ContactUsController;
+use App\Http\Controllers\Frontend\PortfolioController;
 use App\Http\Controllers\Frontend\TeamController;
 use Illuminate\Support\Facades\Route;
 
@@ -114,4 +115,5 @@ Route::prefix('/')->name('home.')->group(function () {
      ->name('blog.blogs_by_category');
      Route::resource('blog', BlogController::class)->except(['show']);
      Route::resource('contact', ContactUsController::class);
+     Route::resource('portfolio', PortfolioController::class);
 });
