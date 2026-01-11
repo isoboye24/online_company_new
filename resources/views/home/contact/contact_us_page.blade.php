@@ -30,9 +30,8 @@
         <div class="row">
             <div class="col-lg-7">
                 <div class="lonyo-default-content">
-                    <h2>Just say hello. Here's how to reach us</h2>
-                    <p class="max-w616">Have a question? We have the answer. Whether you need technical support or want
-                        to know more about this tool.</p>
+                    <h2>{{$contactTexts->title}}</h2>
+                    <p class="max-w616">{{$contactTexts->description}}</p>
                     <div class="mt-50">
                         <div class="lonyo-contact-us-info-item ">
                             <div class="lonyo-contact-us-icon">
