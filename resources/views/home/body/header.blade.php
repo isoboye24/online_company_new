@@ -36,7 +36,7 @@
                                 <a href="contact-us.html">Our Service</a>
                             </li>
                             <li>
-                                <a href="contact-us.html">Portfolio</a>
+                                <a href="{{ route('home.portfolio.index') }}">Portfolio</a>
                             </li>
                             <li>
                                 <a href="{{ route('home.blog.index') }}">Blog</a>
