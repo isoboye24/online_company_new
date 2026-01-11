@@ -288,6 +288,11 @@
                                     Contact Page Texts
                                 </a>
                             </li>
+                            <li>
+                                <a href="{{ route('admin.backend.contact_infos.index') }}" class="tp-link">
+                                    Contact Infos
+                                </a>
+                            </li>
                         </ul>
                     </div>
                 </li>
