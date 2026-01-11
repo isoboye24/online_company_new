@@ -98,6 +98,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/edit-clarifies-image/{id}', [ClarifyController::class, 'editClarifyImageOnFrontend']);
     Route::post('/edit-about-mission/{id}', [AboutMissionController::class, 'editAboutMissionOnFrontend']);
     Route::post('/edit-about-mission-image/{id}', [AboutMissionController::class, 'editMissionImage']);
+    Route::post('/edit-contact-texts/{id}', [ContactPageTextsController::class, 'editContactTextsOnFrontend']);
 });
 
 // Outside login - what visitors can also see - pages

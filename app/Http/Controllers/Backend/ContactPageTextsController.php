@@ -72,4 +72,19 @@ class ContactPageTextsController extends Controller
             'alert-type' => 'success'
         ]);
     }
+
+    public function editContactTextsOnFrontend(Request $request, $id){
+        $contact_page_text = ContactPageTexts::findOrFail($id);
+
+        if($request->has('title')){
+            $contact_page_text->title = $request->title;
+        }
+
+        if($request->has('description')){
+            $contact_page_text->description = $request->description;
+        }
+
+        $contact_page_text->save();
+        return response()->json(['success' => true]);
+    }
 }

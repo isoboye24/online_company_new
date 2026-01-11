@@ -30,8 +30,10 @@
         <div class="row">
             <div class="col-lg-7">
                 <div class="lonyo-default-content">
-                    <h2>{{$contactTexts->title}}</h2>
-                    <p class="max-w616">{{$contactTexts->description}}</p>
+                    <h2 class="editText-title" contenteditable="{{ auth()->check() ? 'true' : 'false' }}"
+                        data-id="{{ $contactTexts->id }}">{{$contactTexts->title}}</h2>
+                    <p class="editText-description max-w616" contenteditable="{{ auth()->check() ? 'true' : 'false' }}"
+                        data-id="{{ $contactTexts->id }}">{{$contactTexts->description}}</p>
                     <div class="mt-50">
                         <div class="lonyo-contact-us-info-item ">
                             <div class="lonyo-contact-us-icon">
@@ -119,3 +121,43 @@
 <!-- end cta -->
 
 @endsection
+
+
+{{-- CSRF Token  --}}
+<meta name="csrf-token" content="{{ csrf_token() }}">
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    function saveCoreValue(el) {
+        if (!el.dataset.id) return;
+
+        let field = el.classList.contains("editText-title") ?
+            "title" :
+            "description";
+
+        fetch(`/edit-contact-texts/${el.dataset.id}`, {
+            method: "POST",
+            headers: {
+                "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content,
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                [field]: el.innerText.trim()
+            })
+        });
+    }
+
+    document.querySelectorAll(".editText-title, .editText-description").forEach(el => {
+        el.addEventListener("blur", () => saveCoreValue(el));
+        el.addEventListener("keydown", e => {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                saveCoreValue(el);
+                el.blur();
+            }
+        });
+    });
+
+});
+</script>
