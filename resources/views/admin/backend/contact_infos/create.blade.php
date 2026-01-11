@@ -9,7 +9,7 @@
 
         <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
             <div class="flex-grow-1">
-                <h4 class="fs-18 fw-semibold m-0">Add Contact Page Text
+                <h4 class="fs-18 fw-semibold m-0">Add Contact Info
                 </h4>
             </div>
         </div>
@@ -30,20 +30,20 @@
                                             <div class="card-header">
                                                 <div class="row align-items-center">
                                                     <div class="col">
-                                                        <h4 class="card-title mb-0">Add Contact Page Text</h4>
+                                                        <h4 class="card-title mb-0">Add Contact Info</h4>
                                                     </div>
                                                     <!--end col-->
                                                 </div>
                                             </div>
 
-                                            <form action="{{ route('admin.backend.contact_page_texts.store') }}"
+                                            <form action="{{ route('admin.backend.contact_infos.store') }}"
                                                 method="POST" enctype="multipart/form-data">
                                                 @csrf
 
                                                 <div class="card-body">
 
                                                     <div class="form-group mb-3 row">
-                                                        <label class="form-label"> Title</label>
+                                                        <label class="form-label">Title</label>
                                                         <div class="col-lg-12 col-xl-12">
                                                             <input class="form-control" type="text" name="title"
                                                                 value="">
@@ -51,12 +51,30 @@
                                                     </div>
 
                                                     <div class="form-group mb-3 row">
-                                                        <label class="form-label">Description</label>
+                                                        <label class="form-label">Info</label>
                                                         <div class="col-lg-12 col-xl-12">
-                                                            <textarea name="description"
-                                                                class="form-control"></textarea>
+                                                            <input class="form-control" type="text" name="info"
+                                                                value="">
                                                         </div>
                                                     </div>
+
+                                                    <div class="form-group mb-3 row">
+                                                        <label class="form-label">Icon</label>
+                                                        <div class="col-lg-12 col-xl-12">
+                                                            <input class="form-control" type="text" name="icon"
+                                                                value="">
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group mb-3 row">
+                                                        <label class="form-label">Link</label>
+                                                        <div class="col-lg-12 col-xl-12">
+                                                            <input class="form-control" type="text" name="link"
+                                                                value="">
+                                                        </div>
+                                                    </div>
+
+
                                                     <button type="submit" class="btn btn-primary">Save Changes</button>
 
                                                 </div>

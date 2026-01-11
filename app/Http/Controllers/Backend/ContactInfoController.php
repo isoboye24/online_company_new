@@ -12,4 +12,8 @@ class ContactInfoController extends Controller
         $contact_infos = ContactInfo::latest()->get();
         return view('admin.backend.contact_infos.index', compact('contact_infos'));
     }
+
+    public function create(){
+        return view('admin.backend.contact_infos.create');
+    }
 }
