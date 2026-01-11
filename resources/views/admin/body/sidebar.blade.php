@@ -297,6 +297,24 @@
                     </div>
                 </li>
 
+                <!-- Portfolio page -->
+                <li>
+                    <a href="#portfolio" data-bs-toggle="collapse">
+                        <i data-feather="codesandbox"></i>
+                        <span>Portfolio Page Setup </span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <div class="collapse" id="portfolio">
+                        <ul class="nav-second-level">
+                            <li>
+                                <a href="{{ route('admin.backend.portfolio_categories.index') }}" class="tp-link">
+                                    Portfolio Categories
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
 
 
 

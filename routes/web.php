@@ -16,6 +16,7 @@ use App\Http\Controllers\Backend\FeatureController;
 use App\Http\Controllers\Backend\FinancialUpdateController;
 use App\Http\Controllers\Backend\FinancialUpdateListItemController;
 use App\Http\Controllers\Backend\MoneyManagementController;
+use App\Http\Controllers\Backend\PortfolioCategoryController;
 use App\Http\Controllers\Backend\ProfileController;
 use App\Http\Controllers\Backend\ReviewController;
 use App\Http\Controllers\Backend\SliderController;
@@ -83,6 +84,7 @@ Route::middleware('auth')->prefix('admin/backend')->name('admin.backend.')->grou
 
      Route::resource('contact_page_texts', ContactPageTextsController::class);
      Route::resource('contact_infos', ContactInfoController::class);
+     Route::resource('portfolio_categories', PortfolioCategoryController::class);
 });
 
 // FRONTEND EDITS
@@ -111,8 +113,10 @@ Route::prefix('/')->name('home.')->group(function () {
 
      Route::get('/blog/details/{slug}', [BlogController::class, 'show'])
      ->name('blog.show');
+
      Route::get('/blog/blogs-by-category/{slug}', [BlogController::class, 'blogs_by_category'])
      ->name('blog.blogs_by_category');
+
      Route::resource('blog', BlogController::class)->except(['show']);
      Route::resource('contact', ContactUsController::class);
      Route::resource('portfolio', PortfolioController::class);
