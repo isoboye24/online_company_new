@@ -42,42 +42,44 @@
 
                                                 <div class="card-body">
 
-                                                    <div class="form-group mb-3 row">
-                                                        <label class="form-label">Title</label>
-                                                        <div class="col-lg-12 col-xl-12">
-                                                            <input class="form-control" type="text" name="title"
-                                                                value="">
+                                                    <div class="row">
+                                                        <!-- Title -->
+                                                        <div class="col-12 col-md-6">
+                                                            <div class="form-group mb-3">
+                                                                <label class="form-label">Title</label>
+                                                                <input class="form-control" type="text" name="title">
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- Info -->
+                                                        <div class="col-12 col-md-6">
+                                                            <div class="form-group mb-3">
+                                                                <label class="form-label">Info</label>
+                                                                <input class="form-control" type="text" name="info">
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- Icon -->
+                                                        <div class="col-12 col-md-6">
+                                                            <div class="form-group mb-3">
+                                                                <label class="form-label">Icon</label>
+                                                                <input class="form-control" type="text" name="icon">
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- Link -->
+                                                        <div class="col-12 col-md-6">
+                                                            <div class="form-group mb-3">
+                                                                <label class="form-label">Link</label>
+                                                                <input class="form-control" type="text" name="link">
+                                                            </div>
                                                         </div>
                                                     </div>
-
-                                                    <div class="form-group mb-3 row">
-                                                        <label class="form-label">Info</label>
-                                                        <div class="col-lg-12 col-xl-12">
-                                                            <input class="form-control" type="text" name="info"
-                                                                value="">
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="form-group mb-3 row">
-                                                        <label class="form-label">Icon</label>
-                                                        <div class="col-lg-12 col-xl-12">
-                                                            <input class="form-control" type="text" name="icon"
-                                                                value="">
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="form-group mb-3 row">
-                                                        <label class="form-label">Link</label>
-                                                        <div class="col-lg-12 col-xl-12">
-                                                            <input class="form-control" type="text" name="link"
-                                                                value="">
-                                                        </div>
-                                                    </div>
-
 
                                                     <button type="submit" class="btn btn-primary">Save Changes</button>
 
                                                 </div>
+
                                                 <!--end card-body-->
                                             </form>
 

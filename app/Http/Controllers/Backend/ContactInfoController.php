@@ -16,4 +16,21 @@ class ContactInfoController extends Controller
     public function create(){
         return view('admin.backend.contact_infos.create');
     }
+
+    public function store(Request $request){
+
+       ContactInfo::create([
+                'title' => $request->title,
+                'info' => $request->info,
+                'icon' => $request->icon,
+                'link' => $request->link,
+            ]);
+
+            $notification = array(
+                'message' => 'Contact Info Inserted Successfully',
+                'alert-type' => 'success'
+            );
+
+        return redirect()->route('admin.backend.contact_infos.index')->with($notification);
+    }
 }
