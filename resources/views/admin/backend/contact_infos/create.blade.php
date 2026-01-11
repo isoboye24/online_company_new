@@ -67,13 +67,6 @@
                                                             </div>
                                                         </div>
 
-                                                        <!-- Link -->
-                                                        <div class="col-12 col-md-6">
-                                                            <div class="form-group mb-3">
-                                                                <label class="form-label">Link</label>
-                                                                <input class="form-control" type="text" name="link">
-                                                            </div>
-                                                        </div>
                                                     </div>
 
                                                     <button type="submit" class="btn btn-primary">Save Changes</button>

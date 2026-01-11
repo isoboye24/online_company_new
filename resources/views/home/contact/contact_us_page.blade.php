@@ -34,42 +34,42 @@
                         data-id="{{ $contactTexts->id }}">{{$contactTexts->title}}</h2>
                     <p class="editText-description max-w616" contenteditable="{{ auth()->check() ? 'true' : 'false' }}"
                         data-id="{{ $contactTexts->id }}">{{$contactTexts->description}}</p>
+
+
                     <div class="mt-50">
-                        <div class="lonyo-contact-us-info-item ">
+                        @foreach ($contactInfos as $item)
+
+                        @php
+                        if ($item->icon === 'email') {
+                        $link = 'mailto:' . $item->info;
+                        } elseif ($item->icon === 'phone') {
+                        $link = 'tel:' . $item->info;
+                        } elseif ($item->icon === 'location') {
+                        $link = 'https://www.google.com/maps/search/?api=1&query=' . urlencode($item->info);
+                        } else {
+                        $link = '#';
+                        }
+                        @endphp
+
+                        <div class="lonyo-contact-us-info-item">
                             <div class="lonyo-contact-us-icon">
-                                <a href="mailto:name@email.com"><img
-                                        src="{{ asset('frontend/assets/images/contact-us/email.svg') }}" alt=""></a>
+                                <a href="{{ $link }}" target="_blank">
+                                    <img src="{{ asset('frontend/assets/images/contact-us/' . $item->icon . '.svg') }}"
+                                        alt="">
+                                </a>
                             </div>
+
                             <div class="lonyo-contact-us-content">
-                                <a href="mailto:name@email.com">
-                                    <h4>Send Email:</h4>
-                                    <p>Support@gmail.com</p>
+                                <a href="{{ $link }}" target="_blank">
+                                    <h4>{{ $item->title }}</h4>
+                                    <p>{{ $item->info }}</p>
                                 </a>
                             </div>
                         </div>
-                        <div class="lonyo-contact-us-info-item ">
-                            <div class="lonyo-contact-us-icon">
-                                <a href="mailto:name@email.com"><img
-                                        src="{{ asset('frontend/assets/images/contact-us/phone.svg') }}" alt=""></a>
-                            </div>
-                            <div class="lonyo-contact-us-content">
-                                <a href="mailto:name@email.com">
-                                    <h4>Phone Call:</h4>
-                                    <p>+088-345-9876</p>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="lonyo-contact-us-info-item pb-0">
-                            <div class="lonyo-contact-us-icon">
-                                <a href="mailto:name@email.com"><img
-                                        src="{{ asset('frontend/assets/images/contact-us/email.svg') }}" alt=""></a>
-                            </div>
-                            <div class="lonyo-contact-us-content">
-                                <h4>Find Us:</h4>
-                                <p>Open google maps</p>
-                            </div>
-                        </div>
+
+                        @endforeach
                     </div>
+
                 </div>
             </div>
             <div class="col-lg-5">

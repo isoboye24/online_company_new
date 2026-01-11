@@ -27,7 +27,6 @@
                                     <th>Title</th>
                                     <th>Info</th>
                                     <th>Icon</th>
-                                    <th>Link</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -38,7 +37,6 @@
                                     <td>{{ $item->title }}</td>
                                     <td>{{ $item->info }}</td>
                                     <td>{{ $item->icon }}</td>
-                                    <td>{{ $item->link }}</td>
 
                                     <td class="">
                                         <a href="{{route('admin.backend.contact_infos.edit', $item->id)}}"
