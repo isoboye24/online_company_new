@@ -27,12 +27,24 @@
 
 <div class="lonyo-section-padding9">
     <div class="container">
+
+        @php
+        $counter = 0.1;
+        @endphp
+
         <div class="lonyo-portfolio-menu lonyo-section-title" data-aos="fade-up" data-aos-duration="500">
             <ul id="watch-filter-gallery" class="option-set clear-both" data-option-key="filter">
-                <li class="wow fadeInUpX active" data-wow-delay="0.1s" data-option-value="*">All projects</li>
-                <li class="wow fadeInUpX" data-wow-delay="0.2s" data-option-value=".development">Creative</li>
-                <li class="wow fadeInUpX" data-wow-delay="0.3s" data-option-value=".consultancy">Finance</li>
-                <li class="wow fadeInUpX" data-wow-delay="0.4s" data-option-value=".security">App & Web Design</li>
+                <li class="wow fadeInUpX active" data-wow-delay="{{ $counter }}s" data-option-value="*">All projects
+                </li>
+
+                @foreach ($portfolio_categories as $item)
+                @php $counter += 0.1; @endphp
+                <li class="wow fadeInUpX" data-wow-delay="{{ $counter }}s"
+                    data-option-value=".{{ \Illuminate\Support\Str::slug($item->category_name) }}">
+                    {{ $item->category_name }}
+                </li>
+                @endforeach
+
             </ul>
         </div>
         <div class="lonyo-portfolio-column" id="lonyo-portfolio-grid">
