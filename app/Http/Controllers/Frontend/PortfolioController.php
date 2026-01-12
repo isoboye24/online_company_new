@@ -26,7 +26,7 @@ class PortfolioController extends Controller
                 $query->whereIn('portfolio_categories.id', $categoryIds); // ✅ Use actual table name
             })
             ->where('id', '!=', $projectDetails->id)
-            ->limit(3)
+            ->limit(2)
             ->get();
 
         return view('home.portfolio.single_project', compact('projectDetails', 'similarProjects'));
