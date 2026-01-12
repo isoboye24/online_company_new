@@ -32,4 +32,19 @@ class PortfolioCategoryController extends Controller
         $portfolio_category = PortfolioCategory::find($id);
         return response()->json( $portfolio_category);
     }
+
+    public function update(Request $request, $id)
+    {
+        PortfolioCategory::findOrFail($id)->update([
+            'category_name' => $request->category_name,
+            'slug' => strtolower(str_replace(' ', '-', $request->category_name)),
+        ]);
+
+        $notification = array(
+                'message' => 'Portfolio Category Updated Successfully',
+                'alert-type' => 'success'
+            );
+
+        return redirect()->back()->with($notification);
+    }
 }
