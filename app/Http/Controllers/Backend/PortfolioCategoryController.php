@@ -27,4 +27,9 @@ class PortfolioCategoryController extends Controller
 
         return redirect()->back()->with($notification);
     }
+
+    public function edit($id){
+        $portfolio_category = PortfolioCategory::find($id);
+        return response()->json( $portfolio_category);
+    }
 }
