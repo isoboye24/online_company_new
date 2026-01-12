@@ -9,7 +9,7 @@
 
         <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
             <div class="flex-grow-1">
-                <h4 class="fs-18 fw-semibold m-0">Add Clarify
+                <h4 class="fs-18 fw-semibold m-0">Add Project
                 </h4>
             </div>
         </div>
@@ -30,47 +30,95 @@
                                             <div class="card-header">
                                                 <div class="row align-items-center">
                                                     <div class="col">
-                                                        <h4 class="card-title mb-0">Add Clarify</h4>
+                                                        <h4 class="card-title mb-0">Add Project</h4>
                                                     </div>
                                                     <!--end col-->
                                                 </div>
                                             </div>
 
-                                            <form action="{{ route('admin.backend.clarifies.store') }}" method="POST"
+                                            <form action="{{ route('admin.backend.projects.store') }}" method="POST"
                                                 enctype="multipart/form-data">
                                                 @csrf
 
                                                 <div class="card-body">
-                                                    <div class="form-group mb-3 row">
-                                                        <label class="form-label"> Title</label>
-                                                        <div class="col-lg-12 col-xl-12">
-                                                            <input class="form-control" type="text" name="title"
-                                                                value="">
+
+                                                    <div class="row">
+                                                        <!-- Title -->
+                                                        <div class="col-12 col-md-6">
+                                                            <div class="form-group mb-3">
+                                                                <label class="form-label">Title</label>
+                                                                <input class="form-control" type="text" name="title">
+                                                            </div>
                                                         </div>
+
+                                                        <!-- Client -->
+                                                        <div class="col-12 col-md-6">
+                                                            <div class="form-group mb-3">
+                                                                <label class="form-label">Client</label>
+                                                                <input class="form-control" type="text" name="client">
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- Service -->
+                                                        <div class="col-12 col-md-6">
+                                                            <div class="form-group mb-3">
+                                                                <label class="form-label">Service</label>
+                                                                <input class="form-control" type="text" name="service">
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- Duration -->
+                                                        <div class="col-12 col-md-6">
+                                                            <div class="form-group mb-3">
+                                                                <label class="form-label">Duration</label>
+                                                                <input class="form-control" type="text" name="duration">
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- Link -->
+                                                        <div class="col-12 col-md-6">
+                                                            <div class="form-group mb-3">
+                                                                <label class="form-label">Link</label>
+                                                                <input class="form-control" type="text" name="link">
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- Image -->
+                                                        <div class="col-12 col-md-6">
+                                                            <div class="row">
+
+                                                                <div class="col-12 col-md-9">
+                                                                    <div class="form-group mb-3">
+                                                                        <label class="form-label">Image</label>
+                                                                        <input class="form-control" type="file"
+                                                                            name="image" id="image">
+                                                                    </div>
+                                                                </div>
+
+                                                                <!-- Image preview -->
+                                                                <div class="col-12 col-md-3">
+                                                                    <div class="form-group mb-3">
+                                                                        <label class="form-label"></label>
+                                                                        <div class="col-lg-12 col-xl-12">
+                                                                            <img id="showImage"
+                                                                                src="{{ url('upload/no_image.jpg') }}"
+                                                                                class="rounded-circle avatar-xxl img-thumbnail float-end"
+                                                                                alt="image slider">
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+
                                                     </div>
 
+                                                    <!-- Description -->
                                                     <div class="form-group mb-3 row">
                                                         <label class="form-label">Description</label>
                                                         <div class="col-lg-12 col-xl-12">
                                                             <textarea name="description"
                                                                 class="form-control"></textarea>
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="form-group mb-3 row">
-                                                        <label class="form-label">Image</label>
-                                                        <div class="col-lg-12 col-xl-12">
-                                                            <input class="form-control" type="file" name="image"
-                                                                id="image">
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="form-group mb-3 row">
-                                                        <label class="form-label"> </label>
-                                                        <div class="col-lg-12 col-xl-12">
-                                                            <img id="showImage" src="{{ url('upload/no_image.jpg') }}"
-                                                                class="rounded-circle avatar-xxl img-thumbnail float-start"
-                                                                alt="image slider">
                                                         </div>
                                                     </div>
 

@@ -12,4 +12,8 @@ class ProjectController extends Controller
         $projects = Project::latest()->get();
         return view('admin.backend.projects.index', compact('projects'));
     }
+
+    public function create(){
+        return view('admin.backend.projects.create');
+    }
 }

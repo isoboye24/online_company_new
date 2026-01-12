@@ -46,33 +46,41 @@
                                                 <input type="hidden" name="id" value="{{ $blog_post->id }}">
 
                                                 <div class="card-body">
-                                                    <div class="form-group mb-3 row">
-                                                        <label class="form-label">Blog Category</label>
-                                                        <div class="col-lg-6 col-xl-6">
-                                                            <select class="form-select" name="blog_category_id"
-                                                                id="example-select">
 
-                                                                <option selected="">Select Category
-                                                                </option>
+                                                    <div class="row">
 
-                                                                @foreach($blog_categories as $item)
+                                                        <div class="col-12 col-md-6">
+                                                            <div class="form-group mb-3">
+                                                                <label class="form-label">Blog Category</label>
+                                                                <div class="">
+                                                                    <select class="form-select" name="blog_category_id"
+                                                                        id="example-select">
 
-                                                                <option value="{{$item->id}}"
-                                                                    {{$item->id == $blog_post->blog_category_id ? 'selected' : ''}}>
-                                                                    {{$item->category_name}}
-                                                                </option>
+                                                                        <option selected="">Select Category
+                                                                        </option>
 
-                                                                @endforeach
-                                                            </select>
+                                                                        @foreach($blog_categories as $item)
+
+                                                                        <option value="{{$item->id}}"
+                                                                            {{$item->id == $blog_post->blog_category_id ? 'selected' : ''}}>
+                                                                            {{$item->category_name}}
+                                                                        </option>
+
+                                                                        @endforeach
+                                                                    </select>
+                                                                </div>
+                                                            </div>
                                                         </div>
-                                                    </div>
 
-                                                    <div class="form-group mb-3 row">
-                                                        <label class="form-label">Title</label>
-                                                        <div class="col-lg-6 col-xl-6">
-                                                            <input class="form-control" type="text" name="post_title"
-                                                                value="{{$blog_post->post_title}}">
+                                                        <div class="col-12 col-md-6">
+                                                            <div class="form-group mb-3">
+                                                                <label class="form-label">Title</label>
+                                                                <input class="form-control" type="text"
+                                                                    name="post_title"
+                                                                    value="{{$blog_post->post_title}}">
+                                                            </div>
                                                         </div>
+
                                                     </div>
 
                                                     <div class="form-group mb-3 row">
