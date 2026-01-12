@@ -58,4 +58,10 @@ class ProjectController extends Controller
         }
         return redirect()->route('admin.backend.projects.index')->with($notification);
     }
+
+    public function edit($id){
+        $categories = PortfolioCategory::latest()->get();
+        $project = Project::find($id);
+        return view('admin/backend/projects.edit', compact('project', 'categories'));
+    }
 }

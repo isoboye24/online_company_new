@@ -9,7 +9,7 @@
 
         <div class="py-3 d-flex align-items-sm-center flex-sm-row flex-column">
             <div class="flex-grow-1">
-                <h4 class="fs-18 fw-semibold m-0">Edit Clarify
+                <h4 class="fs-18 fw-semibold m-0">Edit Project
                 </h4>
             </div>
         </div>
@@ -30,35 +30,100 @@
                                             <div class="card-header">
                                                 <div class="row align-items-center">
                                                     <div class="col">
-                                                        <h4 class="card-title mb-0">Edit Clarify</h4>
+                                                        <h4 class="card-title mb-0">Edit Project</h4>
                                                     </div>
                                                     <!--end col-->
                                                 </div>
                                             </div>
 
-                                            <form action="{{ route('admin.backend.clarifies.update', $clarify->id) }}"
+                                            <form action="{{ route('admin.backend.projects.update', $project->id) }}"
                                                 method="POST" enctype="multipart/form-data">
 
                                                 @csrf
                                                 @method('PUT')
 
-                                                <input type="hidden" name="id" value="{{ $clarify->id }}">
+                                                <input type="hidden" name="id" value="{{ $project->id }}">
 
                                                 <div class="card-body">
 
-                                                    <div class="form-group mb-3 row">
-                                                        <label class="form-label"> Title</label>
-                                                        <div class="col-lg-12 col-xl-12">
-                                                            <input class="form-control" type="text" name="title"
-                                                                value="{{ $clarify->title }}">
+                                                    <div class="row">
+
+                                                        <!-- Title -->
+
+                                                        <div class="col-12 col-md-6">
+                                                            <div class="form-group mb-3">
+                                                                <label class="form-label">Title</label>
+                                                                <input class="form-control" type="text" name="title"
+                                                                    value="{{ $project->title }}">
+                                                            </div>
                                                         </div>
+
+                                                        <!-- Client -->
+                                                        <div class="col-12 col-md-6">
+                                                            <div class="form-group mb-3">
+                                                                <label class="form-label">Client</label>
+                                                                <input class="form-control" type="text" name="client"
+                                                                    value="{{ $project->client }}">
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- Service -->
+                                                        <div class="col-12 col-md-6">
+                                                            <div class="form-group mb-3">
+                                                                <label class="form-label">Service</label>
+                                                                <input class="form-control" type="text" name="service"
+                                                                    value="{{ $project->service }}">
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- Duration -->
+                                                        <div class="col-12 col-md-6">
+                                                            <div class="form-group mb-3">
+                                                                <label class="form-label">Duration</label>
+                                                                <input class="form-control" type="text" name="duration"
+                                                                    value="{{ $project->duration }}">
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- Link -->
+                                                        <div class="col-12 col-md-6">
+                                                            <div class="form-group mb-3">
+                                                                <label class="form-label">Link</label>
+                                                                <input class="form-control" type="text" name="link"
+                                                                    value="{{ $project->link }}">
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- Categories -->
+                                                        <div class="form-group mb-3 col-12 col-md-6">
+                                                            <label class="form-label">Categories</label>
+                                                            <div>
+                                                                @foreach ($categories as $category)
+                                                                <div class="form-check form-check-inline">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        name="category_ids[]"
+                                                                        value="{{ $category->id }}"
+                                                                        id="category{{ $category->id }}"
+                                                                        {{ $project->categories->contains($category->id) ? 'checked' : '' }}>
+                                                                    <label class="form-check-label"
+                                                                        for="category{{ $category->id }}">
+                                                                        {{ $category->category_name }}
+                                                                    </label>
+                                                                </div>
+                                                                @endforeach
+
+                                                            </div>
+                                                        </div>
+
                                                     </div>
+
+
 
                                                     <div class="form-group mb-3 row">
                                                         <label class="form-label">Description</label>
                                                         <div class="col-lg-12 col-xl-12">
                                                             <textarea name="description"
-                                                                class="form-control">{{ $clarify->description }}</textarea>
+                                                                class="form-control">{{ $project->description }}</textarea>
                                                         </div>
                                                     </div>
 
@@ -73,7 +138,7 @@
                                                     <div class="form-group mb-3 row">
                                                         <label class="form-label"> </label>
                                                         <div class="col-lg-12 col-xl-12">
-                                                            <img id="showImage" src="{{ asset($clarify->image) }}"
+                                                            <img id="showImage" src="{{ asset($project->image) }}"
                                                                 class="rounded-circle avatar-xxl img-thumbnail float-start"
                                                                 alt="image clarify">
 
