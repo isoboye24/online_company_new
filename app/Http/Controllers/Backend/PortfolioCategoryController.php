@@ -12,4 +12,19 @@ class PortfolioCategoryController extends Controller
         $portfolio_categories = PortfolioCategory::latest()->get();
         return view('admin.backend.portfolio_categories.index', compact('portfolio_categories'));
     }
+
+    public function store(Request $request){
+
+       PortfolioCategory::create([
+                'category_name' => $request->category_name,
+                'slug' => strtolower(str_replace(' ', '-', $request->category_name))
+            ]);
+
+            $notification = array(
+                'message' => 'Portfolio Category Inserted Successfully',
+                'alert-type' => 'success'
+            );
+
+        return redirect()->back()->with($notification);
+    }
 }

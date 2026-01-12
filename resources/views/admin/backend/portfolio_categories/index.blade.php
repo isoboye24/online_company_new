@@ -81,7 +81,7 @@
                 @csrf
                 <div class="modal-body">
                     <div class="form-group col-md-12">
-                        <label for="category_name" class="form-label">Blog Portfolio Name</label>
+                        <label for="category_name" class="form-label">Portfolio Category Name</label>
                         <input type="text" name="category_name" class="form-control" id="category_name">
                     </div>
                 </div>
