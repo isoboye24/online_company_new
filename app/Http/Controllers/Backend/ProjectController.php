@@ -86,7 +86,7 @@ class ProjectController extends Controller
             $manager = new ImageManager(new Driver());
             $name_gen = hexdec(uniqid()) . '.' . $image->getClientOriginalExtension();
             $img = $manager->read($image);
-            $img->resize(306, 618)->save(public_path('upload/project/' . $name_gen));
+            $img->resize(1076,550)->save(public_path('upload/project/' . $name_gen));
             $save_url = 'upload/project/' . $name_gen;
 
             // Delete old image

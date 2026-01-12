@@ -4,12 +4,14 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\PortfolioCategory;
+use App\Models\Project;
 use Illuminate\Http\Request;
 
 class PortfolioController extends Controller
 {
     public function index(){
-        $portfolio_categories = PortfolioCategory::oldest()->get();
-        return view('home.portfolio.portfolio_page', compact('portfolio_categories'));
+        $portfolio_categories = PortfolioCategory::oldest()->limit(4)->get();
+        $projects = Project::with('categories')->oldest()->get();
+        return view('home.portfolio.portfolio_page', compact('portfolio_categories', 'projects'));
     }
 }

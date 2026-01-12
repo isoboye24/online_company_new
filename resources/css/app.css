@@ -1,3 +1,18 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.lonyo-portfolio-column {
+    position: relative;
+}
+
+.collection-grid-item {
+    width: 33.333%;
+    padding: 15px;
+}
+
+.project-img {
+    width: 100%;
+    height: auto; /* 🔑 dynamic height */
+    display: block;
+}
