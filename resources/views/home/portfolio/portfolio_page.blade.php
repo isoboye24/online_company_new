@@ -25,7 +25,7 @@
 <!-- End breadcrumb -->
 
 
-<section class="lonyo-section-padding9 mb-10">
+<div class="lonyo-section-padding9 mb-10">
     <div class="container">
 
         @php
@@ -103,7 +103,7 @@
         </div>
     </div>
     <!-- end content -->
-</section>
+</div>
 
 <div class="lonyo-content-shape">
     <img src="{{ asset('frontend/assets/images/shape/shape2.svg') }}" alt="">
