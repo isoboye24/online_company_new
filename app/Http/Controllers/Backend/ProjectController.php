@@ -65,56 +65,50 @@ class ProjectController extends Controller
         return view('admin/backend/projects.edit', compact('project', 'categories'));
     }
 
-    public function update(Request $request){
+    public function update(Request $request)
+    {
         $project_id = $request->id;
-        $project = Project::find($project_id);
+        $project = Project::findOrFail($project_id);
 
+        $data = [
+            'title' => $request->title,
+            'slug' => strtolower(str_replace(' ', '-', $request->title)),
+            'client' => $request->client,
+            'service' => $request->service,
+            'duration' => $request->duration,
+            'link' => $request->link,
+            'description' => $request->description,
+        ];
+
+        // Handle image if uploaded
         if ($request->file('image')) {
             $image = $request->file('image');
             $manager = new ImageManager(new Driver());
-            $name_gen = hexdec(uniqid()).'.'.$image->getClientOriginalExtension();
+            $name_gen = hexdec(uniqid()) . '.' . $image->getClientOriginalExtension();
             $img = $manager->read($image);
-            $img->resize(306,618)->save(public_path('upload/project/'.$name_gen));
-            $save_url = 'upload/project/'.$name_gen;
+            $img->resize(306, 618)->save(public_path('upload/project/' . $name_gen));
+            $save_url = 'upload/project/' . $name_gen;
 
-            // Delete image safely
+            // Delete old image
             if ($project->image && file_exists(public_path($project->image))) {
                 unlink(public_path($project->image));
             }
 
-            Project::find($project_id)->update([
-                'title' => $request->title,
-                'slug' => strtolower(str_replace(' ', '-', $request->title)),
-                'client' => $request->client,
-                'service' => $request->service,
-                'duration' => $request->duration,
-                'link' => $request->link,
-                'description' => $request->description,
-                'image' => $save_url ?? 'upload/no_image.jpg',
-            ]);
-
-            $notification = array(
-                'message' => 'Project Updated Successfully',
-                'alert-type' => 'success'
-            );
+            $data['image'] = $save_url;
         }
-        else{
-            Project::find($project_id)->update([
-                'title' => $request->title,
-                'slug' => strtolower(str_replace(' ', '-', $request->title)),
-                'client' => $request->client,
-                'service' => $request->service,
-                'duration' => $request->duration,
-                'link' => $request->link,
-                'description' => $request->description
-            ]);
 
-            $notification = array(
-                'message' => 'Project Updated without Successfully',
-                'alert-type' => 'success'
-            );
-        }
+        // Update project
+        $project->update($data);
+
+        // Sync categories (this will add new and remove unselected)
+        $project->categories()->sync($request->category_ids ?? []);
+
+        $notification = [
+            'message' => 'Project Updated Successfully',
+            'alert-type' => 'success'
+        ];
 
         return redirect()->route('admin.backend.projects.index')->with($notification);
     }
+
 }
