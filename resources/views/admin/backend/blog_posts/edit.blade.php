@@ -142,8 +142,6 @@ $(document).ready(function() {
 })
 </script>
 
-
-
 <script>
 document.querySelector('form').addEventListener('submit', function() {
     document.getElementById('description').value = quill.root.innerHTML;

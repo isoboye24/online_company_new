@@ -117,13 +117,13 @@
 
                                                     </div>
 
-
-
                                                     <div class="form-group mb-3 row">
                                                         <label class="form-label">Description</label>
                                                         <div class="col-lg-12 col-xl-12">
-                                                            <textarea name="description"
-                                                                class="form-control">{{ $project->description }}</textarea>
+                                                            <div id="quill-editor" style="height: 200px;">
+                                                                {!! $project->description !!}</div>
+
+                                                            <input type="hidden" name="description" id="description">
                                                         </div>
                                                     </div>
 
@@ -175,6 +175,13 @@ $(document).ready(function() {
         reader.readAsDataURL(e.target.files['0']);
     })
 })
+</script>
+
+
+<script>
+document.querySelector('form').addEventListener('submit', function() {
+    document.getElementById('description').value = quill.root.innerHTML;
+});
 </script>
 
 @endsection
