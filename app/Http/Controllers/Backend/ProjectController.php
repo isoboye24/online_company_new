@@ -111,4 +111,30 @@ class ProjectController extends Controller
         return redirect()->route('admin.backend.projects.index')->with($notification);
     }
 
+    public function destroy($id){
+        $item = Project::find($id);
+
+        if (!$item) {
+            return redirect()->route('admin.backend.projects.index')->with([
+                'message' => 'Project not found',
+                'alert-type' => 'error'
+            ]);
+        }
+
+        // Detach categories from pivot table
+        $item->categories()->detach();
+
+        // Delete image safely
+        if ($item->image && file_exists(public_path($item->image))) {
+            unlink(public_path($item->image));
+        }
+
+        $item->delete();
+
+        return redirect()->route('admin.backend.projects.index')->with([
+            'message' => 'Project deleted successfully',
+            'alert-type' => 'success'
+        ]);
+    }
+
 }
