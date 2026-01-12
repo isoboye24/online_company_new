@@ -10,6 +10,11 @@ class Project extends Model
 
     public function categories()
     {
-        return $this->belongsToMany(PortfolioCategory::class);
+        return $this->belongsToMany(
+            PortfolioCategory::class,
+            'category_project',
+            'project_id',
+            'category_id'
+        );
     }
 }

@@ -11,13 +11,19 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('category_project', function (Blueprint $table) {
-        $table->id();
-        $table->foreignId('project_id')->constrained()->cascadeOnDelete();
-        $table->foreignId('category_id')->constrained()->cascadeOnDelete();
+            Schema::create('category_project', function (Blueprint $table) {
+            $table->id();
 
-        $table->unique(['project_id', 'category_id']); // prevent duplicates
-    });
+            $table->foreignId('project_id')
+                ->constrained('projects')
+                ->cascadeOnDelete();
+
+            $table->foreignId('category_id')
+                ->constrained('portfolio_categories')
+                ->cascadeOnDelete();
+
+            $table->unique(['project_id', 'category_id']);
+        });
 
     }
 

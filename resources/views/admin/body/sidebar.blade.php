@@ -311,6 +311,11 @@
                                     Portfolio Categories
                                 </a>
                             </li>
+                            <li>
+                                <a href="{{ route('admin.backend.projects.index') }}" class="tp-link">
+                                    Projects
+                                </a>
+                            </li>
                         </ul>
                     </div>
                 </li>

@@ -18,6 +18,7 @@ use App\Http\Controllers\Backend\FinancialUpdateListItemController;
 use App\Http\Controllers\Backend\MoneyManagementController;
 use App\Http\Controllers\Backend\PortfolioCategoryController;
 use App\Http\Controllers\Backend\ProfileController;
+use App\Http\Controllers\Backend\ProjectController;
 use App\Http\Controllers\Backend\ReviewController;
 use App\Http\Controllers\Backend\SliderController;
 use App\Http\Controllers\Backend\TeamController as BackendTeamController;
@@ -85,6 +86,7 @@ Route::middleware('auth')->prefix('admin/backend')->name('admin.backend.')->grou
      Route::resource('contact_page_texts', ContactPageTextsController::class);
      Route::resource('contact_infos', ContactInfoController::class);
      Route::resource('portfolio_categories', PortfolioCategoryController::class);
+     Route::resource('projects', ProjectController::class);
 });
 
 // FRONTEND EDITS
