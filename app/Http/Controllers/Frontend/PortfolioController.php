@@ -17,10 +17,20 @@ class PortfolioController extends Controller
 
     public function show($slug)
     {
-        $projectDetails = Project::where('slug', $slug)->firstOrFail();
+        $projectDetails = Project::with('categories')->where('slug', $slug)->firstOrFail();
 
-        return view('home.portfolio.single_project', compact(
-            'projectDetails', 'similarProjects'
-        ));
+        $categoryIds = $projectDetails->categories->pluck('id');
+
+        $similarProjects = Project::with('categories')
+            ->whereHas('categories', function ($query) use ($categoryIds) {
+                $query->whereIn('portfolio_categories.id', $categoryIds); // ✅ Use actual table name
+            })
+            ->where('id', '!=', $projectDetails->id)
+            ->limit(3)
+            ->get();
+
+        return view('home.portfolio.single_project', compact('projectDetails', 'similarProjects'));
     }
+
+
 }
