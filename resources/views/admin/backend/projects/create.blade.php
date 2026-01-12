@@ -83,31 +83,22 @@
                                                             </div>
                                                         </div>
 
-                                                        <!-- Image -->
-                                                        <div class="col-12 col-md-6">
-                                                            <div class="row">
-
-                                                                <div class="col-12 col-md-9">
-                                                                    <div class="form-group mb-3">
-                                                                        <label class="form-label">Image</label>
-                                                                        <input class="form-control" type="file"
-                                                                            name="image" id="image">
-                                                                    </div>
+                                                        <!-- Categories -->
+                                                        <div class="form-group mb-3 col-12 col-md-6">
+                                                            <label class="form-label">Categories</label>
+                                                            <div>
+                                                                @foreach ($categories as $category)
+                                                                <div class="form-check form-check-inline">
+                                                                    <input class="form-check-input" type="checkbox"
+                                                                        name="category_ids[]"
+                                                                        value="{{ $category->id }}"
+                                                                        id="category{{ $category->id }}">
+                                                                    <label class="form-check-label"
+                                                                        for="category{{ $category->id }}">
+                                                                        {{ $category->category_name }}
+                                                                    </label>
                                                                 </div>
-
-                                                                <!-- Image preview -->
-                                                                <div class="col-12 col-md-3">
-                                                                    <div class="form-group mb-3">
-                                                                        <label class="form-label"></label>
-                                                                        <div class="col-lg-12 col-xl-12">
-                                                                            <img id="showImage"
-                                                                                src="{{ url('upload/no_image.jpg') }}"
-                                                                                class="rounded-circle avatar-xxl img-thumbnail float-end"
-                                                                                alt="image slider">
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-
+                                                                @endforeach
                                                             </div>
                                                         </div>
 
@@ -119,6 +110,23 @@
                                                         <div class="col-lg-12 col-xl-12">
                                                             <textarea name="description"
                                                                 class="form-control"></textarea>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group mb-3 row">
+                                                        <label class="form-label">Image</label>
+                                                        <div class="col-lg-12 col-xl-12">
+                                                            <input class="form-control" type="file" name="image"
+                                                                id="image">
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group mb-3 row">
+                                                        <label class="form-label"> </label>
+                                                        <div class="col-lg-12 col-xl-12">
+                                                            <img id="showImage" src="{{ url('upload/no_image.jpg') }}"
+                                                                class="rounded-circle avatar-xxl img-thumbnail float-start"
+                                                                alt="image mission">
                                                         </div>
                                                     </div>
 
