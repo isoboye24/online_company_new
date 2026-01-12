@@ -14,7 +14,7 @@
                             <li><a href="index.html">Home</a></li>
                             <li><img src="{{ asset('frontend/assets/images/blog/right-arrow.svg') }}" alt="right-arrow">
                             </li>
-                            <li aria-current="page">Project Details</li>
+                            <li aria-current="page">{{$projectDetails->title}}</li>
                         </ul>
                     </div>
                 </div>
@@ -28,27 +28,27 @@
 
 <div class="lonyo-section-padding9">
     <div class="container">
-        <div class="lonyo-integration-d-wrap">
+        <div class="lonyo-integration-d-wrap mb-12">
             <div class="lonyo-section-title">
                 <div class="lonyo-p-d-thumb" data-aos="fade-up" data-aos-duration="500">
-                    <img src="{{ asset('frontend/assets/images/portfolio/p7.png') }}" alt="">
+                    <img src="{{ asset($projectDetails->image) }}" alt="">
                 </div>
                 <div class="lonyo-p-d-data-wrap">
                     <div class="lonyo-p-d-data-text">
                         <p>Client:</p>
-                        <h4>XYZ Company</h4>
+                        <h4>{{$projectDetails->client}}</h4>
                     </div>
                     <div class="lonyo-p-d-data-text">
                         <p>Services:</p>
-                        <h4>Web Design</h4>
+                        <h4>{{$projectDetails->service}}</h4>
                     </div>
                     <div class="lonyo-p-d-data-text">
                         <p>Duration:</p>
-                        <h4>2 Weeks</h4>
+                        <h4>{{$projectDetails->duration}}</h4>
                     </div>
                     <div class="lonyo-p-d-data-text">
                         <p>Websit:</p>
-                        <a class="title-btn" href="single-portfolio.html">
+                        <a class="title-btn" href="#">
                             <h4>Live preview</h4>
                             <svg width="18" height="16" viewBox="0 0 18 16" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -64,38 +64,11 @@
                 </div>
             </div>
             <div class="lonyo-default-content pb-35">
-                <h2>Project description:</h2>
-                <p>BudgetEase is an innovative personal finance app designed to simplify money management for
-                    individuals and families. With its intuitive interface and powerful features, BudgetEase helps users
-                    gain control over their finances, track spending, and achieve their financial goals effortlessly.
-                </p>
+                {!! $projectDetails->description !!}
             </div>
-            <div class="lonyo-default-content pb-35">
-                <h2>Key features:</h2>
-                <div class="text text2">
-                    <p><span>1. Expense Tracking:</span> Automatically categorize and monitor spending to identify areas
-                        where you can save.</p>
-                    <p><span>2. Smart Budgeting:</span> Set customizable budgets and receive real-time updates to stay
-                        on track.</p>
-                    <p><span>3. Savings Goals:</span> Create and manage goals to build your emergency fund or save for
-                        big purchases.</p>
-                    <p><span>4. Bill Reminders:</span> Never miss a due date with timely bill alerts and tracking.</p>
-                    <p><span>5. Financial Insights:</span> Access detailed reports and charts to understand your
-                        financial habits.</p>
-                </div>
-            </div>
-            <div class="lonyo-default-content pb-35">
-                <h2>Mission:</h2>
-                <p>BudgetEase is dedicated to empowering users to take control of their financial future through
-                    easy-to-use tools, personalized insights, and automation that simplifies money management.</p>
-            </div>
-            <div class="lonyo-default-content border-b">
-                <h2>Target audience:</h2>
-                <p>BudgetEase is perfect for individuals, families, and young professionals looking for a stress-free
-                    way to budget, save, and achieve financial stability. With BudgetEase, managing your money has never
-                    been easier!</p>
-            </div>
+
         </div>
+
         <div class="lonyo-section-title center">
             <h2>We have several projects to show you</h2>
         </div>

@@ -14,4 +14,13 @@ class PortfolioController extends Controller
         $projects = Project::with('categories')->oldest()->get();
         return view('home.portfolio.portfolio_page', compact('portfolio_categories', 'projects'));
     }
+
+    public function show($slug)
+    {
+        $projectDetails = Project::where('slug', $slug)->firstOrFail();
+
+        return view('home.portfolio.single_project', compact(
+            'projectDetails', 'similarProjects'
+        ));
+    }
 }

@@ -73,7 +73,7 @@
                             <ul>
                                 @foreach($item->categories as $cat)
                                 <li>
-                                    <a href="single-portfolio.html">
+                                    <a href="{{ route('home.portfolio.show', $item->slug) }}">
                                         {{ $cat->category_name }}
                                     </a>
                                 </li>
@@ -82,7 +82,7 @@
                         </div>
 
                         <div class="lonyo-p-title-btn">
-                            <a class="title-btn" href="single-portfolio.html">Learn more
+                            <a class="title-btn" href="{{ route('home.portfolio.show', $item->slug) }}">Learn more
                                 <svg width="18" height="16" viewBox="0 0 18 16" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
                                     <path

@@ -121,5 +121,8 @@ Route::prefix('/')->name('home.')->group(function () {
 
      Route::resource('blog', BlogController::class)->except(['show']);
      Route::resource('contact', ContactUsController::class);
+
+     Route::get('/portfolio/details/{slug}', [PortfolioController::class, 'show'])
+     ->name('portfolio.show');
      Route::resource('portfolio', PortfolioController::class);
 });
