@@ -136,7 +136,9 @@
             <div class="lonyo-footer-shape"></div>
         </div>
         <div class="lonyo-footer-bottom-text">
-            <p>© Copyright <span id="current-year"></span>, All Rights Reserved by DIV</p>
+            <p>© Copyright <span id="current-year"></span>, All Rights Reserved by <a href="https://div-mu.vercel.app/"
+                    target="_blank" class="text-reset fw-semibold">DIV</a>
+            </p>
         </div>
     </div>
 </footer>

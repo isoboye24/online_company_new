@@ -124,5 +124,5 @@ Route::prefix('/')->name('home.')->group(function () {
 
      Route::get('/portfolio/details/{slug}', [PortfolioController::class, 'show'])
      ->name('portfolio.show');
-     Route::resource('portfolio', PortfolioController::class);
+     Route::resource('portfolio', PortfolioController::class)->except(['show']);
 });
